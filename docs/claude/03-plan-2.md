@@ -1,6 +1,6 @@
 # 03 - Plan (part 2: M3-M6, risks, AC coverage)
 
-Continues `03-plan.md`. Same legend (`U`, `R`, `E`, `GATE`), same rules, same hot-file list. M3-M5 are beta per the cut line; M6 hardening items for shipped parts are required even if M3-M5 slip. Run M3, M4 and M5 in any order after M2 (they share only `src/middleware.ts`, `src/lib/i18n/mn/*` additions and `tests/rls/harness/users.ts`, so do not run two of them in parallel).
+Continues `03-plan.md`. Same legend (`U`, `R`, `E`, `GATE`), same rules, same hot-file list. M3-M5 are beta per the cut line; M6 hardening items for shipped parts are required even if M3-M5 slip. Run M3, M4 and M5 in any order after M2 (they share only `src/proxy.ts`, `src/lib/i18n/mn/*` additions and `tests/rls/harness/users.ts`, so do not run two of them in parallel).
 
 ---
 
@@ -98,7 +98,7 @@ Continues `03-plan.md`. Same legend (`U`, `R`, `E`, `GATE`), same rules, same ho
 - [ ] **T-M5-23 Register teen path + cap** — Files: `src/server/services/auth-register.service.ts` (edit), `tests/unit/services/auth-register-teen.test.ts`. Do: flag on registers `space='teen'`, cap waiting message. Deps: T-M5-05. Done: `U tests/unit/services/auth-register-teen.test.ts tests/unit/services/auth-register.test.ts`. AC: AC-M5-02, AC-M5-16, AC-M1-04.
 - [ ] **T-M5-24 Teen feed route + exclusions** — Files: `src/app/api/teen/feed/route.ts`, `src/app/api/messages/route.ts` (edit: parent on teen conversation returns FORBIDDEN), `tests/unit/api/teen-feed.test.ts`. Deps: T-M5-19, T-M5-21. Done: `U tests/unit/api/teen-feed.test.ts`. AC: AC-M5-15, AC-M5-21.
 - [ ] **T-M5-25 Teen actions** — Files: `src/server/actions/{teen,teen-social,teen-content}.actions.ts`. Deps: T-M5-16..21. Done: `npm run typecheck`. AC: AC-M5-04, AC-M5-14.
-- [ ] **T-M5-26 Space gate middleware** — Files: `src/lib/middleware/space-gate.ts`, `src/middleware.ts` (edit), `tests/unit/middleware/space-gate.test.ts`. Do: teen redirected to `/teen`; flag off shows coming-soon for `/teen` and `/parent`. Deps: T-M5-01. Done: `U tests/unit/middleware/space-gate.test.ts`. AC: AC-M5-01, AC-M5-02.
+- [ ] **T-M5-26 Space gate middleware** — Files: `src/lib/middleware/space-gate.ts`, `src/proxy.ts` (edit), `tests/unit/middleware/space-gate.test.ts`. Do: teen redirected to `/teen`; flag off shows coming-soon for `/teen` and `/parent`. Deps: T-M5-01. Done: `U tests/unit/middleware/space-gate.test.ts`. AC: AC-M5-01, AC-M5-02.
 - [ ] **T-M5-27 Teen shell + home** — Files: `src/components/layout/TeenShell.tsx`, `src/app/teen/{layout,page}.tsx`, `src/lib/i18n/mn/teen.ts`, `src/app/teen/coming-soon/page.tsx`. Deps: T-M5-25. Done: `npm run typecheck`. AC: AC-M5-04, AC-M5-01.
 - [ ] **T-M5-28 Link parent UI** — Files: `src/app/teen/link-parent/page.tsx`, `src/components/features/teen/{InviteParentForm,LinkStatus}.tsx`. Deps: T-M5-27. Done: `npm run typecheck`. AC: AC-M5-05.
 - [ ] **T-M5-29 Parent pages** — Files: `src/app/parent/{page.tsx,accept/page.tsx}`, `src/components/features/teen/{ParentAcceptForm,ParentDashboard,PrivacyToggles}.tsx`. Deps: T-M5-27. Done: `npm run typecheck`. AC: AC-M5-06, AC-M5-07, AC-M5-14, AC-M5-15.
@@ -131,7 +131,7 @@ Branches: `feat/m6-invites` (A), `feat/m6-hardening` (B to D), `feat/m6-seed` (E
 - [ ] **T-M6-08 State audit + e2e** — Files: `tests/unit/guards/list-states.test.ts` (every list page has `loading.tsx` and empty/error components), `tests/e2e/system-states.spec.ts` (404, 500 without stack, `context.setOffline`). Deps: T-M6-07. Done: `U tests/unit/guards/list-states.test.ts && E tests/e2e/system-states.spec.ts`. AC: AC-M6-04.
 - [ ] **T-M6-09 Rate-limit table test** — Files: `tests/unit/actions/rate-limit-table.test.ts` (register, login, report, message, post, comment, scam report, verification, export, scam-check against overview 6.3). Deps: M3. Done: `U tests/unit/actions/rate-limit-table.test.ts`. AC: AC-M6-05.
 - [ ] **T-M6-10 Upload checks per path** — Files: `tests/unit/uploads/{avatar-post-dm-product,listing-evidence-id,teen-certificate}.test.ts`. Deps: M5. Done: `U tests/unit/uploads`. AC: AC-M6-07.
-- [ ] **T-M6-11 Security headers + CSP** — Files: `next.config.ts` (edit: headers), `src/lib/middleware/csp.ts`, `src/middleware.ts` (edit: nonce), `tests/e2e/headers.spec.ts`. Deps: T-M6-07. Done: `E tests/e2e/headers.spec.ts`. AC: AC-M6-10.
+- [ ] **T-M6-11 Security headers + CSP** — Files: `next.config.ts` (edit: headers), `src/lib/middleware/csp.ts`, `src/proxy.ts` (edit: nonce), `tests/e2e/headers.spec.ts`. Deps: T-M6-07. Done: `E tests/e2e/headers.spec.ts`. AC: AC-M6-10.
 - [ ] **T-M6-12 CSRF tests** — Files: `tests/e2e/csrf.spec.ts`, `tests/unit/lib/origin.test.ts`. Do: cross-origin POST to action endpoint and mutating routes rejected. Deps: T-M6-11. Done: `U tests/unit/lib/origin.test.ts && E tests/e2e/csrf.spec.ts`. AC: AC-M6-09.
 - [ ] **T-M6-13 XSS stored payloads** — Files: `tests/e2e/xss-stored.spec.ts`. Do: payload in post, comment, bio, display name, listing, article, note, message, group name. Deps: M5. Done: `E tests/e2e/xss-stored.spec.ts`. AC: AC-M6-08.
 - [ ] **T-M6-14 Analytics** — Files: `src/components/layout/AnalyticsGate.tsx`, `src/app/layout.tsx` (edit), `src/lib/i18n/mn/consents.ts` (edit: list Vercel Analytics), `tests/e2e/analytics.spec.ts`. Deps: T-M6-11. Done: `E tests/e2e/analytics.spec.ts` (no analytics script on `/admin`). AC: AC-M6-12.
@@ -163,10 +163,10 @@ STOP. Ask for production secrets and `RESEND_API_KEY`, and the domain decision (
 
 ## Risks during execution
 
-1. Edge runtime vs `server-only` services: middleware needs Supabase and `admin-session.service`. Use Node runtime middleware (`export const runtime = 'nodejs'`) or fetch REST directly in `lib/middleware/*`. Decide in T-M1-13 and keep.
+1. Edge runtime vs `server-only` services: middleware needs Supabase and `admin-session.service`. Next 16 renamed middleware to `src/proxy.ts` (export `proxy`), which always runs on the Node runtime; do not set `runtime` (the build fails). Services may be called from the proxy.
 2. `force row level security` plus security-definer functions: functions must be owned by `postgres` (BYPASSRLS) so triggers can write system tables. Verify in T-M0-16 and T-M1-06.
 3. Migration order: helper functions reference tables that appear later. Use plpgsql for function bodies that touch later tables, and keep the migration timestamp order = dependency order. Create migrations one at a time.
-4. 100-line rule hits the usual suspects: `src/middleware.ts`, services with many methods, Zod schema files, SQL policy files. Split into `lib/middleware/*`, `<resource>-<part>.service.ts`, one migration per table. The hook blocks writes, so split before writing.
+4. 100-line rule hits the usual suspects: `src/proxy.ts`, services with many methods, Zod schema files, SQL policy files. Split into `lib/middleware/*`, `<resource>-<part>.service.ts`, one migration per table. The hook blocks writes, so split before writing.
 5. Realtime and Playwright flakiness (two browsers, 3 s budgets): use Playwright `expect.poll`, a fixed seed per test, and one worker for DM and notification specs.
 6. Local mail: confirmation and reset links come from Inbucket; the executor must parse them from the Inbucket API, not the console.
 7. Generated types go stale: run `npm run db:types` after each DB batch, otherwise typecheck fails in the next batch.

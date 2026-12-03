@@ -141,7 +141,7 @@ Lint rule: importing `service-client` outside `src/server/services/admin-*`, `sr
 
 Folders follow STRUCTURE.md exactly. Four additions, all justified by the approved approach:
 - `src/server/actions/` (B1).
-- `src/middleware.ts` (session refresh, ref cookie, admin 8h inactivity, role gate).
+- `src/proxy.ts` (session refresh, ref cookie, admin 8h inactivity, role gate).
 - `supabase/` (migrations, seed, config) at repo root.
 - `tests/rls/` next to `tests/unit/` and `tests/e2e/`.
 

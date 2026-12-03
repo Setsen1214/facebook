@@ -33,6 +33,7 @@ Part of `02-spec.md`. Conventions:
 |---|---|---|---|
 | `rate_limits` | `key text`, `window_start`, `count` (pk key+window_start) | system | No policies. No grants to anon/authenticated. Only the security-definer function writes. |
 | `feature_flags` | `name text pk`, `enabled bool`, `updated_by` | admin | Select: authenticated. Insert/update/delete: none (service role via admin service with audit). |
+| `is_feature_on(flag_name)` (fn) | security definer, returns boolean only | system | Execute granted to anon, authenticated and service_role (accepted in M0: returns only a boolean, so anonymous flows such as register can check a flag without table access). |
 
 ## 3. M1 tables (auth, growth, verification, admin basics)
 
