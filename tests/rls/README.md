@@ -18,7 +18,8 @@ Files run one at a time (`fileParallelism: false`) because they share the databa
 |---|---|---|
 | `admin.ts` | `stack()`, `admin()`, `anon()`, `withToken()`, `sql()` | Stack URL and keys, service-role client, anon client, raw SQL through pg-meta (`/pg/query`, local only). |
 | `users.ts` | `PERSONAS`, `ensureUser()`, `ensureAllUsers()`, `emailOf()`, `TEST_PASSWORD` | Creates one confirmed auth user per persona (idempotent). |
-| `as.ts` | `as(actor)`, `tokenFor(persona)`, `claims()` | Signs the persona in with `signInWithPassword` on the local stack and returns a client carrying its JWT. `as("anon")` returns the anon client. |
+| `as.ts` | `as(actor)`, `tokenFor(persona)`, `asAal1(persona)`, `claims()` | Signs the persona in with `signInWithPassword` on the local stack and returns a client carrying its JWT. Staff personas (moderator, admin) are upgraded to aal2 with a fresh TOTP factor, because the DB grants staff powers only at aal2. `asAal1()` skips the TOTP step. `as("anon")` returns the anon client. |
+| `mfa.ts` | `upgradeToAal2()` | Deletes old factors, enrolls TOTP, verifies a code, returns the aal2 token. |
 
 Personas: `anon`, `user_main`, `user_main_verified`, `teen`, `parent`, `moderator`, `admin`.
 Until T-M1-05 every persona is a plain `authenticated` user; T-M1-05 adds `user_roles` rows

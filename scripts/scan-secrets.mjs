@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Secret scan (AC-X-03). Fails when a tracked file, or any commit with --history, holds a
 // service-role key, Supabase secret key, Resend key, private key, or a literal value for
-// SUPABASE_SERVICE_ROLE_KEY, peppers, IP_HASH_SALT, CRON_SECRET, RESEND_API_KEY or ADMIN_PASSWORD.
+// SUPABASE_SERVICE_ROLE_KEY, peppers, IP_HASH_SALT, CRON_SECRET, REAUTH_SECRET, RESEND_API_KEY or ADMIN_PASSWORD.
 // .env.example must have no values. Never prints the matched value.
 // Usage: node scripts/scan-secrets.mjs [rootDir] [--history]
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const KEYS = "SUPABASE_SERVICE_ROLE_KEY|ID_HMAC_PEPPER|PHONE_HMAC_PEPPER|IP_HASH_SALT|CRON_SECRET|RESEND_API_KEY|ADMIN_PASSWORD";
+const KEYS = "SUPABASE_SERVICE_ROLE_KEY|ID_HMAC_PEPPER|PHONE_HMAC_PEPPER|IP_HASH_SALT|CRON_SECRET|REAUTH_SECRET|RESEND_API_KEY|ADMIN_PASSWORD";
 const RULES = [
   { name: "supabase-secret-key", re: /\bsb_secret_[A-Za-z0-9_-]{16,}/ },
   { name: "resend-api-key", re: /\bre_[A-Za-z0-9]{6,}_[A-Za-z0-9]{12,}/ },

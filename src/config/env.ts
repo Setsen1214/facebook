@@ -17,6 +17,7 @@ export const envSchema = z.object({
   PHONE_HMAC_PEPPER: required,
   IP_HASH_SALT: required,
   CRON_SECRET: required,
+  REAUTH_SECRET: required,
   RESEND_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().optional(),
   TEEN_SPACE_ENABLED: bool,

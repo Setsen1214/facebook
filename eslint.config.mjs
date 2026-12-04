@@ -8,6 +8,8 @@ const SERVICE_CLIENT_WHITELIST = [
   "src/server/services/admin-*",
   "src/server/services/cron-*",
   "src/server/services/rate-limit.service.ts",
+  // Anonymous growth writes (spec data 3: waitlist insert and record_source_visit "via service client").
+  "src/server/services/growth-anon.service.ts",
   "supabase/seed/**",
 ];
 

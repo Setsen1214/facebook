@@ -1,6 +1,7 @@
 // RLS harness users (AC-M0-08). One confirmed auth user per test persona.
-// Roles (user_roles) and the verified row of user_main_verified are added in T-M1-05,
-// once those tables exist. Until then every persona is a plain authenticated user.
+// The signup trigger creates profile, profile_private, user_roles(user) and consents.
+// Staff roles are then set through the service client (T-M1-05). user_main_verified gets
+// a verified row (M1 Part D).
 import { admin } from "./admin";
 
 export const PERSONAS = [
@@ -28,6 +29,18 @@ const BIRTHDATE: Record<Persona, string> = {
   admin: "1988-11-11",
 };
 
+/** Role in user_roles. Never taken from user metadata. */
+export const ROLE: Record<Persona, "user" | "moderator" | "admin"> = {
+  user_main: "user",
+  user_main_verified: "user",
+  teen: "user",
+  parent: "user",
+  moderator: "moderator",
+  admin: "admin",
+};
+
+export const CONSENTS = { terms: "test-v1", privacy: "test-v1", cross_border: "test-v1" };
+
 export function emailOf(persona: Persona): string {
   return `rls.${persona.replace(/_/g, "-")}@example.test`;
 }
@@ -53,14 +66,25 @@ export async function ensureUser(persona: Persona): Promise<HarnessUser> {
       email,
       password: TEST_PASSWORD,
       email_confirm: true,
-      user_metadata: { display_name: `RLS ${persona}`, birthdate: BIRTHDATE[persona] },
+      user_metadata: { display_name: `RLS ${persona}`, birthdate: BIRTHDATE[persona], consents: CONSENTS },
     });
     if (error || !data.user) throw new Error(`createUser ${persona} failed: ${error?.message}`);
     id = data.user.id;
   }
+  const role = await admin().from("user_roles").update({ role: ROLE[persona] }).eq("user_id", id);
+  if (role.error) throw new Error(`set role ${persona} failed: ${role.error.message}`);
+  if (persona === "user_main_verified") await markVerified(id);
   const user = { persona, id, email };
   cache.set(persona, user);
   return user;
+}
+
+/** Verified row written with the service role (test setup only). */
+export async function markVerified(userId: string): Promise<void> {
+  const { error } = await admin().from("verifications").upsert({
+    user_id: userId, verified: true, verified_at: new Date().toISOString(), method: "manual_id", locked: false,
+  });
+  if (error) throw new Error(`mark verified failed: ${error.message}`);
 }
 
 export async function ensureAllUsers(): Promise<HarnessUser[]> {

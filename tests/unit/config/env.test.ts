@@ -11,6 +11,7 @@ const valid = {
   PHONE_HMAC_PEPPER: "p2",
   IP_HASH_SALT: "salt",
   CRON_SECRET: "cron",
+  REAUTH_SECRET: "reauth",
 };
 
 describe("parseEnv", () => {
@@ -34,6 +35,10 @@ describe("parseEnv", () => {
     expect(() => parseEnv(rest)).toThrow(/Invalid environment configuration/);
     expect(() => parseEnv(rest)).toThrow(/CRON_SECRET/);
     expect(() => parseEnv(rest)).toThrow(/ID_HMAC_PEPPER/);
+  });
+
+  it("requires REAUTH_SECRET (export re-auth cookie key, separate from IP_HASH_SALT)", () => {
+    expect(() => parseEnv({ ...valid, REAUTH_SECRET: undefined })).toThrow(/REAUTH_SECRET/);
   });
 
   it("treats empty strings as missing", () => {

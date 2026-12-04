@@ -113,6 +113,7 @@ Deliverables: repo with STRUCTURE.md folders (via `apply_structure.sh`), Next.js
 | AC-M1-18 | Every admin action (role change, ban, unban, source create, verification decision, view of ID images, unlock, flag change) inserts an `admin_audit_log` row with actor, action, target and no PII; `admin_audit_log` cannot be updated or deleted by any role (RLS test). |
 | AC-M1-19 | Settings export returns JSON with the user's profile, consents, posts, comments, messages sent, follows, listings and verification status; excludes other users' data and ID images; requires re-authentication; rate limited to 3 per day. |
 | AC-M1-20 | Delete account deactivates immediately (cannot log in, content hidden) and shows the anonymization date; user can cancel within 30 days; after the cron on day 30 the profile is a tombstone, PII rows are gone, the auth user is deleted, reviews, scam reports and audit rows remain with no PII. |
+| AC-M1-20a | Decision (M1 execution): "cannot log in" in AC-M1-20 means no normal session. Login for a `deactivated` account succeeds with a session the proxy restricts to `/settings/deletion` (anonymization date, cancel, logout only); cancel restores `status=active`. `suspended`/`banned` still get SUSPENDED and no session. |
 | AC-M1-21 | Registration and waitlist are rate limited at 5 per hour per IP-hash with `RATE_LIMITED`. |
 | AC-M1-22 | The register form's cross-border checkbox is separate, unchecked by default and required; the logged consent has kind, version and timestamp and no IP address column exists. |
 

@@ -193,6 +193,9 @@
     "additional_redirect_urls": [
       "http://localhost:3000/auth/callback",
       "http://127.0.0.1:3000/auth/callback",
+      // E2E dev server (playwright.config.ts, port 3100).
+      "http://localhost:3100",
+      "http://localhost:3100/auth/callback",
     ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
@@ -358,9 +361,10 @@
       "max_enrolled_factors": 10,
 
       // Control MFA via App Authenticator (TOTP)
+      // On: staff must use TOTP (AC-M1-15); users may opt in from /settings/security.
       "totp": {
-        "enroll_enabled": false,
-        "verify_enabled": false
+        "enroll_enabled": true,
+        "verify_enabled": true
       },
 
       // Configure MFA via Phone Messaging

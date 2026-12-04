@@ -26,7 +26,10 @@ export default defineConfig({
     { name: "desktop-1280", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: `npm run dev -- --port ${PORT}`,
+    // Output is also teed to test-results/e2e-server.log for leak checks (tests/e2e/helpers/log-capture.ts).
+    command: `mkdir -p test-results && npm run dev -- --port ${PORT} 2>&1 | tee test-results/e2e-server.log`,
+    // SITE_URL must match the E2E origin: mutating routes compare Origin with it (spec 6.3).
+    env: { SITE_URL: BASE_URL },
     url: `${BASE_URL}/api/health`,
     reuseExistingServer: !CI,
     timeout: 120_000,

@@ -1,0 +1,41 @@
+import { DELETION_PAGE, HOME_BY_SPACE } from "@/lib/login-redirect";
+import type { AccountStatus, Space } from "@/types/auth";
+
+// Pure redirect rules for the proxy (AC-M1-06, AC-M1-20). No I/O.
+
+export type Area = "auth" | "main" | "teen" | "account" | "other";
+
+const AUTH_PAGES = ["/register", "/login", "/forgot-password", "/verify-email"];
+const MAIN_PAGES = ["/feed", "/verify", "/search", "/u", "/b", "/directory", "/messages", "/notifications", "/market", "/news", "/invites"];
+const under = (path: string, base: string) => path === base || path.startsWith(`${base}/`);
+
+/** Area of a path. /reset-password is "other": it needs the recovery session. */
+export function areaOf(pathname: string): Area {
+  if (AUTH_PAGES.some((p) => under(pathname, p))) return "auth";
+  if (under(pathname, "/teen")) return "teen";
+  if (under(pathname, "/settings")) return "account";
+  if (MAIN_PAGES.some((p) => under(pathname, p))) return "main";
+  return "other";
+}
+
+export type SessionInput = {
+  pathname: string;
+  signedIn: boolean;
+  space: Space | null;
+  status?: AccountStatus | null;
+};
+
+/**
+ * Redirect target for this request, or null to continue.
+ * A deactivated account (deletion pending) may open only DELETION_PAGE; its cancel and
+ * logout Server Actions post to that same page, and static assets skip the proxy.
+ */
+export function sessionRedirect(input: SessionInput): string | null {
+  const area = areaOf(input.pathname);
+  if (!input.signedIn) return area === "main" || area === "teen" || area === "account" ? "/login" : null;
+  if (input.status === "deactivated") return input.pathname === DELETION_PAGE ? null : DELETION_PAGE;
+  if (area === "auth") return input.space ? HOME_BY_SPACE[input.space] : null;
+  if (area === "main" && input.space === "teen") return HOME_BY_SPACE.teen;
+  if (area === "teen" && input.space === "main") return HOME_BY_SPACE.main;
+  return null;
+}

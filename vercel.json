@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/cron/purge-id-images", "schedule": "0 19 * * *" },
+    { "path": "/api/cron/anonymize-accounts", "schedule": "30 19 * * *" }
+  ]
+}

@@ -71,6 +71,8 @@ Continues `03-plan.md`. Same legend (`U`, `R`, `E`, `GATE`), same rules, same ho
 
 ## M5 Teen space, behind flag `teen_space` (branch `feat/m5-teen`)
 
+- TODO(TEEN_SIGNUP_CAP): `TEEN_SIGNUP_CAP` (env, default 50) is parsed in `src/config/env.ts` since M0 but not enforced yet; wire it in T-M5-05 (`trg_signup_teen`, atomic cap) and T-M5-23 (register cap message). Deferred from M1 by orchestrator decision.
+
 **Batches:** M5-A T-M5-01..06 (DB) / M5-B T-M5-07..10 (RLS) / M5-C T-M5-11..14 (RLS) / M5-D T-M5-15..18 (PAR with A to C) / M5-E T-M5-19..22 / M5-F T-M5-23..26 / M5-G T-M5-27..31 / M5-H T-M5-32..35 / M5-I T-M5-36..40.
 
 - [ ] **T-M5-01 Teen profile tables** — Files: `supabase/migrations/<ts>_m5_{teen_profiles,teen_settings,teen_signup_state,fn_teen_enabled}.sql` (`teen_enabled()` reads flag; every teen policy calls it). Deps: M2. Done: `supabase db reset`. AC: AC-M5-01, AC-M5-08, AC-M5-16.
@@ -174,6 +176,7 @@ STOP. Ask for production secrets and `RESEND_API_KEY`, and the domain decision (
 9. Cut line pressure: if time runs short, finish M2 and the M6 items T-M6-07, 09..14, 27..30 before touching M3-M5.
 10. Clock-dependent tests (age boundary, 8 h admin session, 30-day anonymize, 15-minute edit window): inject the clock in libs and use SQL `set local` or fixed timestamps in RLS tests.
 11. `docs/deploy.md` lives outside `docs/claude/` by the brief's requirement (OI-6); this is the only code-tree doc outside it, plus `README.md` and `docs/security-review.md`.
+12. Accepted (orchestrator decision 5): `/api/growth/visit` can double-count a visit when the same visitor clears cookies or uses two browsers on one day; counts are indicative, not exact.
 
 ---
 

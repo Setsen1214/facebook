@@ -1,0 +1,21 @@
+// Two-step login (TOTP) copy (AC-M1-15, settings security, Q22).
+export const mfaCopy = {
+  enrollTitle: "Хоёр шатлалт баталгаажуулалт тохируулах",
+  enrollBody: "Authenticator апп-аараа QR кодыг уншуулаад гарч ирэх 6 оронтой кодыг оруулна уу.",
+  qrAlt: "Authenticator апп-д уншуулах QR код",
+  secretLabel: "Эсвэл энэ түлхүүрийг гараар оруулна уу:",
+  challengeTitle: "Баталгаажуулах код",
+  challengeBody: "Authenticator апп дахь 6 оронтой кодыг оруулна уу.",
+  codeLabel: "6 оронтой код",
+  submit: "Баталгаажуулах",
+  codeInvalid: "6 оронтой тоо оруулна уу.",
+  codeWrong: "Код буруу эсвэл хугацаа нь дууссан байна.",
+  loading: "Ачаалж байна…",
+  panelTitle: "Хоёр шатлалт баталгаажуулалт",
+  panelOn: "Идэвхтэй байна.",
+  panelOff: "Идэвхгүй. Бүртгэлээ илүү хамгаалахын тулд асаана уу.",
+  enable: "Асаах",
+  disable: "Унтраах",
+  disabled: "Хоёр шатлалт баталгаажуулалт унтарлаа.",
+  enabled: "Хоёр шатлалт баталгаажуулалт асаалттай боллоо.",
+} as const;

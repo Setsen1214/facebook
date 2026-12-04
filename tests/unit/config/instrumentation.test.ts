@@ -9,6 +9,7 @@ const valid = {
   PHONE_HMAC_PEPPER: "p2",
   IP_HASH_SALT: "salt",
   CRON_SECRET: "cron",
+  REAUTH_SECRET: "reauth",
 };
 
 beforeEach(() => vi.resetModules());

@@ -24,6 +24,13 @@ export function formatDate(date: Date | string): string {
   return parts.replace(/-/g, ".");
 }
 
+/** Date and 24 h time in Asia/Ulaanbaatar, e.g. "2026.12.03 14:05". */
+export function formatDateTime(date: Date | string): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: TIMEZONE, hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+  return `${formatDate(d)} ${time}`;
+}
+
 /** Short relative time in Mongolian: "саяхан", "5 минутын өмнө", "2 цагийн өмнө", "3 өдрийн өмнө". */
 export function formatRelative(date: Date | string, now: Date = new Date()): string {
   const d = typeof date === "string" ? new Date(date) : date;

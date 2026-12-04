@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes .env.local for local development from `supabase status -o env`.
 // Local Supabase keys are well-known dev defaults; they still live only in .env.local (gitignored).
-// Dev-only secrets (peppers, salt, cron secret) are random and kept across runs.
+// Dev-only secrets (peppers, salt, cron and re-auth secrets) are random and kept across runs.
 // Never prints values. Usage: node scripts/local-env.mjs
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -49,6 +49,7 @@ function main() {
     PHONE_HMAC_PEPPER: keep("PHONE_HMAC_PEPPER", rand()),
     IP_HASH_SALT: keep("IP_HASH_SALT", rand()),
     CRON_SECRET: keep("CRON_SECRET", rand()),
+    REAUTH_SECRET: keep("REAUTH_SECRET", rand()),
     MAIL_FROM: keep("MAIL_FROM", "no-reply@localhost"),
     TEEN_SPACE_ENABLED: keep("TEEN_SPACE_ENABLED", "false"),
   };
