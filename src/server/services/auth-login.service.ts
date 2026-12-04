@@ -2,7 +2,8 @@ import "server-only";
 import { authErrors } from "@/lib/i18n/mn/auth";
 import { logger } from "@/lib/logger";
 import { DELETION_PAGE, isBlockedStatus, redirectFor } from "@/lib/login-redirect";
-import { fetchSessionProfile, fetchSessionState } from "@/server/db/queries/profiles";
+import { sanctionMessage } from "@/lib/sanction-message";
+import { fetchOwnSanction, fetchSessionProfile, fetchSessionState } from "@/server/db/queries/profiles";
 import { getServerClient } from "@/server/db/server-client";
 import { fail, ok } from "@/server/http";
 import { checkLimit, clearLimit, peekLimit, rateLimited, subjects, type RateDecision } from "@/server/services/rate-limit.service";
@@ -14,7 +15,7 @@ import type { LoginResult } from "@/types/auth";
 // Only failures are counted, per email-hash and per IP-hash. Once a key holds 5 failures
 // in its 15-minute window it is blocked, even with the correct password.
 // Unknown email and wrong password give the same answer. Suspended and banned accounts get
-// SUSPENDED and no session; deactivated accounts get a session restricted to /settings/deletion.
+// SUSPENDED (with the sanction reason) and no session; deactivated accounts get a session restricted to /settings/deletion.
 
 export type LoginContext = { ip: string };
 type ServerClient = Awaited<ReturnType<typeof getServerClient>>;
@@ -66,8 +67,10 @@ export async function login(input: LoginInput, ctx: LoginContext, client?: Serve
   // where the user can cancel within 30 days (orchestrator decision on AC-M1-20).
   if (profile?.status === "deactivated" && !sanctioned) return ok({ redirectTo: DELETION_PAGE });
   if (!profile || sanctioned || isBlockedStatus(profile.status)) {
+    // Read the reason with the still-open session, then end it (AC-M2-29).
+    const sanction = profile ? await fetchOwnSanction(db, userId).catch(() => null) : null;
     await db.auth.signOut({ scope: "local" });
-    return profile ? fail("SUSPENDED") : fail("INTERNAL");
+    return profile ? fail("SUSPENDED", { fields: { _form: sanctionMessage(sanction) } }) : fail("INTERNAL");
   }
 
   const touched = await db.rpc("touch_login");

@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { compressImage } from "@/lib/image-compress";
+import { uploadImage } from "@/server/actions/uploads.actions";
+
+// Image picks for posts, products and avatars (AC-M2-04, AC-M1-31): each file is
+// re-encoded in the browser (EXIF stripped), then sent alone through uploadImage, where
+// the server checks size, type and magic bytes. Previews use object URLs, revoked on
+// remove and unmount.
+
+export type UploadKind = "post" | "product" | "avatar";
+export type PickedImage = { id: string; preview: string; path: string | null; status: "uploading" | "done" | "error"; error: string | null };
+
+async function send(kind: UploadKind, file: File) {
+  let blob: Blob = file;
+  try {
+    blob = await compressImage(file);
+  } catch {
+    // Not decodable here: the server's checks decide.
+  }
+  const form = new FormData();
+  form.append("kind", kind);
+  form.append("file", new File([blob], blob === file ? file.name : `${kind}.jpg`, { type: blob.type || file.type }));
+  return uploadImage(form);
+}
+
+export function useImageUploads(kind: UploadKind, max: number) {
+  const [images, setImages] = useState<PickedImage[]>([]);
+  const live = useRef(images);
+  useEffect(() => {
+    live.current = images;
+  });
+  useEffect(() => () => live.current.forEach((i) => URL.revokeObjectURL(i.preview)), []);
+
+  const patch = (id: string, change: Partial<PickedImage>) => setImages((list) => list.map((i) => (i.id === id ? { ...i, ...change } : i)));
+
+  function add(files: FileList | File[] | null) {
+    const room = max - live.current.length;
+    for (const file of Array.from(files ?? []).slice(0, Math.max(0, room))) {
+      const id = `${Date.now()}-${Math.random()}`;
+      setImages((list) => [...list, { id, preview: URL.createObjectURL(file), path: null, status: "uploading", error: null }]);
+      void send(kind, file).then((res) =>
+        res.ok ? patch(id, { status: "done", path: res.data.path }) : patch(id, { status: "error", error: res.error.fields?.file ?? res.error.message }),
+      );
+    }
+  }
+
+  function remove(id: string) {
+    const item = live.current.find((i) => i.id === id);
+    if (item) URL.revokeObjectURL(item.preview);
+    setImages((list) => list.filter((i) => i.id !== id));
+  }
+
+  function reset() {
+    live.current.forEach((i) => URL.revokeObjectURL(i.preview));
+    setImages([]);
+  }
+
+  const paths = images.flatMap((i) => (i.path ? [i.path] : []));
+  return { images, paths, busy: images.some((i) => i.status === "uploading"), add, remove, reset, full: images.length >= max };
+}

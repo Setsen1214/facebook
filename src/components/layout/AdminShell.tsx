@@ -13,6 +13,9 @@ import { requireStaff } from "@/server/services/admin-guard.service";
 const LINKS = [
   { href: "/admin", label: adminCopy.nav.home, level: "moderator" },
   { href: "/admin/verification", label: adminCopy.nav.verification, level: "moderator" },
+  { href: "/admin/reports", label: adminCopy.nav.reports, level: "moderator" },
+  { href: "/admin/users", label: adminCopy.nav.users, level: "admin" },
+  { href: "/admin/categories", label: adminCopy.nav.categories, level: "admin" },
   { href: "/admin/sources", label: adminCopy.nav.sources, level: "admin" },
   { href: "/admin/audit", label: adminCopy.nav.audit, level: "admin" },
 ] as const;

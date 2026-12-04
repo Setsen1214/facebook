@@ -26,3 +26,15 @@ export async function fetchSessionState(db: Db): Promise<SessionState | null> {
   const { data, error } = await db.rpc("my_session_state");
   return error ? null : parseSessionState(data);
 }
+
+export type OwnSanction = { reason_code: string; reason: string | null; ends_at: string | null };
+
+/** The caller's newest sanction in force (own rows are readable), for the login message. */
+export async function fetchOwnSanction(db: Db, userId: string): Promise<OwnSanction | null> {
+  const now = new Date().toISOString();
+  const { data } = await db.from("user_sanctions").select("reason_code, reason, ends_at")
+    .eq("user_id", userId).is("lifted_at", null).lte("starts_at", now)
+    .or(`ends_at.is.null,ends_at.gt.${now}`)
+    .order("starts_at", { ascending: false }).limit(1).maybeSingle();
+  return data ?? null;
+}

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { decodeCursor } from "@/lib/cursor";
 
 vi.mock("server-only", () => ({}));
 const requireStaff = vi.fn();
@@ -12,20 +13,19 @@ const svc = await import("@/server/services/audit.service");
 const ID = "0f8b6c1e-2a3b-4c5d-8e9f-a0b1c2d3e4f5";
 const row = (i: number) => ({ id: ID, created_at: `2026-12-03T10:00:${String(i).padStart(2, "0")}.123456+00:00`, actor_id: null, action: "x", target_type: "user", target_id: null, details: {} });
 
-// AC-M1-18: admin-only viewer, keyset paging, audited writes.
+// AC-M1-18: admin-only viewer, keyset paging through lib/cursor (AC-M2-32), audited writes.
 describe("audit.service", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     requireStaff.mockResolvedValue({ ok: true, data: { userId: "a1", role: "admin" } });
   });
 
-  it("round-trips a cursor and rejects tampered ones", () => {
-    const key = { createdAt: "2026-12-03T10:00:00.123456+00:00", id: ID };
-    expect(svc.decodeAuditCursor(svc.encodeAuditCursor(key))).toEqual(key);
+  it("uses the shared lib/cursor: a tampered cursor means the first page", async () => {
+    selectAuditPage.mockResolvedValue([]);
     const evil = Buffer.from(`2026-12-03T10:00:00Z),id.gt.0|${ID}`).toString("base64url");
-    expect(svc.decodeAuditCursor(evil)).toBeNull();
-    expect(svc.decodeAuditCursor("%%%")).toBeNull();
-    expect(svc.decodeAuditCursor(undefined)).toBeNull();
+    await svc.listAuditLog(evil);
+    await svc.listAuditLog("%%%");
+    expect(selectAuditPage.mock.calls.map((c) => c[2])).toEqual([null, null]);
   });
 
   it("is admin-only", async () => {
@@ -35,13 +35,13 @@ describe("audit.service", () => {
     expect(selectAuditPage).not.toHaveBeenCalled();
   });
 
-  it("returns 50 rows and a cursor when more exist", async () => {
-    selectAuditPage.mockResolvedValue(Array.from({ length: 51 }, (_, i) => row(i % 60)));
+  it("returns 20 rows and a cursor when more exist", async () => {
+    selectAuditPage.mockResolvedValue(Array.from({ length: 21 }, (_, i) => row(i % 60)));
     const r = await svc.listAuditLog();
     if (!r.ok) throw new Error("expected ok");
-    expect(r.data.rows).toHaveLength(50);
-    expect(svc.decodeAuditCursor(r.data.nextCursor)).toEqual({ createdAt: row(49).created_at, id: ID });
-    expect(selectAuditPage).toHaveBeenCalledWith(expect.anything(), 51, null);
+    expect(r.data.rows).toHaveLength(20);
+    expect(decodeCursor(r.data.nextCursor)).toEqual({ ts: row(19).created_at, id: ID });
+    expect(selectAuditPage).toHaveBeenCalledWith(expect.anything(), 21, null);
     selectAuditPage.mockResolvedValue([row(1)]);
     expect(await svc.listAuditLog(r.data.nextCursor)).toMatchObject({ data: { nextCursor: null } });
   });

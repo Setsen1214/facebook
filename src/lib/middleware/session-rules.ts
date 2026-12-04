@@ -9,6 +9,14 @@ const AUTH_PAGES = ["/register", "/login", "/forgot-password", "/verify-email"];
 const MAIN_PAGES = ["/feed", "/verify", "/search", "/u", "/b", "/directory", "/messages", "/notifications", "/market", "/news", "/invites"];
 const under = (path: string, base: string) => path === base || path.startsWith(`${base}/`);
 
+/** Public anonymous routes with cacheable responses: no session refresh, no Set-Cookie. */
+const PUBLIC_ANON_ROUTES = ["/api/stats", "/api/health"];
+
+/** True when the proxy must skip session refresh, activity touch and the ref cookie. */
+export function isPublicAnonRoute(pathname: string): boolean {
+  return PUBLIC_ANON_ROUTES.some((p) => under(pathname, p));
+}
+
 /** Area of a path. /reset-password is "other": it needs the recovery session. */
 export function areaOf(pathname: string): Area {
   if (AUTH_PAGES.some((p) => under(pathname, p))) return "auth";

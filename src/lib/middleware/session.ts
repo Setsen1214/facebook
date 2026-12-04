@@ -6,17 +6,19 @@ import { ACTIVITY_COOKIE, activityCookieOptions, shouldTouchActivity } from "./a
 import { enforceAdmin } from "./admin-enforce";
 import { isAdminArea } from "./admin-gate";
 import { applyRefCookie } from "./ref-cookie";
-import { sessionRedirect } from "./session-rules";
+import { isPublicAnonRoute, sessionRedirect } from "./session-rules";
 import { mustEndSession, parseSessionState, UNKNOWN_STATE } from "./session-state";
 import type { Database } from "@/types/database.types";
 
 // Session refresh, activity touch and redirects for src/proxy.ts (AC-M1-06, AC-M1-09, AC-M1-20).
 
 export { applyCookiePolicy, REMEMBER_COOKIE, REMEMBER_MAX_AGE, rememberFrom } from "./cookie-policy";
-export { areaOf, sessionRedirect, type Area } from "./session-rules";
+export { areaOf, isPublicAnonRoute, sessionRedirect, type Area } from "./session-rules";
 
 /** Refreshes the session cookies, sets the ref cookie, applies space redirects and the admin gate. */
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
+  // A cacheable public response must never carry Set-Cookie (shared CDN cache).
+  if (isPublicAnonRoute(request.nextUrl.pathname)) return NextResponse.next({ request });
   const env = getEnv();
   const remember = rememberFrom(request.cookies.get(REMEMBER_COOKIE)?.value);
   let response = NextResponse.next({ request });

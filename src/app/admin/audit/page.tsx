@@ -4,7 +4,7 @@ import { AdminShell } from "@/components/layout/AdminShell";
 import { auditCopy } from "@/lib/i18n/mn/admin";
 import { listAuditLog } from "@/server/services/audit.service";
 
-// /admin/audit (admin only, AC-M1-18). Newest first, 50 per page, keyset cursor in the URL.
+// /admin/audit (admin only, AC-M1-18). Newest first, 20 per page, lib/cursor keyset cursor in the URL.
 type Props = { searchParams: Promise<{ cursor?: string }> };
 
 export default async function AuditPage({ searchParams }: Props) {

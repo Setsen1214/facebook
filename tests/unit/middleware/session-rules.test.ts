@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { shouldTouchActivity } from "@/lib/middleware/activity";
-import { areaOf, sessionRedirect } from "@/lib/middleware/session-rules";
+import { areaOf, isPublicAnonRoute, sessionRedirect } from "@/lib/middleware/session-rules";
 
 // Pure proxy rules (AC-M1-06, AC-M1-20) and the touch_activity throttle.
+
+describe("isPublicAnonRoute", () => {
+  it("skips the session work for cacheable public routes only", () => {
+    for (const p of ["/api/stats", "/api/health", "/api/stats/"]) expect(isPublicAnonRoute(p)).toBe(true);
+    for (const p of ["/api/statsx", "/api/me/export", "/stats", "/feed", "/"]) expect(isPublicAnonRoute(p)).toBe(false);
+  });
+});
 
 describe("sessionRedirect", () => {
   it("sends signed-out users from private pages to /login", () => {

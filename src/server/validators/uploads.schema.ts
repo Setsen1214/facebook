@@ -1,0 +1,36 @@
+import { z } from "zod";
+import { feedCopy as m } from "@/lib/i18n/mn/feed";
+import { detectImageKind, type ImageKind } from "@/lib/magic-bytes";
+
+// uploadImage (spec features M2, AC-M2-04, AC-M1-31): one image per call. Checked on the
+// server: size per kind (bucket limits), declared type and the real magic bytes. A dm
+// image names its conversation; the folder must be one the caller can send to.
+
+export const UPLOAD_KINDS = ["avatar", "post", "dm", "product"] as const;
+export type UploadKind = (typeof UPLOAD_KINDS)[number];
+
+const MB = 1024 * 1024;
+export const UPLOAD_MAX_BYTES: Record<UploadKind, number> = { avatar: 1 * MB, post: 4 * MB, dm: 4 * MB, product: 4 * MB };
+export const UPLOAD_MIME = ["image/jpeg", "image/png", "image/webp"] as const;
+
+export type UploadInput = { kind: UploadKind; bytes: Uint8Array; imageKind: ImageKind; conversationId?: string };
+
+export const uploadSchema = z
+  .object({
+    kind: z.enum(UPLOAD_KINDS, { message: m.imageInvalid }),
+    conversationId: z.uuid({ message: m.idInvalid }).optional(),
+    file: z
+      .instanceof(Blob, { message: m.imageNotImage })
+      .refine((f) => (UPLOAD_MIME as readonly string[]).includes(f.type), { message: m.imageNotImage }),
+  })
+  .refine((v) => v.kind !== "dm" || v.conversationId, { message: m.idInvalid, path: ["conversationId"] })
+  .refine((v) => v.file.size > 0 && v.file.size <= UPLOAD_MAX_BYTES[v.kind], { message: m.imageTooBig, path: ["file"] })
+  .transform(async (v, ctx): Promise<UploadInput> => {
+    const bytes = new Uint8Array(await v.file.arrayBuffer());
+    const imageKind = detectImageKind(bytes);
+    if (!imageKind) {
+      ctx.addIssue({ code: "custom", path: ["file"], message: m.imageNotImage });
+      return z.NEVER;
+    }
+    return { kind: v.kind, bytes, imageKind, conversationId: v.kind === "dm" ? v.conversationId : undefined };
+  });

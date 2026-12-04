@@ -8,6 +8,14 @@ import type { Database } from "@/types/database.types";
 type Db = SupabaseClient<Database>;
 
 export const ID_DOCS_BUCKET = "id-docs";
+export const AVATARS_BUCKET = "avatars";
+export const MEDIA_PUBLIC_BUCKET = "media-public";
+export const DM_MEDIA_BUCKET = "dm-media";
+
+/** Public URL of an object in a public bucket (avatars, media-public). No network call. */
+export function publicUrl(db: Db, bucket: string, path: string | null): string | null {
+  return path ? db.storage.from(bucket).getPublicUrl(path).data.publicUrl : null;
+}
 
 /** Uploads bytes; never overwrites. Returns true on success. */
 export async function uploadObject(db: Db, bucket: string, path: string, bytes: Uint8Array, contentType: string) {

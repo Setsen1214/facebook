@@ -1,41 +1,26 @@
 import "server-only";
 import { logger } from "@/lib/logger";
-import { selectAuditPage, type AuditKey, type AuditRow } from "@/server/db/queries/audit";
+import { decodeCursor, LIMIT_MAX, toPage, type Cursor } from "@/lib/cursor";
+import { selectAuditPage, type AuditRow } from "@/server/db/queries/audit";
 import { getServerClient } from "@/server/db/server-client";
 import { fail, ok } from "@/server/http";
 import { requireStaff } from "@/server/services/admin-guard.service";
 import type { ApiResult } from "@/types/api";
 
 // Audit log (AC-M1-18): write one row per admin action through write_audit() (actor is
-// forced to auth.uid() for staff), and the admin-only viewer with keyset paging.
+// forced to auth.uid() for staff), and the admin-only viewer. The viewer pages with the
+// shared lib/cursor helper like every other list (AC-M2-32): 20 rows, newest first.
 
-export const AUDIT_PAGE_SIZE = 50;
+export const AUDIT_PAGE_SIZE = LIMIT_MAX;
 export type AuditPage = { rows: AuditRow[]; nextCursor: string | null };
-
-const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-
-export function encodeAuditCursor(key: AuditKey): string {
-  return Buffer.from(`${key.createdAt}|${key.id}`, "utf8").toString("base64url");
-}
-
-/** Null for a missing or malformed cursor (first page). */
-export function decodeAuditCursor(cursor: string | null | undefined): AuditKey | null {
-  if (!cursor || cursor.length > 200) return null;
-  const [createdAt, id, extra] = Buffer.from(cursor, "base64url").toString("utf8").split("|");
-  if (extra !== undefined || !createdAt || !id || !ISO.test(createdAt) || !UUID.test(id)) return null;
-  return { createdAt, id };
-}
 
 export async function listAuditLog(cursor?: string | null): Promise<ApiResult<AuditPage>> {
   const staff = await requireStaff("admin");
   if (!staff.ok) return staff;
   const db = await getServerClient();
-  const rows = await selectAuditPage(db, AUDIT_PAGE_SIZE + 1, decodeAuditCursor(cursor));
-  const page = rows.slice(0, AUDIT_PAGE_SIZE);
-  const last = page[page.length - 1];
-  const nextCursor = rows.length > AUDIT_PAGE_SIZE && last ? encodeAuditCursor({ createdAt: last.created_at, id: last.id }) : null;
-  return ok({ rows: page, nextCursor });
+  const rows = await selectAuditPage(db, AUDIT_PAGE_SIZE + 1, decodeCursor(cursor));
+  const page = toPage(rows, AUDIT_PAGE_SIZE, (r): Cursor => ({ ts: r.created_at, id: r.id }));
+  return ok({ rows: page.items, nextCursor: page.nextCursor });
 }
 
 export type AuditEntry = { action: string; targetType: string; targetId?: string | null; details?: Record<string, unknown> };

@@ -18,7 +18,9 @@ const getServerClient = vi.fn();
 vi.mock("@/server/db/server-client", () => ({ getServerClient: (...a: unknown[]) => getServerClient(...a) }));
 const fetchSessionProfile = vi.fn();
 const fetchSessionState = vi.fn();
+const fetchOwnSanction = vi.fn();
 vi.mock("@/server/db/queries/profiles", () => ({
+  fetchOwnSanction: (...a: unknown[]) => fetchOwnSanction(...a),
   fetchSessionProfile: (...a: unknown[]) => fetchSessionProfile(...a),
   fetchSessionState: (...a: unknown[]) => fetchSessionState(...a),
 }));
@@ -39,6 +41,17 @@ describe("auth-login.service: account status (AC-M1-20a, decision 3)", () => {
     fetchSessionProfile.mockResolvedValue({ space: "main", role: "user", status: "active" });
     fetchSessionState.mockResolvedValue({ sanctioned: false });
     rpc.mockResolvedValue({ error: null });
+    fetchOwnSanction.mockResolvedValue(null);
+  });
+
+  it("shows the ban reason and the suspension end date (AC-M2-29)", async () => {
+    fetchSessionState.mockResolvedValue({ sanctioned: true });
+    fetchOwnSanction.mockResolvedValue({ reason_code: "spam", reason: "Олон удаа спам", ends_at: null });
+    const res = await login(input, ctx);
+    expect(res).toMatchObject({ error: { code: "SUSPENDED", fields: { _form: expect.stringContaining("Олон удаа спам") } } });
+    fetchOwnSanction.mockResolvedValue({ reason_code: "hate", reason: null, ends_at: "2027-01-02T00:00:00Z" });
+    expect(JSON.stringify(await login(input, ctx))).toContain("2027");
+    expect(fetchOwnSanction).toHaveBeenCalledBefore(signOut);
   });
 
   it("signs out and returns SUSPENDED for sanctioned, suspended or banned accounts", async () => {

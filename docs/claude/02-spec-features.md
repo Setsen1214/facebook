@@ -225,6 +225,7 @@ Deliverables: repo with STRUCTURE.md folders (via `apply_structure.sh`), Next.js
 | AC-M2-23 | Messages arrive in realtime in the other browser within 3 seconds; image messages work with the same upload rules; `read_at` is set when the recipient opens the chat and the sender sees a "seen" mark. |
 | AC-M2-24 | A non-participant (including staff and the sender's parent) cannot select messages (RLS test across all roles). |
 | AC-M2-25 | Block and report are available from the chat menu; reporting attaches a snapshot of the last 20 messages for staff; blocking disables the composer immediately. |
+| AC-M2-25a | While a block exists (either direction) the messages are hidden from both sides; the conversation row stays listed and shows the blocked state with the composer disabled; unblocking shows the messages again (orchestrator decision, accepted). |
 | AC-M2-26 | An unverified user and a teen cannot open or send DMs (RLS and action test). |
 | AC-M2-27 | Rate limits return `RATE_LIMITED` after: 20 posts/hour, 60 comments/hour, 30 messages/minute, 10 reports/hour (parameterized test). |
 | AC-M2-28 | User content is rendered as text: a post containing `<script>` and `<img onerror>` shows literally and executes nothing (Playwright). Links get `rel="nofollow noopener noreferrer ugc"`. |

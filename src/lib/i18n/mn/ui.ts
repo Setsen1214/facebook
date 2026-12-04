@@ -11,6 +11,7 @@ export const ui = {
     notifications: "Мэдэгдэл",
     messages: "Зурвас",
     profile: "Профайл",
+    settings: "Тохиргоо",
   },
   kit: {
     title: "UI хэрэгслийн самбар",

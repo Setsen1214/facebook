@@ -8,7 +8,10 @@ export const adminCopy = {
   toHome: "Нүүр хуудас руу буцах",
   shellTitle: "Удирдлага",
   navLabel: "Удирдлагын цэс",
-  nav: { home: "Хянах самбар", verification: "Баталгаажуулалт", sources: "Эх сурвалж", audit: "Аудитын бүртгэл" },
+  nav: {
+    home: "Хянах самбар", verification: "Баталгаажуулалт", reports: "Мэдээллүүд", users: "Хэрэглэгчид",
+    categories: "Ангилал", sources: "Эх сурвалж", audit: "Аудитын бүртгэл",
+  },
   logout: "Гарах",
   dashboardTitle: "Хянах самбар",
   dashboardBody: "Дэлгэрэнгүй үзүүлэлтүүд дараагийн шатанд нэмэгдэнэ.",

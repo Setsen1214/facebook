@@ -20,6 +20,8 @@ Files run one at a time (`fileParallelism: false`) because they share the databa
 | `users.ts` | `PERSONAS`, `ensureUser()`, `ensureAllUsers()`, `emailOf()`, `TEST_PASSWORD` | Creates one confirmed auth user per persona (idempotent). |
 | `as.ts` | `as(actor)`, `tokenFor(persona)`, `asAal1(persona)`, `claims()` | Signs the persona in with `signInWithPassword` on the local stack and returns a client carrying its JWT. Staff personas (moderator, admin) are upgraded to aal2 with a fresh TOTP factor, because the DB grants staff powers only at aal2. `asAal1()` skips the TOTP step. `as("anon")` returns the anon client. |
 | `mfa.ts` | `upgradeToAal2()` | Deletes old factors, enrolls TOTP, verifies a code, returns the aal2 token. |
+| `fresh.ts` | `freshUser()`, `dropUser()` | Throwaway confirmed Main user for destructive tests; cleanup. |
+| `social.ts` | `socialUser()`, `socialUsers()`, `postAs()`, `seedPost()`, `follow()`, `block()`, `dropAll()`, `ids()` | M2 fixtures: throwaway users (verified by default, any birthdate), posts, graph rows. Dropping the profile cascades their M2 content. |
 
 Personas: `anon`, `user_main`, `user_main_verified`, `teen`, `parent`, `moderator`, `admin`.
 Until T-M1-05 every persona is a plain `authenticated` user; T-M1-05 adds `user_roles` rows

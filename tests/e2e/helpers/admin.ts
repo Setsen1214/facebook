@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { adminCopy } from "@/lib/i18n/mn/admin";
 import { authFields } from "@/lib/i18n/mn/auth";
 import { mfaCopy } from "@/lib/i18n/mn/mfa";
+import { admin } from "../../rls/harness/admin";
 import { field } from "./forms";
 import { totp } from "./totp";
 import { E2E_PASSWORD } from "./users";
@@ -41,4 +42,10 @@ export async function adminChallenge(page: Page, email: string, secret: string) 
   await expect(page.getByRole("heading", { name: mfaCopy.challengeTitle })).toBeVisible();
   await submitCode(page, totp(secret));
   await expect(page).toHaveURL(/\/admin$/);
+}
+
+/** Number of admin_audit_log rows for an action on a target (AC-M1-18). */
+export async function audited(action: string, targetId: string): Promise<number> {
+  const { data } = await admin().from("admin_audit_log").select("id").eq("action", action).eq("target_id", targetId);
+  return (data ?? []).length;
 }

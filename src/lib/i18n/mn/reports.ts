@@ -1,0 +1,25 @@
+// Reports and moderation copy (spec features M2, AC-M2-19..21, AC-M2-25).
+export const reportsCopy = {
+  title: "Мэдээлэх",
+  reason: "Шалтгаан",
+  reasonRequired: "Шалтгаан сонгоно уу.",
+  reasons: {
+    spam: "Спам",
+    harassment: "Дарамт, доромжлол",
+    scam: "Залилан",
+    impersonation: "Хуурамч хувийн мэдээлэл",
+    minor_safety: "Хүүхдийн аюулгүй байдал",
+    hate: "Үзэн ядалт",
+    other: "Бусад",
+  },
+  note: "Нэмэлт тайлбар",
+  noteTooLong: "Тайлбар 1000 тэмдэгтээс ихгүй байна.",
+  targetInvalid: "Буруу хүсэлт.",
+  submit: "Илгээх",
+  sent: "Баярлалаа. Таны мэдээллийг ажилтан шалгана.",
+  statuses: { open: "Шалгаж байна", upheld: "Арга хэмжээ авсан", dismissed: "Зөрчил илрээгүй" },
+  decisionReasonRequired: "Шийдвэрийн шалтгааныг бичнэ үү.",
+  decisionInvalid: "Шийдвэр буруу байна.",
+  priorities: { normal: "Энгийн", high: "Өндөр", urgent: "Яаралтай" },
+  slaBreached: "Хугацаа хэтэрсэн",
+} as const;
