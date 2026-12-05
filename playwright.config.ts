@@ -1,11 +1,19 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
-// E2E needs `supabase start` and a dev server (started here unless one already runs).
+// E2E needs `supabase start` and a server (started here unless one already runs).
 // PR CI runs `--grep @smoke`; nightly runs everything. Own port so another local app on 3000
 // is never mistaken for this one.
+// The server is a production build (`next build && next start`): steadier and lighter than
+// the Turbopack dev server, and closer to production. E2E_REUSE_BUILD=1 skips the build when
+// .next/BUILD_ID exists; E2E_DEV=1 runs `next dev` instead.
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 const BASE_URL = `http://localhost:${PORT}`;
 const CI = Boolean(process.env.CI);
+const DEV = process.env.E2E_DEV === "1";
+const REUSE = process.env.E2E_REUSE_BUILD === "1" && existsSync(".next/BUILD_ID");
+const START = REUSE ? `npx next start -p ${PORT}` : `npx next build && npx next start -p ${PORT}`;
+const SERVE = DEV ? `npx next dev --port ${PORT}` : START;
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -27,11 +35,12 @@ export default defineConfig({
   ],
   webServer: {
     // Output is also teed to test-results/e2e-server.log for leak checks (tests/e2e/helpers/log-capture.ts).
-    command: `mkdir -p test-results && npm run dev -- --port ${PORT} 2>&1 | tee test-results/e2e-server.log`,
+    command: `mkdir -p test-results && (${SERVE}) 2>&1 | tee test-results/e2e-server.log`,
     // SITE_URL must match the E2E origin: mutating routes compare Origin with it (spec 6.3).
-    env: { SITE_URL: BASE_URL },
+    // TEST_UI_KIT lets the production server show /ui-kit (localhost only, src/config/env.ts).
+    env: { SITE_URL: BASE_URL, TEST_UI_KIT: "1" },
     url: `${BASE_URL}/api/health`,
     reuseExistingServer: !CI,
-    timeout: 120_000,
+    timeout: DEV || REUSE ? 120_000 : 360_000,
   },
 });

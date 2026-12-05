@@ -23,6 +23,10 @@ import { MessageComposer } from "./MessageComposer";
 // retry, and the header menu. A block hides the messages and disables the composer at once.
 type Props = { conversation: ConversationSummary & { canSend: boolean } };
 
+// Older messages load only when the top is almost reached. The feed's 400 px prefetch
+// loaded page 2 the moment a chat opened whenever page 1 overflowed by about 400 px.
+const CHAT_MARGIN = 80;
+
 export function ChatView({ conversation }: Props) {
   const me = useViewer();
   const router = useRouter();
@@ -60,7 +64,7 @@ export function ChatView({ conversation }: Props) {
       {error && <p role="alert" className="p-3 text-sm text-red-700">{error}</p>}
       {blocked && <ChatNotice text={m.blockedState} />}
       <div role="log" aria-label={m.log} aria-live="polite" className="flex flex-1 flex-col gap-2 p-3">
-        {list.loaded && list.hasMore && <InfiniteSentinel onVisible={list.loadMore} disabled={list.status !== "idle"} />}
+        {list.loaded && list.hasMore && <InfiniteSentinel onVisible={list.loadMore} disabled={list.status !== "idle"} margin={CHAT_MARGIN} />}
         {!blocked && !list.loaded && list.status !== "error" && <ChatLoading />}
         {list.status === "error" && (
           <p role="alert" className="text-center text-sm text-red-700">

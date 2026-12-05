@@ -23,11 +23,16 @@ test("loading older messages keeps the scroll anchored", async ({ page }) => {
   expect((await admin().from("messages").insert(rows)).error).toBeNull();
 
   await signIn(page, a);
+  let older = 0; // page-2 requests (the API is paged by cursor)
+  page.on("request", (r) => { if (/\/api\/messages.*cursor=/.test(r.url())) older++; });
   await page.goto(`/messages/${conv.data!.id}`);
   const log = page.getByRole("log", { name: dmCopy.log });
   await expect(log.getByTestId("message")).toHaveCount(15);
   const anchor = log.getByText("scroll msg 15", { exact: true });
   await expect(anchor).toBeVisible();
+  // Opening the chat must not load page 2 before the reader scrolls up (the sentinel margin).
+  await page.waitForTimeout(500);
+  expect(older).toBe(0);
 
   await page.evaluate(() => window.scrollTo(0, 0));
   const topBefore = (await anchor.boundingBox())!.y;

@@ -26,6 +26,8 @@ export const envSchema = z.object({
   ADMIN_EMAIL: z.string().optional(),
   ADMIN_PASSWORD: z.string().optional(),
   SUPABASE_DB_URL: z.string().optional(),
+  // Test-only: lets the E2E production server serve /ui-kit. Honoured on localhost only.
+  TEST_UI_KIT: bool,
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -61,3 +63,10 @@ export const publicEnv = {
 
 /** True in `next build` / `next start`. Dev-only pages (for example /ui-kit) return 404 when set. */
 export const isProduction = process.env.NODE_ENV === "production";
+
+/** Dev-only pages show in dev, or in an E2E production server on localhost (TEST_UI_KIT=1). */
+export function devPagesEnabled(): boolean {
+  if (!isProduction) return true;
+  const env = getEnv();
+  return env.TEST_UI_KIT && new URL(env.SITE_URL).hostname === "localhost";
+}
