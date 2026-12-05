@@ -6,26 +6,42 @@ export function isActive(pathname: string, href: string): boolean {
 
 /** Plain nav entry; the frame adds the icon. Teen accounts never get the Main links. */
 export type NavLink = { href: string; label: string; icon: string };
-type NavLabels = { home: string; search: string; market: string; news: string; messages: string; notifications: string; profile: string; settings: string };
+type NavLabels = {
+  home: string; search: string; market: string; news: string; messages: string; notifications: string;
+  profile: string; settings: string; directory: string; scamCheck: string;
+};
+/** Navigation of the signed-in frame: `all` for the desktop sidebar, `bar` + `more` for mobile. */
+export type NavSet = { all: NavLink[]; bar: NavLink[]; more: NavLink[] };
+
+/** The mobile bottom bar holds at most this many entries, the "More" button included. */
+export const MOBILE_BAR_MAX = 5;
+const BAR = ["/feed", "/market", "/messages", "/notifications"];
+const MORE = ["/search", "/directory", "/news", "/scam-check", "/settings"];
 
 /**
  * Links of the signed-in frame. A teen-space account (it can reach /settings) gets only
  * its own home and settings; the real teen navigation comes with M5.
  */
-export function navFor(me: { space: "main" | "teen"; handle: string }, t: NavLabels): NavLink[] {
+export function navFor(me: { space: "main" | "teen"; handle: string }, t: NavLabels): NavSet {
   if (me.space === "teen") {
-    return [
+    const all = [
       { href: "/teen", label: t.home, icon: "🏠" },
       { href: "/settings", label: t.settings, icon: "⚙" },
     ];
+    return { all, bar: all, more: [] };
   }
-  return [
+  const all = [
     { href: "/feed", label: t.home, icon: "🏠" },
     { href: "/search", label: t.search, icon: "🔍" },
     { href: "/market", label: t.market, icon: "🛒" },
     { href: "/news", label: t.news, icon: "📰" },
     { href: "/messages", label: t.messages, icon: "✉" },
     { href: "/notifications", label: t.notifications, icon: "🔔" },
+    { href: "/directory", label: t.directory, icon: "📇" },
+    { href: "/scam-check", label: t.scamCheck, icon: "🛡" },
     { href: me.handle ? `/u/${me.handle}` : "/settings", label: t.profile, icon: "👤" },
-  ];
+    { href: "/settings", label: t.settings, icon: "⚙" },
+  ].filter((l, i, arr) => arr.findIndex((x) => x.href === l.href) === i);
+  const pick = (hrefs: string[]) => hrefs.map((h) => all.find((l) => l.href === h)!);
+  return { all, bar: pick(BAR), more: pick(MORE) };
 }

@@ -103,7 +103,7 @@ Views: `sources_public`, `stats_public` (totals, per-source counts with min-3 ru
 | `article_sources` | `article_id`, `label`, `url` (http/https only, check) | as article | As article. At least 1 required at publish (function check). |
 | `article_corrections` | `article_id`, `editor_id`, `summary`, `before_hash`, `corrected_at` | system | Select: authenticated. Insert: only through `edit_article()`. No update/delete. |
 | `outlet_follows` | `user_id`, `outlet_id` | user | Owner only. |
-| `context_notes` | `article_id`, `author_id`, `body` (max 800), `status` (visible/hidden), `is_demo` | author | Select: author sees own always; others see only where `note_bridge_status = 'shown'`; staff all. Insert: verified author, one per user per article. |
+| `context_notes` | `article_id`, `author_id`, `body` (max 800), `status` (visible/hidden), `is_demo` | author | Select: author sees own always; others see only where `note_bridge_status = 'shown'`; staff all. Verified users may also read notes that are not yet shown (`needs_more`), so they can rate them; notes past the `hidden` threshold are visible only to their author (and staff). Insert: verified author, one per user per article. |
 | `note_ratings` | `note_id`, `rater_id`, `helpful bool` | rater | Select: owner, staff. Insert/update: verified rater, not the note author. Unique per rater per note. |
 | `note_rater_clusters` | `rater_id pk`, `cluster smallint (0/1)`, `ratings_count`, `computed_at` | system | No client access. Written by the cron service. |
 

@@ -124,6 +124,8 @@ Continues `03-plan.md`. Same legend (`U`, `R`, `E`, `GATE`), same rules, same ho
 **Batches:** M6-A T-M6-01..05 (invites + metrics) / M6-B T-M6-06..08 / M6-C T-M6-09..12 / M6-D T-M6-13..16 / M6-E T-M6-17..19 (seed libs, PAR with A to D) / M6-F T-M6-20..23 / M6-G T-M6-24..26 / M6-H T-M6-27..30 / M6-I T-M6-31..32 (after BLOCKER-B).
 Branches: `feat/m6-invites` (A), `feat/m6-hardening` (B to D), `feat/m6-seed` (E to G), `feat/m6-docs` (H, I).
 
+- TODO(ANON_STORAGE_OUTLET_DOCS): the anonymize storage scrub must also delete pending outlet certificates (bucket of `m4_storage_outlet_docs`, images only, no change to the upload rule). The M1 storage TODO covers all buckets; check this bucket is in its list when it ships.
+
 - [ ] **T-M6-01 Invites DB** — Files: `supabase/migrations/<ts>_m6_{invite_links,fn_create_invite,view_invite_stats}.sql` (max 5, verified, not demo; joined count excludes demo). Deps: M2. Done: `supabase db reset`. AC: AC-M6-01, AC-M6-02.
 - [ ] **T-M6-02 Metrics rollup + retention SQL** — Files: `supabase/migrations/<ts>_m6_{metrics_daily,fn_refresh_metrics,cron_jobs,fn_purge_metadata}.sql` (hourly refresh, demo excluded, same logic as `admin_metrics()`). Deps: T-M2-63. Done: `supabase db reset && npm run db:types`. AC: AC-M6-17, AC-M6-22.
 - [ ] **T-M6-03 Invites + metrics RLS tests** — Files: `tests/rls/{invite-links,metrics-daily}.rls.test.ts`. Do: 6th invite rejected, unverified rejected, demo rows excluded, D1 and D7 fixtures. Deps: T-M6-02. Done: `R tests/rls/invite-links.rls.test.ts tests/rls/metrics-daily.rls.test.ts`. AC: AC-M6-01, AC-M6-17, AC-M6-22.

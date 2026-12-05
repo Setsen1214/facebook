@@ -33,10 +33,10 @@ export function MainFrame({ me, actions, children }: { me: Me; actions?: ReactNo
       />
       <OfflineBanner />
       <div className="mx-auto flex w-full max-w-5xl flex-1 gap-6 px-0 py-4 sm:px-4">
-        <Sidebar items={nav} />
+        <Sidebar items={nav.all} />
         <div className="min-w-0 flex-1 pb-20 md:pb-4">{children}</div>
       </div>
-      <BottomNav items={nav} />
+      <BottomNav items={nav.bar} more={nav.more} />
     </div>
   );
 }

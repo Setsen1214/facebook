@@ -22,7 +22,9 @@ export function CancelDeletionPanel() {
       const result = await cancelDeletion();
       if (!result.ok) return setError(result.error.message);
       setDone(true);
-      router.replace("/settings");
+      // Hard navigation: a soft one could reuse a /settings prefetch (sidebar link) that was
+      // taken while the account was deactivated and still redirects to this page.
+      window.location.replace("/settings");
     });
   const signOut = () =>
     start(async () => {

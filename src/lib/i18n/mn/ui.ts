@@ -14,6 +14,10 @@ export const ui = {
     messages: "Зурвас",
     profile: "Профайл",
     settings: "Тохиргоо",
+    directory: "Лавлах",
+    scamCheck: "Луйвар шалгах",
+    more: "Бусад",
+    moreMenu: "Бусад цэс",
   },
   kit: {
     title: "UI хэрэгслийн самбар",

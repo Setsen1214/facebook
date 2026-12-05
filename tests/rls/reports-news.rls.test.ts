@@ -34,6 +34,18 @@ describe("reports on news", () => {
     expect((await owner.db.from("reports").select("id").eq("id", a.data!.id)).data).toEqual([]);
   });
 
+  it("article and note reports snapshot the content; the reporter cannot read the snapshot", async () => {
+    const a = (await report("article", article)).data!;
+    const n = (await report("note", note)).data!;
+    const rows = (await admin().from("reports").select("id, snapshot").in("id", [a.id, n.id])).data!;
+    const snap = (id: string) => rows.find((r) => r.id === id)?.snapshot as Record<string, unknown>;
+    expect(snap(a.id)).toMatchObject({ author_id: owner.id });
+    expect(typeof snap(a.id).title).toBe("string");
+    expect(snap(n.id)).toMatchObject({ author_id: author.id, article_id: article });
+    expect(typeof snap(n.id).body).toBe("string");
+    expect((await reporter.db.from("reports").select("snapshot").eq("id", a.id)).error).not.toBeNull();
+  });
+
   it("upholding with hide labels the article and the note hidden; rows stay", async () => {
     const mod = await as("moderator");
     for (const [type, id] of [["article", article], ["note", note]] as const) {

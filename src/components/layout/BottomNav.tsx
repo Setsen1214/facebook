@@ -6,13 +6,15 @@ import { ui } from "@/lib/i18n/mn/ui";
 import { cn } from "@/lib/utils";
 import { isActive } from "@/lib/nav";
 import type { NavItem } from "@/types/nav";
+import { MoreMenu } from "./MoreMenu";
 
-// Mobile tab bar (hidden from md up, where the Sidebar takes over).
-export function BottomNav({ items }: { items: NavItem[] }) {
+// Mobile tab bar (hidden from md up, where the Sidebar takes over). At most five tabs:
+// the main links plus "More" when there are further links.
+export function BottomNav({ items, more = [] }: { items: NavItem[]; more?: NavItem[] }) {
   const pathname = usePathname() ?? "/";
   return (
     <nav aria-label={ui.mainNav} className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white md:hidden">
-      <ul className="mx-auto flex max-w-lg justify-around">
+      <ul className="relative mx-auto flex max-w-lg justify-around">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
           return (
@@ -32,6 +34,11 @@ export function BottomNav({ items }: { items: NavItem[] }) {
             </li>
           );
         })}
+        {more.length > 0 && (
+          <li className="flex-1">
+            <MoreMenu items={more} />
+          </li>
+        )}
       </ul>
     </nav>
   );
