@@ -1,0 +1,52 @@
+// Scam check and scam report copy (spec features M3, AC-M3-09..14, AC-M3-16).
+// TODO(OI-4): the disclaimer and consent wording need legal review.
+export const scamCopy = {
+  checkTitle: "Луйвар шалгах",
+  searchLabel: "Хэрэглэгчийн нэр, утасны дугаар эсвэл профайлын холбоос",
+  search: "Шалгах",
+  disclaimer:
+    "Энд зөвхөн манай баг шалгаж баталсан гомдлууд харагдана. Илэрц гараагүй нь тухайн хүн найдвартай гэсэн үг биш. Гүйлгээ хийхдээ болгоомжтой байна уу.",
+  noMatch: "Батлагдсан гомдол олдсонгүй.",
+  results: "Батлагдсан гомдол",
+  decidedOn: "Шийдвэрлэсэн: {date}",
+  response: "Хариу тайлбар",
+  types: {
+    fake_listing: "Хуурамч зар",
+    non_delivery: "Бараа хүргээгүй",
+    fake_payment: "Хуурамч төлбөр",
+    impersonation: "Бусдын нэрийг ашигласан",
+    other: "Бусад",
+  },
+  subjectKinds: { username: "Хэрэглэгчийн нэр", phone: "Утасны дугаар", profile: "Профайлын холбоос" },
+  reportTitle: "Луйврын гомдол гаргах",
+  reportLink: "Гомдол гаргах",
+  fields: {
+    subjectKind: "Юугаар тодорхойлох вэ",
+    subject: "Хэрэглэгчийн нэр, дугаар эсвэл холбоос",
+    scamType: "Төрөл",
+    description: "Юу болсныг дэлгэрэнгүй бичнэ үү",
+    evidence: "Нотлох зураг (1-5)",
+    consent:
+      "Миний өгсөн мэдээлэл үнэн бөгөөд баг шалгах зорилгоор хадгалахыг зөвшөөрч байна. Гомдол батлагдвал хэрэглэгчийн нэр, төрөл, шийдвэр олон нийтэд харагдана; миний нэр харагдахгүй.",
+  },
+  submit: "Илгээх",
+  submitted: "Гомдол илгээгдлээ. Баг шалгаад шийдвэрлэнэ.",
+  errors: {
+    subjectInvalid: "Хэрэглэгчийн нэр, дугаар эсвэл холбоосоо зөв оруулна уу.",
+    phoneInvalid: "8 оронтой утасны дугаар оруулна уу.",
+    typeInvalid: "Төрлөө сонгоно уу.",
+    descriptionInvalid: "Тайлбар 20-2000 тэмдэгт байна.",
+    evidenceRequired: "1-5 нотлох зураг оруулна уу.",
+    consentRequired: "Зөвшөөрлөө тэмдэглэнэ үү.",
+    queryInvalid: "Хайх утгаа оруулна уу.",
+    idInvalid: "Буруу танигч.",
+    bodyInvalid: "Тайлбар 10-2000 тэмдэгт байна.",
+    reasonRequired: "Шалтгаан заавал бичнэ.",
+    subjectNotFound: "Ийм профайл олдсонгүй.",
+  },
+  respondTitle: "Гомдолд хариу өгөх",
+  respondKinds: { response: "Тайлбар", appeal: "Давж заалдах" },
+  respondBody: "Таны тайлбар",
+  respondSubmit: "Илгээх",
+  respondDone: "Хариу илгээгдлээ. Баг шалгана.",
+} as const;

@@ -8,6 +8,7 @@ export const ui = {
   nav: {
     home: "Нүүр",
     search: "Хайх",
+    market: "Зах",
     notifications: "Мэдэгдэл",
     messages: "Зурвас",
     profile: "Профайл",

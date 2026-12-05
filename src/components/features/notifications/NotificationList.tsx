@@ -15,8 +15,14 @@ import { markNotificationsRead } from "@/server/actions/notifications.actions";
 import type { Notification } from "@/types/notification";
 
 // /notifications (AC-M2-17): newest first through useInfiniteList, an unread dot (with
-// text), live new rows through Realtime, and "mark all read".
-const hrefOf = (n: Notification) => (n.type === "message" ? "/messages" : n.actor?.handle ? `/u/${n.actor.handle}` : null);
+// text), live new rows through Realtime, and "mark all read". A deal opens its page; a
+// staff decision on a scam report about the user opens the response form (M3).
+function hrefOf(n: Notification): string | null {
+  if (n.type === "message") return "/messages";
+  if (n.type === "deal" && n.targetId) return `/deals/${n.targetId}`;
+  if (n.type === "system" && n.targetType === "scam" && n.targetId) return `/scam-check/${n.targetId}/respond`;
+  return n.actor?.handle ? `/u/${n.actor.handle}` : null;
+}
 
 function Item({ n }: { n: Notification }) {
   const href = hrefOf(n);

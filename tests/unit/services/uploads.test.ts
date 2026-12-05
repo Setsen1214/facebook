@@ -60,6 +60,16 @@ describe("uploads (service + action)", () => {
     expect(code(await uploadImage(form({ kind: "dm", conversationId: CONV, file: file(PNG) })))).toBe("FORBIDDEN");
   });
 
+  it("listing images go to listings/<uid>/; scam evidence to scam-evidence/<reportId>/", async () => {
+    expect(pathOf(await uploadImage(form({ kind: "listing", file: file(PNG) })))).toMatch(new RegExp(`^listings/${UID}/[0-9a-f-]{36}\\.png$`));
+    expect(code(await uploadImage(form({ kind: "scam_evidence", file: file(PNG) })))).toBe("VALIDATION");
+    expect(pathOf(await uploadImage(form({ kind: "scam_evidence", reportId: CONV, file: file(PNG) })))).toMatch(new RegExp(`^${CONV}/[0-9a-f-]{36}\\.png$`));
+    const buckets = f.callsTo("storage:upload").map((c) => c.ops[0]?.[1][0]);
+    expect(buckets).toEqual(["media-public", "scam-evidence"]);
+    f.on("rpc:is_verified", { data: false });
+    expect(code(await uploadImage(form({ kind: "listing", file: file(PNG) })))).toBe("NOT_VERIFIED");
+  });
+
   it("needs a session; a refused upload is FORBIDDEN", async () => {
     f.signOut();
     expect(code(await uploadImage(form({ kind: "avatar", file: file(PNG) })))).toBe("UNAUTHENTICATED");

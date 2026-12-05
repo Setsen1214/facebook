@@ -238,7 +238,7 @@ Consent rows are insert-only. Withdrawing `cross_border` triggers the delete-acc
 - XSS: React escaping only; no `dangerouslySetInnerHTML`; user text rendered as text; links via an allowlisted linkifier that adds `rel="nofollow noopener noreferrer ugc"`; hashtags rendered as internal links.
 - CSRF: Server Actions use Next's origin check with `serverActions.allowedOrigins`. Mutating route handlers (`growth/visit`, cron excluded) verify `Origin` equals `SITE_URL`. Cookies `SameSite=Lax`, `HttpOnly`, `Secure`.
 - Headers: CSP (no inline scripts except nonce), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'`.
-- Rate limits (C1): login 5 fail/15 min per email-hash and per IP-hash; register 5/hour per IP; waitlist 5/hour per IP; report 10/hour per user; message 30/min per user; post 20/hour per user; comment 60/hour; scam report 5/day; verification submit 5/day; export 3/day.
+- Rate limits (C1): login 5 fail/15 min per email-hash and per IP-hash; register 5/hour per IP; waitlist 5/hour per IP; report 10/hour per user; message 30/min per user; post 20/hour per user; comment 60/hour; scam report 5/day; verification submit 5/day; export 3/day; listing create 20/day per user (accepted in M3).
 - Enumeration safety: login, forgot-password and register return identical messages whether or not the email exists.
 - Account lock after 3 rejected verifications; only an admin can unlock (audit logged).
 - No-adult-contact rule enforced in RLS and DB constraints (see data doc), not in services alone.

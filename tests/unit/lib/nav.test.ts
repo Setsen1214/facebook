@@ -8,7 +8,7 @@ const MAIN = ["/feed", "/search", "/messages", "/notifications", "/u/"];
 describe("navFor", () => {
   it("gives Main users the Main links", () => {
     const hrefs = navFor({ space: "main", handle: "bat" }, ui.nav).map((l) => l.href);
-    expect(hrefs).toEqual(["/feed", "/search", "/messages", "/notifications", "/u/bat"]);
+    expect(hrefs).toEqual(["/feed", "/search", "/market", "/messages", "/notifications", "/u/bat"]);
   });
 
   it("gives teen accounts only their home and settings", () => {

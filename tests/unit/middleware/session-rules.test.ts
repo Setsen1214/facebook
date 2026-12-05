@@ -34,6 +34,18 @@ describe("sessionRedirect", () => {
     expect(areaOf("/feedback")).toBe("other");
     expect(areaOf("/u/bat")).toBe("main");
   });
+
+  it("M3: market, deals, scam report and respond are login-only; /scam-check stays public", () => {
+    const id = "44444444-4444-4444-8444-444444444444";
+    const login = ["/market", "/market/new", "/market/mine", `/market/${id}`, "/deals", `/deals/${id}`, "/scam-report/new", `/scam-check/${id}/respond`];
+    for (const p of login) expect(sessionRedirect({ pathname: p, signedIn: false, space: null })).toBe("/login");
+    for (const p of ["/scam-check", "/scam-check/", `/scam-check/${id}`, "/api/scam-check"]) {
+      expect(sessionRedirect({ pathname: p, signedIn: false, space: null })).toBeNull();
+    }
+    expect(areaOf("/dealsx")).toBe("other");
+    expect(areaOf(`/scam-check/${id}/respondx`)).toBe("other");
+    expect(sessionRedirect({ pathname: `/scam-check/${id}/respond`, signedIn: true, space: "teen" })).toBe("/teen");
+  });
 });
 
 describe("deactivated accounts (AC-M1-20)", () => {

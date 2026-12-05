@@ -235,6 +235,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"deals": {
+                  Row: {
+                    "buyer_confirmed_at": string | null,"buyer_id": string,"completed_at": string | null,"conversation_id": string | null,"created_at": string,"id": string,"listing_id": string,"seller_confirmed_at": string | null,"seller_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buyer_confirmed_at"?: string | null,"buyer_id": string,"completed_at"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"id"?: string,"listing_id": string,"seller_confirmed_at"?: string | null,"seller_id": string
+                  }
+                  Update: {
+                    "buyer_confirmed_at"?: string | null,"buyer_id"?: string,"completed_at"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"id"?: string,"listing_id"?: string,"seller_confirmed_at"?: string | null,"seller_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "deals_buyer_id_fkey"
+      columns: ["buyer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "deals_conversation_id_fkey"
+      columns: ["conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "deals_listing_id_fkey"
+      columns: ["listing_id"]
+isOneToOne: false
+      referencedRelation: "listings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "deals_seller_id_fkey"
+      columns: ["seller_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"feature_flags": {
                   Row: {
                     "created_at": string,"enabled": boolean,"name": string,"updated_at": string,"updated_by": string | null
@@ -318,6 +356,52 @@ isOneToOne: false
                     {
       foreignKeyName: "likes_user_id_fkey"
       columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"listing_images": {
+                  Row: {
+                    "created_at": string,"id": string,"listing_id": string,"path": string,"position": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"listing_id": string,"path": string,"position": number
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"listing_id"?: string,"path"?: string,"position"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "listing_images_listing_id_fkey"
+      columns: ["listing_id"]
+isOneToOne: false
+      referencedRelation: "listings"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"listings": {
+                  Row: {
+                    "category_id": string,"city": string,"condition": string,"created_at": string,"description": string | null,"id": string,"is_demo": boolean,"moderation_reason": string | null,"price_mnt": number,"seller_id": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id": string,"city": string,"condition": string,"created_at"?: string,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"price_mnt": number,"seller_id"?: string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category_id"?: string,"city"?: string,"condition"?: string,"created_at"?: string,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"price_mnt"?: number,"seller_id"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "listings_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "listings_seller_id_fkey"
+      columns: ["seller_id"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -561,6 +645,116 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"reviews": {
+                  Row: {
+                    "author_id": string,"body": string | null,"created_at": string,"deal_id": string,"id": string,"is_demo": boolean,"stars": number,"subject_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string,"body"?: string | null,"created_at"?: string,"deal_id": string,"id"?: string,"is_demo"?: boolean,"stars": number,"subject_id": string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string | null,"created_at"?: string,"deal_id"?: string,"id"?: string,"is_demo"?: boolean,"stars"?: number,"subject_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reviews_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reviews_deal_id_fkey"
+      columns: ["deal_id"]
+isOneToOne: false
+      referencedRelation: "deals"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reviews_subject_id_fkey"
+      columns: ["subject_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"scam_evidence": {
+                  Row: {
+                    "created_at": string,"id": string,"path": string,"report_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"path": string,"report_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"path"?: string,"report_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "scam_evidence_report_id_fkey"
+      columns: ["report_id"]
+isOneToOne: false
+      referencedRelation: "scam_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "scam_evidence_report_id_fkey"
+      columns: ["report_id"]
+isOneToOne: false
+      referencedRelation: "scam_reports"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"scam_reports": {
+                  Row: {
+                    "created_at": string,"decided_at": string | null,"decided_by": string | null,"decision_reason": string | null,"description": string,"id": string,"is_demo": boolean,"reporter_id": string,"scam_type": string,"status": string,"subject_kind": string,"subject_phone_hmac": string | null,"subject_profile_id": string | null,"subject_username": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_reason"?: string | null,"description": string,"id"?: string,"is_demo"?: boolean,"reporter_id"?: string,"scam_type": string,"status"?: string,"subject_kind": string,"subject_phone_hmac"?: string | null,"subject_profile_id"?: string | null,"subject_username"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_reason"?: string | null,"description"?: string,"id"?: string,"is_demo"?: boolean,"reporter_id"?: string,"scam_type"?: string,"status"?: string,"subject_kind"?: string,"subject_phone_hmac"?: string | null,"subject_profile_id"?: string | null,"subject_username"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "scam_reports_subject_profile_id_fkey"
+      columns: ["subject_profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"scam_responses": {
+                  Row: {
+                    "author_id": string,"body": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"decision_reason": string | null,"id": string,"kind": string,"report_id": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body": string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_reason"?: string | null,"id"?: string,"kind": string,"report_id": string,"status"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_reason"?: string | null,"id"?: string,"kind"?: string,"report_id"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "scam_responses_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "scam_responses_report_id_fkey"
+      columns: ["report_id"]
+isOneToOne: false
+      referencedRelation: "scam_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "scam_responses_report_id_fkey"
+      columns: ["report_id"]
+isOneToOne: false
+      referencedRelation: "scam_reports"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"source_visits": {
                   Row: {
                     "count": number,"day": string,"source_id": string
@@ -597,6 +791,26 @@ isOneToOne: false
       foreignKeyName: "sources_owner_id_fkey"
       columns: ["owner_id"]
 isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"trust_scores": {
+                  Row: {
+                    "breakdown": NonNullable<Json>,"computed_at": string,"score": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "breakdown": NonNullable<Json>,"computed_at"?: string,"score": number,"user_id": string
+                  }
+                  Update: {
+                    "breakdown"?: NonNullable<Json>,"computed_at"?: string,"score"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trust_scores_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
@@ -720,6 +934,14 @@ isOneToOne: true
                         Relationships: [
                     
                   ]
+                },"scam_public": {
+                  Row: {
+                    "decided_at": string | null,"decision_summary": string | null,"id": string,"is_demo": boolean,"response": string | null,"scam_type": string,"subject_handle": string | null,"subject_kind": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"sources_public": {
                   Row: {
                     "label": string,"slug": string
@@ -773,6 +995,9 @@ isOneToOne: true
               "created_at": string,"display_name": string,"handle": string,"id": string,"role": string,"space": string,"status": string,"verified": boolean
             }[]
                            },
+"anonymize_market":
+{ Args: { "p_tomb": string,"p_uid": string }; Returns: undefined
+                           },
 "anonymize_social":
 { Args: { "p_uid": string }; Returns: undefined
                            },
@@ -794,6 +1019,12 @@ isOneToOne: true
 "check_rate_limit":
 { Args: { "max": number,"scope": string,"subject": string,"window_sec": number }; Returns: Json
                            },
+"compute_trust_score":
+{ Args: { "p_uid": string }; Returns: Json
+                           },
+"confirm_deal":
+{ Args: { "p_deal": string }; Returns: Json
+                           },
 "conversation_peer":
 { Args: { "p_conversation": string }; Returns: string
                            },
@@ -802,6 +1033,12 @@ isOneToOne: true
                            },
 "decide_report":
 { Args: { "p_content_action"?: string,"p_decision": string,"p_id": string,"p_reason": string }; Returns: undefined
+                           },
+"decide_scam_report":
+{ Args: { "p_decision": string,"p_id": string,"p_reason": string }; Returns: undefined
+                           },
+"decide_scam_response":
+{ Args: { "p_decision": string,"p_id": string,"p_reason": string }; Returns: undefined
                            },
 "decide_verification":
 { Args: { "p_decision": string,"p_hmac"?: string,"p_reason_code"?: string,"p_reason_note"?: string,"p_request": string }; Returns: Json
@@ -887,6 +1124,29 @@ isOneToOne: true
 "request_account_deletion":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"respond_scam_report":
+{ Args: { "p_body": string,"p_kind": string,"p_report": string }; Returns: string
+                           },
+"scam_check":
+{ Args: { "p_handle"?: string,"p_phone_hmac"?: string }; Returns: {
+              "decided_at": string | null,
+"decision_summary": string | null,
+"id": string,
+"is_demo": boolean,
+"response": string | null,
+"scam_type": string,
+"subject_handle": string | null,
+"subject_kind": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "scam_public"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"scam_folder_writable":
+{ Args: { "p_folder": string }; Returns: boolean
+                           },
 "search_businesses":
 { Args: { "p_id"?: string,"p_limit"?: number,"p_q": string,"p_ts"?: string }; Returns: {
               "avatar_path": string | null,
@@ -943,6 +1203,12 @@ isOneToOne: true
 "search_query":
 { Args: { "p_q": string }; Returns: string
                            },
+"start_deal":
+{ Args: { "p_listing": string }; Returns: string
+                           },
+"submit_scam_report":
+{ Args: { "p_consent_version": string,"p_description": string,"p_handle": string,"p_id": string,"p_paths": (string)[],"p_phone_hmac": string,"p_scam_type": string,"p_subject_kind": string }; Returns: string
+                           },
 "submit_verification":
 { Args: { "p_front": string,"p_request": string,"p_selfie": string }; Returns: undefined
                            },
@@ -951,6 +1217,9 @@ isOneToOne: true
                            },
 "touch_login":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"trust_breakdown":
+{ Args: { "p_deals": number,"p_old": boolean,"p_reviews": number,"p_scams": number,"p_star_sum": number,"p_verified": boolean }; Returns: Json
                            },
 "unlock_verification":
 { Args: { "p_reason": string,"p_user": string }; Returns: undefined

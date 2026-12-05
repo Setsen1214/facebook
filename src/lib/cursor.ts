@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 // Opaque keyset cursor for every M2 list (spec features "Cursor pagination contract",
-// AC-M2-11, AC-M2-32). base64url of JSON { tier?, ts, id }. Pure, no I/O.
+// AC-M2-11, AC-M2-32). base64url of JSON { tier?, n?, ts, id }; n is a whole-number sort
+// key (listing price, M3). Pure, no I/O.
 
 export const LIMIT_MIN = 10;
 export const LIMIT_MAX = 20;
@@ -10,6 +11,7 @@ export const LIMIT_DEFAULT = 15;
 const cursorShape = z
   .object({
     tier: z.number().int().min(0).max(9).optional(),
+    n: z.number().int().min(0).max(10_000_000_000).optional(),
     ts: z.iso.datetime({ offset: true }),
     id: z.uuid(),
   })

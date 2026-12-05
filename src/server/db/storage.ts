@@ -11,6 +11,7 @@ export const ID_DOCS_BUCKET = "id-docs";
 export const AVATARS_BUCKET = "avatars";
 export const MEDIA_PUBLIC_BUCKET = "media-public";
 export const DM_MEDIA_BUCKET = "dm-media";
+export const SCAM_EVIDENCE_BUCKET = "scam-evidence";
 
 /** Public URL of an object in a public bucket (avatars, media-public). No network call. */
 export function publicUrl(db: Db, bucket: string, path: string | null): string | null {

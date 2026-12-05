@@ -1,0 +1,22 @@
+// Staff scam queue copy (spec features M3, AC-M3-13, AC-M3-14).
+export const adminScamCopy = {
+  title: "Луйврын гомдол",
+  caption: "Нээлттэй гомдлууд, хуучин нь эхэндээ. Шийдвэр бүрд шалтгаан заавал бичнэ.",
+  reports: "Нээлттэй гомдол",
+  responses: "Хариу тайлбар, давж заалдах",
+  empty: "Нээлттэй гомдол алга.",
+  responsesEmpty: "Хүлээгдэж буй хариу алга.",
+  subject: "Хэнд: {subject}",
+  phoneSubject: "Утасны дугаар (нууцлагдсан)",
+  evidence: "Нотлох зураг {n}",
+  own: "Таны өөрийн гомдол тул шийдэх боломжгүй.",
+  decision: "Шийдвэр",
+  uphold: "Батлах",
+  dismiss: "Хэрэгсэхгүй",
+  accept: "Хүлээн авах (гомдол цуцлагдана)",
+  reject: "Татгалзах",
+  reason: "Шалтгаан",
+  submit: "Шийдвэр хадгалах",
+  done: "Шийдвэр хадгалагдлаа.",
+  report: "Гомдол: {id}",
+} as const;

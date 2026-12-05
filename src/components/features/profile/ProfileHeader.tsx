@@ -11,15 +11,18 @@ import { ReportDialog } from "@/components/features/feed/ReportDialog";
 import { profileCopy as m } from "@/lib/i18n/mn/profile";
 import { openConversation } from "@/server/actions/messages.actions";
 import { block, follow, mute, unblock, unfollow, unmute } from "@/server/actions/social.actions";
+import type { TrustView } from "@/types/market";
 import type { ProfileView } from "@/types/profile";
 import { EditProfileForm } from "./EditProfileForm";
+import { TrustPanel } from "./TrustPanel";
 
 // Profile header (AC-M2-01, AC-M2-14..16, AC-M1-40): avatar, name with badge, bio, city;
 // own profile: edit and privacy link; others: follow, message, mute, block, report.
+// The trust score with its explanation sits under the bio (AC-M3-07).
 type Rel = { following: boolean; muted: boolean; blockedByMe: boolean };
 type Action = (input: unknown) => Promise<{ ok: boolean; error?: { message: string } }>;
 
-export function ProfileHeader({ profile }: { profile: ProfileView }) {
+export function ProfileHeader({ profile, trust = null }: { profile: ProfileView; trust?: TrustView | null }) {
   const router = useRouter();
   const [rel, setRel] = useState<Rel>({ following: profile.following, muted: profile.muted, blockedByMe: profile.blockedByMe });
   const [dialog, setDialog] = useState<"edit" | "report" | null>(null);
@@ -61,6 +64,7 @@ export function ProfileHeader({ profile }: { profile: ProfileView }) {
         )}
       </div>
       {profile.bio && <p className="mt-3 whitespace-pre-wrap break-words text-gray-900">{profile.bio}</p>}
+      <div className="mt-3"><TrustPanel trust={trust} /></div>
       {rel.blockedByMe && <p role="status" className="mt-3 rounded bg-amber-100 p-2 text-sm text-amber-950">{m.blockedNotice}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         {profile.isSelf ? (

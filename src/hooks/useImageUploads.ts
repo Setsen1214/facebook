@@ -9,10 +9,10 @@ import { uploadImage } from "@/server/actions/uploads.actions";
 // the server checks size, type and magic bytes. Previews use object URLs, revoked on
 // remove and unmount.
 
-export type UploadKind = "post" | "product" | "avatar";
+export type UploadKind = "post" | "product" | "avatar" | "listing" | "scam_evidence";
 export type PickedImage = { id: string; preview: string; path: string | null; status: "uploading" | "done" | "error"; error: string | null };
 
-async function send(kind: UploadKind, file: File) {
+async function send(kind: UploadKind, file: File, reportId?: string) {
   let blob: Blob = file;
   try {
     blob = await compressImage(file);
@@ -21,11 +21,13 @@ async function send(kind: UploadKind, file: File) {
   }
   const form = new FormData();
   form.append("kind", kind);
+  if (reportId) form.append("reportId", reportId);
   form.append("file", new File([blob], blob === file ? file.name : `${kind}.jpg`, { type: blob.type || file.type }));
   return uploadImage(form);
 }
 
-export function useImageUploads(kind: UploadKind, max: number) {
+/** `reportId` names the evidence folder of a scam report (kind scam_evidence). */
+export function useImageUploads(kind: UploadKind, max: number, reportId?: string) {
   const [images, setImages] = useState<PickedImage[]>([]);
   const live = useRef(images);
   useEffect(() => {
@@ -40,7 +42,7 @@ export function useImageUploads(kind: UploadKind, max: number) {
     for (const file of Array.from(files ?? []).slice(0, Math.max(0, room))) {
       const id = `${Date.now()}-${Math.random()}`;
       setImages((list) => [...list, { id, preview: URL.createObjectURL(file), path: null, status: "uploading", error: null }]);
-      void send(kind, file).then((res) =>
+      void send(kind, file, reportId).then((res) =>
         res.ok ? patch(id, { status: "done", path: res.data.path }) : patch(id, { status: "error", error: res.error.fields?.file ?? res.error.message }),
       );
     }
@@ -52,11 +54,24 @@ export function useImageUploads(kind: UploadKind, max: number) {
     setImages((list) => list.filter((i) => i.id !== id));
   }
 
+  /** Moves an image one place earlier (-1) or later (+1); the order is the display order. */
+  function move(id: string, step: -1 | 1) {
+    setImages((list) => {
+      const from = list.findIndex((i) => i.id === id);
+      const to = from + step;
+      if (from < 0 || to < 0 || to >= list.length) return list;
+      const next = [...list];
+      const [item] = next.splice(from, 1);
+      if (item) next.splice(to, 0, item);
+      return next;
+    });
+  }
+
   function reset() {
     live.current.forEach((i) => URL.revokeObjectURL(i.preview));
     setImages([]);
   }
 
   const paths = images.flatMap((i) => (i.path ? [i.path] : []));
-  return { images, paths, busy: images.some((i) => i.status === "uploading"), add, remove, reset, full: images.length >= max };
+  return { images, paths, busy: images.some((i) => i.status === "uploading"), add, remove, move, reset, full: images.length >= max };
 }

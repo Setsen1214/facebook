@@ -22,6 +22,8 @@ export const LIMITS = {
   post: { windowSec: HOUR, max: 20 },
   comment: { windowSec: HOUR, max: 60 },
   scam_report: { windowSec: DAY, max: 5 },
+  listing: { windowSec: DAY, max: 20 },
+  scam_check: { windowSec: MINUTE, max: 30 },
   verification_submit: { windowSec: DAY, max: 5 },
   export: { windowSec: DAY, max: 3 },
 } as const;
