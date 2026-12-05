@@ -32,7 +32,12 @@ export default async function MyListingsPage() {
           {res.data.items.map((l) => (
             <li key={l.id} className="flex flex-col gap-2">
               <ListingCard listing={l} showStatus />
-              <MarkSoldButton id={l.id} status={l.status} />
+              <div className="flex flex-wrap items-center gap-3">
+                <MarkSoldButton id={l.id} status={l.status} />
+                {l.status !== "removed" && (
+                  <Link href={`/market/${l.id}/edit`} className={link} aria-label={`${m.edit}: ${l.title}`}>{m.edit}</Link>
+                )}
+              </div>
             </li>
           ))}
         </ul>

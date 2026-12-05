@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { dropScamData } from "../rls/harness/scam-cleanup";
 import { scamCopy as m } from "@/lib/i18n/mn/scam";
 import { audited } from "./helpers/admin";
-import { clearStaleScamReports } from "./helpers/market";
 import { anonChecker, decideInQueue, submitReport } from "./helpers/scam";
 import { axeViolations, mainUser, secondBrowser, signIn } from "./helpers/social";
 import { reviewer } from "./helpers/verification";
@@ -10,11 +10,14 @@ import { reviewer } from "./helpers/verification";
 // audit row, public check by username and profile link with the disclaimer, the accused
 // responds from the notification, the response shows publicly, staff accept, entry gone.
 
-test.beforeAll(clearStaleScamReports);
+// Each run deletes the reports (and evidence files) it filed, so none are left in the queue.
+const filed: string[] = [];
+test.afterAll(() => dropScamData(filed));
 
 test("report, uphold, public check, response and accept", async ({ page, browser }) => {
   test.setTimeout(120_000);
   const [reporter, accused] = await Promise.all([mainUser("scr"), mainUser("sca")]);
+  filed.push(reporter.id, accused.id);
   const description = `Мөнгө авсан ч бараа ирүүлээгүй ${accused.id.slice(0, 8)}`;
   await signIn(page, reporter);
   await page.goto("/scam-report/new");

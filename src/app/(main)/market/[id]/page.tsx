@@ -54,6 +54,7 @@ export default async function ListingPage({ params }: Props) {
       {l.isMine ? (
         <div className="flex flex-wrap items-center gap-3">
           <MarkSoldButton id={l.id} status={l.status} />
+          <Link href={`/market/${l.id}/edit`} className="inline-flex min-h-11 items-center font-medium text-blue-800 underline">{m.edit}</Link>
           <Link href="/deals" className="inline-flex min-h-11 items-center font-medium text-blue-800 underline">{m.dealsLink}</Link>
         </div>
       ) : (

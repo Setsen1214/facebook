@@ -4,6 +4,7 @@ import { as } from "./harness/as";
 import type { FreshUser } from "./harness/fresh";
 import { submitScam } from "./harness/market";
 import { dropAll, socialUsers } from "./harness/social";
+import { dropScamData } from "./harness/scam-cleanup";
 
 // scam_responses (AC-M3-13): the accused answers an upheld report; staff accept or reject.
 let reporter: FreshUser, accused: FreshUser, other: FreshUser;
@@ -23,7 +24,10 @@ beforeAll(async () => {
   [reporter, accused, other] = await socialUsers("rr", "ra", "ro");
   handle = (await admin().from("profiles").select("handle").eq("id", accused.id).single()).data!.handle as string;
 });
-afterAll(() => dropAll([reporter, accused, other]));
+afterAll(async () => {
+  await dropScamData([reporter, accused, other]);
+  await dropAll([reporter, accused, other]);
+});
 
 describe("scam_responses", () => {
   it("only the accused responds, only on an upheld report, one open at a time", async () => {

@@ -7,27 +7,38 @@ import { Textarea } from "@/components/ui/Textarea";
 import { useActionForm } from "@/hooks/useActionForm";
 import { useImageUploads } from "@/hooks/useImageUploads";
 import { marketCopy as m } from "@/lib/i18n/mn/market";
-import { createListing } from "@/server/actions/market.actions";
+import { createListing, updateListing } from "@/server/actions/market.actions";
 import type { Category } from "@/types/business";
-import type { ListingCondition } from "@/types/market";
+import type { Listing, ListingCondition } from "@/types/market";
 import { PhotoPicker } from "./PhotoPicker";
 import { PriceInput } from "./PriceInput";
 import { SelectField } from "./SelectField";
 
-// New listing (AC-M3-01, AC-M3-02): title, price in ₮, category, city, condition,
-// description and up to 6 photos in the chosen order. Verified users only; the server
-// re-checks every rule (the trigger rejects a 7th photo).
+// New or edited listing (AC-M3-01, AC-M3-02): title, price in ₮, category, city, condition,
+// description and up to 6 photos in the chosen order. Create needs a verified user; edit
+// (with `listing`) is the seller's own, photos can be added, removed and reordered. The
+// server re-checks every rule (the trigger rejects a 7th photo).
 export const MAX_LISTING_PHOTOS = 6;
 const CONDITIONS = Object.keys(m.conditions) as ListingCondition[];
 
-export function ListingForm({ categories }: { categories: Category[] }) {
+type Props = { categories: Category[]; listing?: Listing };
+
+const initialValues = (l?: Listing): Record<string, string> =>
+  l ? { title: l.title, priceMnt: String(l.priceMnt), categoryId: l.categoryId, city: l.city, condition: l.condition, description: l.description ?? "" } : {};
+
+export function ListingForm({ categories, listing }: Props) {
   const router = useRouter();
-  const photos = useImageUploads("listing", MAX_LISTING_PHOTOS);
-  const form = useActionForm(createListing, {
-    toInput: (fd) => ({ ...Object.fromEntries(fd), imagePaths: photos.paths }),
-    onSuccess: (listing) => router.push(`/market/${listing.id}`),
+  const initial = listing?.imagePaths.map((path, i) => ({ path, url: listing.imageUrls[i] ?? "" }));
+  const photos = useImageUploads("listing", MAX_LISTING_PHOTOS, undefined, initial);
+  const form = useActionForm(listing ? updateListing : createListing, {
+    toInput: (fd) => ({ ...Object.fromEntries(fd), ...(listing ? { id: listing.id } : {}), imagePaths: photos.paths }),
+    onSuccess: (saved) => {
+      router.push(`/market/${saved.id}`);
+      if (listing) router.refresh();
+    },
   });
-  const value = (name: string) => form.lastValue(name) ?? "";
+  const defaults = initialValues(listing);
+  const value = (name: string) => form.lastValue(name) ?? defaults[name] ?? "";
   return (
     <form action={form.formAction} className="flex flex-col gap-4" noValidate>
       <Input label={m.fields.title} name="title" defaultValue={value("title")} maxLength={80} error={form.fieldError("title")} required />
@@ -44,7 +55,7 @@ export function ListingForm({ categories }: { categories: Category[] }) {
         {form.fieldError("imagePaths") && <span role="alert" className="text-sm text-red-700">{form.fieldError("imagePaths")}</span>}
       </fieldset>
       {form.formError && <p role="alert" className="text-sm text-red-700">{form.formError}</p>}
-      <Button type="submit" loading={form.pending} disabled={photos.busy}>{m.newListing}</Button>
+      <Button type="submit" loading={form.pending} disabled={photos.busy}>{listing ? m.save : m.newListing}</Button>
     </form>
   );
 }

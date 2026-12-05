@@ -1,5 +1,5 @@
-// M3 E2E fixtures: the seeded listing category, service-role listings and scam queue
-// hygiene. Listings made here skip the form (the form itself is tested once).
+// M3 E2E fixtures: the seeded listing category and service-role listings. Listings made
+// here skip the form (the form itself is tested once).
 import { admin } from "../../rls/harness/admin";
 
 type Category = { id: string; nameMn: string };
@@ -25,15 +25,4 @@ export async function seedListing(sellerId: string, seed: ListingSeed): Promise<
   }).select("id").single();
   if (error || !data) throw new Error(`seed listing failed: ${error?.message}`);
   return data.id;
-}
-
-/**
- * The staff queue shows the 50 oldest open reports. Open reports left by earlier RLS or
- * E2E runs (older than 30 minutes) are dismissed first, so this run's report is listed.
- */
-export async function clearStaleScamReports() {
-  const cutoff = new Date(Date.now() - 30 * 60_000).toISOString();
-  const { error } = await admin().from("scam_reports").update({ status: "dismissed", decided_at: new Date().toISOString(), decision_reason: "e2e cleanup" })
-    .eq("status", "open").lt("created_at", cutoff);
-  if (error) throw new Error(`scam cleanup failed: ${error.message}`);
 }

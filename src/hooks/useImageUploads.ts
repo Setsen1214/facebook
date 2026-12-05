@@ -26,9 +26,16 @@ async function send(kind: UploadKind, file: File, reportId?: string) {
   return uploadImage(form);
 }
 
-/** `reportId` names the evidence folder of a scam report (kind scam_evidence). */
-export function useImageUploads(kind: UploadKind, max: number, reportId?: string) {
-  const [images, setImages] = useState<PickedImage[]>([]);
+export type ExistingImage = { path: string; url: string };
+const existing = (list: ExistingImage[]): PickedImage[] =>
+  list.map((e) => ({ id: e.path, preview: e.url, path: e.path, status: "done", error: null }));
+
+/**
+ * `reportId` names the evidence folder of a scam report (kind scam_evidence). `initial`
+ * lists already stored images (edit forms); they start as uploaded, in that order.
+ */
+export function useImageUploads(kind: UploadKind, max: number, reportId?: string, initial: ExistingImage[] = []) {
+  const [images, setImages] = useState<PickedImage[]>(() => existing(initial));
   const live = useRef(images);
   useEffect(() => {
     live.current = images;

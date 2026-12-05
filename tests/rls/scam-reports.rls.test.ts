@@ -5,6 +5,7 @@ import { as } from "./harness/as";
 import type { FreshUser } from "./harness/fresh";
 import { submitScam } from "./harness/market";
 import { dropAll, socialUser, socialUsers } from "./harness/social";
+import { dropScamData } from "./harness/scam-cleanup";
 
 // scam_reports RLS (AC-M3-09, AC-M3-10, AC-M3-11, AC-M3-14, AC-M3-17).
 let reporter: FreshUser, other: FreshUser, accused: FreshUser, unverified: FreshUser;
@@ -18,7 +19,10 @@ beforeAll(async () => {
   unverified = await socialUser("su", { verified: false });
   handle = (await admin().from("profiles").select("handle").eq("id", accused.id).single()).data!.handle as string;
 });
-afterAll(() => dropAll([reporter, other, accused, unverified]));
+afterAll(async () => {
+  await dropScamData([reporter, other, accused, unverified]);
+  await dropAll([reporter, other, accused, unverified]);
+});
 
 describe("submit_scam_report", () => {
   it("needs a verified reporter and 1-5 own evidence files", async () => {

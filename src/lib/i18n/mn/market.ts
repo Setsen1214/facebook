@@ -3,6 +3,7 @@ export const marketCopy = {
   title: "Зах",
   newListing: "Зар нэмэх",
   myListings: "Миний зарууд",
+  editListing: "Зар засах",
   fields: {
     title: "Гарчиг",
     price: "Үнэ (₮)",

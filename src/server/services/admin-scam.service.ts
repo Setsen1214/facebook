@@ -1,7 +1,7 @@
 import "server-only";
 import { fetchAuthors } from "@/server/db/queries/authors";
 import { getServerClient } from "@/server/db/server-client";
-import { signedUrls } from "@/server/db/storage";
+import { SCAM_EVIDENCE_BUCKET, signedUrls } from "@/server/db/storage";
 import { fail, ok } from "@/server/http";
 import { requireStaff } from "@/server/services/admin-guard.service";
 import type { ApiResult } from "@/types/api";
@@ -13,7 +13,6 @@ import type { ScamQueueItem, ScamResponseItem, ScamType } from "@/types/scam";
 // through 10-minute signed URLs that storage RLS allows only to staff and the reporter.
 // Decisions need a reason; the DB functions write the audit row and the notifications.
 
-export const SCAM_EVIDENCE_BUCKET = "scam-evidence";
 const QUEUE_SIZE = 50;
 const SIGNED_URL_SEC = 600;
 const DECIDE_ERRORS: Record<string, "VALIDATION" | "NOT_FOUND" | "FORBIDDEN"> = { "22023": "VALIDATION", P0002: "NOT_FOUND", "42501": "FORBIDDEN" };

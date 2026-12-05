@@ -5,6 +5,7 @@ import type { FreshUser } from "./harness/fresh";
 import { completedDeal } from "./harness/market";
 import { dropAll, socialUser, socialUsers } from "./harness/social";
 import { markVerified } from "./harness/users";
+import { dropScamData } from "./harness/scam-cleanup";
 
 // trust_scores (AC-M3-07, AC-M3-08): public to Main, written only by compute_trust_score
 // in the same transaction as a completed deal, a review, an upheld scam report, verification.
@@ -16,7 +17,10 @@ beforeAll(async () => {
   [a, b] = await socialUsers("ta1", "tb1");
   late = await socialUser("tl1", { verified: false });
 });
-afterAll(() => dropAll([a, b, late]));
+afterAll(async () => {
+  await dropScamData([a, b, late]);
+  await dropAll([a, b, late]);
+});
 
 describe("trust_scores", () => {
   it("verification computes the score: 50 + 10", async () => {

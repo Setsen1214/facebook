@@ -4,6 +4,7 @@ import type { FreshUser } from "./harness/fresh";
 import { submitScam } from "./harness/market";
 import { dropAll, socialUser, socialUsers } from "./harness/social";
 import { TINY_PNG } from "./harness/verification";
+import { dropScamData } from "./harness/scam-cleanup";
 
 // scam-evidence bucket (spec data 9, AC-M3-16): private; reporter and staff read; anon never.
 let reporter: FreshUser, other: FreshUser, unverified: FreshUser;
@@ -17,7 +18,10 @@ beforeAll(async () => {
   report = (await submitScam(reporter)).data!;
   file = (await reporter.db.from("scam_evidence").select("path").eq("report_id", report).single()).data!.path;
 });
-afterAll(() => dropAll([reporter, other, unverified]));
+afterAll(async () => {
+  await dropScamData([reporter, other, unverified]);
+  await dropAll([reporter, other, unverified]);
+});
 
 describe("scam-evidence storage", () => {
   it("the bucket is private: no public URL access", async () => {
