@@ -71,6 +71,72 @@ isOneToOne: true
                   Relationships: [
                     
                   ]
+                },"article_corrections": {
+                  Row: {
+                    "article_id": string,"before_hash": string,"corrected_at": string,"created_at": string,"editor_id": string,"id": string,"summary": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "article_id": string,"before_hash": string,"corrected_at"?: string,"created_at"?: string,"editor_id": string,"id"?: string,"summary": string
+                  }
+                  Update: {
+                    "article_id"?: string,"before_hash"?: string,"corrected_at"?: string,"created_at"?: string,"editor_id"?: string,"id"?: string,"summary"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "article_corrections_article_id_fkey"
+      columns: ["article_id"]
+isOneToOne: false
+      referencedRelation: "articles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"article_sources": {
+                  Row: {
+                    "article_id": string,"created_at": string,"id": string,"label": string,"position": number,"url": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "article_id": string,"created_at"?: string,"id"?: string,"label": string,"position"?: number,"url": string
+                  }
+                  Update: {
+                    "article_id"?: string,"created_at"?: string,"id"?: string,"label"?: string,"position"?: number,"url"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "article_sources_article_id_fkey"
+      columns: ["article_id"]
+isOneToOne: false
+      referencedRelation: "articles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"articles": {
+                  Row: {
+                    "author_id": string,"author_name": string,"body": string,"created_at": string,"id": string,"is_demo": boolean,"moderation_reason": string | null,"outlet_id": string,"published_at": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string,"author_name": string,"body": string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"outlet_id": string,"published_at"?: string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"author_name"?: string,"body"?: string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"outlet_id"?: string,"published_at"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "articles_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "articles_outlet_id_fkey"
+      columns: ["outlet_id"]
+isOneToOne: false
+      referencedRelation: "outlets"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"blocks": {
                   Row: {
                     "blocked_id": string,"blocker_id": string,"created_at": string
@@ -202,6 +268,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"context_notes": {
+                  Row: {
+                    "article_id": string,"author_id": string,"body": string,"created_at": string,"id": string,"is_demo": boolean,"moderation_reason": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "article_id": string,"author_id"?: string,"body": string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "article_id"?: string,"author_id"?: string,"body"?: string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "context_notes_article_id_fkey"
+      columns: ["article_id"]
+isOneToOne: false
+      referencedRelation: "articles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "context_notes_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"conversations": {
                   Row: {
@@ -479,6 +571,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"note_rater_clusters": {
+                  Row: {
+                    "cluster": number,"computed_at": string,"rater_id": string,"ratings_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cluster": number,"computed_at"?: string,"rater_id": string,"ratings_count": number
+                  }
+                  Update: {
+                    "cluster"?: number,"computed_at"?: string,"rater_id"?: string,"ratings_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"note_ratings": {
+                  Row: {
+                    "created_at": string,"helpful": boolean,"id": string,"note_id": string,"rater_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"helpful": boolean,"id"?: string,"note_id": string,"rater_id"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"helpful"?: boolean,"id"?: string,"note_id"?: string,"rater_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "note_ratings_note_id_fkey"
+      columns: ["note_id"]
+isOneToOne: false
+      referencedRelation: "context_notes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "note_ratings_rater_id_fkey"
+      columns: ["rater_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"notifications": {
                   Row: {
                     "actor_id": string | null,"created_at": string,"id": string,"read_at": string | null,"target_id": string | null,"target_type": string | null,"type": string,"user_id": string
@@ -500,6 +632,78 @@ isOneToOne: false
     },{
       foreignKeyName: "notifications_user_id_fkey"
       columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"outlet_follows": {
+                  Row: {
+                    "created_at": string,"id": string,"outlet_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"outlet_id": string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"outlet_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "outlet_follows_outlet_id_fkey"
+      columns: ["outlet_id"]
+isOneToOne: false
+      referencedRelation: "outlets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "outlet_follows_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"outlet_members": {
+                  Row: {
+                    "created_at": string,"id": string,"outlet_id": string,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"outlet_id": string,"role": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"outlet_id"?: string,"role"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "outlet_members_outlet_id_fkey"
+      columns: ["outlet_id"]
+isOneToOne: false
+      referencedRelation: "outlets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "outlet_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"outlets": {
+                  Row: {
+                    "applicant_id": string,"cert_path": string | null,"created_at": string,"decided_at": string | null,"decided_by": string | null,"decision_reason": string | null,"description": string,"id": string,"is_demo": boolean,"name": string,"slug": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "applicant_id"?: string,"cert_path"?: string | null,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_reason"?: string | null,"description": string,"id"?: string,"is_demo"?: boolean,"name": string,"slug": string,"status"?: string
+                  }
+                  Update: {
+                    "applicant_id"?: string,"cert_path"?: string | null,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"decision_reason"?: string | null,"description"?: string,"id"?: string,"is_demo"?: boolean,"name"?: string,"slug"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "outlets_applicant_id_fkey"
+      columns: ["applicant_id"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -998,11 +1202,17 @@ isOneToOne: true
 "anonymize_market":
 { Args: { "p_tomb": string,"p_uid": string }; Returns: undefined
                            },
+"anonymize_news":
+{ Args: { "p_uid": string }; Returns: undefined
+                           },
 "anonymize_social":
 { Args: { "p_uid": string }; Returns: undefined
                            },
 "anonymize_user":
 { Args: { "p_uid": string }; Returns: undefined
+                           },
+"apply_outlet":
+{ Args: { "p_cert_path": string,"p_consent_version": string,"p_description": string,"p_id": string,"p_name": string,"p_slug": string }; Returns: string
                            },
 "can_repost":
 { Args: { "p_post": string }; Returns: boolean
@@ -1031,6 +1241,9 @@ isOneToOne: true
 "create_source":
 { Args: { "p_kind"?: string,"p_label": string,"p_slug": string }; Returns: string
                            },
+"decide_outlet":
+{ Args: { "p_decision": string,"p_id": string,"p_reason": string }; Returns: undefined
+                           },
 "decide_report":
 { Args: { "p_content_action"?: string,"p_decision": string,"p_id": string,"p_reason": string }; Returns: undefined
                            },
@@ -1045,6 +1258,9 @@ isOneToOne: true
                            },
 "due_account_deletions":
 { Args: { "p_limit"?: number }; Returns: string[]
+                           },
+"edit_article":
+{ Args: { "p_body": string,"p_id": string,"p_summary": string,"p_title": string }; Returns: string
                            },
 "feed_page":
 { Args: { "p_id"?: string,"p_limit"?: number,"p_tier"?: number,"p_ts"?: string }; Returns: {
@@ -1071,6 +1287,12 @@ isOneToOne: true
                            },
 "is_feature_on":
 { Args: { "flag_name": string }; Returns: boolean
+                           },
+"is_outlet_owner":
+{ Args: { "p_outlet": string }; Returns: boolean
+                           },
+"is_outlet_writer":
+{ Args: { "p_outlet": string,"p_uid"?: string }; Returns: boolean
                            },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -1100,11 +1322,28 @@ isOneToOne: true
 "my_space":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"note_author":
+{ Args: { "p_note": string }; Returns: string
+                           },
+"note_bridge_status":
+{ Args: { "p_note": string }; Returns: string
+                           },
+"note_ratings_recent":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "helpful": boolean,"note_id": string,"rater_id": string
+            }[]
+                           },
 "notify":
 { Args: { "p_actor": string,"p_target_id": string,"p_target_type": string,"p_type": string,"p_user": string }; Returns: undefined
                            },
 "open_conversation":
 { Args: { "p_other": string }; Returns: string
+                           },
+"open_outlet_cert":
+{ Args: { "p_id": string }; Returns: string
+                           },
+"outlet_folder_writable":
+{ Args: { "p_folder": string }; Returns: boolean
                            },
 "owns_business":
 { Args: { "p_business": string }; Returns: boolean
@@ -1112,11 +1351,17 @@ isOneToOne: true
 "peek_rate_limit":
 { Args: { "max": number,"scope": string,"subject": string,"window_sec": number }; Returns: Json
                            },
+"publish_article":
+{ Args: { "p_author_name": string,"p_body": string,"p_outlet": string,"p_sources": Json,"p_title": string }; Returns: string
+                           },
 "purge_rate_limits":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "record_source_visit":
 { Args: { "p_slug": string }; Returns: boolean
+                           },
+"replace_note_clusters":
+{ Args: { "p_rows": Json }; Returns: number
                            },
 "report_details":
 { Args: { "p_id": string }; Returns: Json

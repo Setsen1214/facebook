@@ -9,6 +9,7 @@ export const ui = {
     home: "Нүүр",
     search: "Хайх",
     market: "Зах",
+    news: "Мэдээ",
     notifications: "Мэдэгдэл",
     messages: "Зурвас",
     profile: "Профайл",

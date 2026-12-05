@@ -1,0 +1,20 @@
+// Staff outlet queue copy (spec features M4, AC-M4-01, AC-M4-02, AC-M4-11).
+export const adminOutletsCopy = {
+  title: "Хэвлэлийн хүсэлт",
+  caption: "Хүлээгдэж буй хүсэлт, хуучин нь эхэндээ. Татгалзах, түдгэлзүүлэхэд шалтгаан заавал.",
+  pending: "Хүлээгдэж буй",
+  approved: "Баталгаажсан хэвлэлүүд",
+  empty: "Хүлээгдэж буй хүсэлт алга.",
+  approvedEmpty: "Баталгаажсан хэвлэл алга.",
+  waiting: "Хүлээсэн хугацаа: {age}",
+  cert: "Гэрчилгээ",
+  certOpen: "Гэрчилгээг нээх (10 минут)",
+  certMissing: "Гэрчилгээ олдсонгүй.",
+  own: "Таны өөрийн хүсэлт тул шийдэх боломжгүй.",
+  decision: "Шийдвэр",
+  approve: "Батлах",
+  reject: "Татгалзах",
+  suspend: "Түдгэлзүүлэх",
+  reason: "Шалтгаан",
+  submit: "Шийдвэр хадгалах",
+} as const;

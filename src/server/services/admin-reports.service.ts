@@ -20,7 +20,7 @@ import type { QueueReport, ReportDetail, ReportPriority, ReportReason, ReportSta
 // moderation_actions row, reporter and author notified). Never the service role.
 
 export const URGENT_SLA_HOURS = 12;
-const MODERATABLE = new Set(["post", "comment", "business", "listing"]);
+const MODERATABLE = new Set(["post", "comment", "business", "listing", "article", "note"]);
 
 export function toQueueReport(r: QueueRow, now = new Date()): QueueReport {
   const priority = r.priority as ReportPriority;

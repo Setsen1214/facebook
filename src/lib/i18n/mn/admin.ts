@@ -10,7 +10,7 @@ export const adminCopy = {
   navLabel: "Удирдлагын цэс",
   nav: {
     home: "Хянах самбар", verification: "Баталгаажуулалт", reports: "Мэдээллүүд", users: "Хэрэглэгчид",
-    categories: "Ангилал", sources: "Эх сурвалж", audit: "Аудитын бүртгэл", scam: "Луйврын гомдол",
+    categories: "Ангилал", sources: "Эх сурвалж", audit: "Аудитын бүртгэл", scam: "Луйврын гомдол", outlets: "Хэвлэл",
   },
   logout: "Гарах",
   dashboardTitle: "Хянах самбар",

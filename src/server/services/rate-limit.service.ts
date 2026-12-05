@@ -26,6 +26,9 @@ export const LIMITS = {
   scam_check: { windowSec: MINUTE, max: 30 },
   verification_submit: { windowSec: DAY, max: 5 },
   export: { windowSec: DAY, max: 3 },
+  outlet_apply: { windowSec: DAY, max: 3 },
+  note: { windowSec: DAY, max: 10 },
+  note_rate: { windowSec: HOUR, max: 60 },
 } as const;
 
 export type LimitScope = keyof typeof LIMITS;

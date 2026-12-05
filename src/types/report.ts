@@ -1,6 +1,6 @@
 // Report shapes (spec features M2, AC-M2-19..21, AC-M2-25).
 
-export type ReportTarget = "post" | "comment" | "profile" | "business" | "message";
+export type ReportTarget = "post" | "comment" | "profile" | "business" | "message" | "article" | "note";
 export type ReportReason = "spam" | "harassment" | "scam" | "impersonation" | "minor_safety" | "hate" | "other";
 export type ReportStatus = "open" | "upheld" | "dismissed";
 export type ReportPriority = "normal" | "high" | "urgent";

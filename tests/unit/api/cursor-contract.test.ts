@@ -13,6 +13,7 @@ vi.mock("@/server/services/directory.service", () => ({ listDirectory: (...a: un
 vi.mock("@/server/services/user-posts.service", () => ({ listUserPosts: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/admin-reports.service", () => ({ listReportQueue: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/admin-users.service", () => ({ searchUsers: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/articles-query.service", () => ({ listNews: (...a: unknown[]) => run(...a) }));
 
 const ID = "55555555-5555-4555-8555-555555555555";
 const ROUTES: Record<string, string> = {
@@ -25,9 +26,10 @@ const ROUTES: Record<string, string> = {
   posts: `authorId=${ID}`,
   "admin/reports": "",
   "admin/users": "q=бат",
+  news: "scope=all",
 };
 const read = (path: string) => readFileSync(path, "utf8");
-const LIST_SERVICES = ["feed", "comments", "search", "messages", "notifications", "directory", "reports", "user-posts", "admin-reports", "admin-users"];
+const LIST_SERVICES = ["feed", "comments", "search", "messages", "notifications", "directory", "reports", "user-posts", "admin-reports", "admin-users", "articles-query"];
 
 // AC-M2-32, AC-M2-11: every cursor list route shares one helper (listRoute ->
 // paginationFrom -> lib/cursor) and every list service builds pages with lib/cursor toPage.

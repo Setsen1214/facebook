@@ -9,10 +9,10 @@ import { uploadImage } from "@/server/actions/uploads.actions";
 // the server checks size, type and magic bytes. Previews use object URLs, revoked on
 // remove and unmount.
 
-export type UploadKind = "post" | "product" | "avatar" | "listing" | "scam_evidence";
+export type UploadKind = "post" | "product" | "avatar" | "listing" | "scam_evidence" | "outlet_cert";
 export type PickedImage = { id: string; preview: string; path: string | null; status: "uploading" | "done" | "error"; error: string | null };
 
-async function send(kind: UploadKind, file: File, reportId?: string) {
+async function send(kind: UploadKind, file: File, folderId?: string) {
   let blob: Blob = file;
   try {
     blob = await compressImage(file);
@@ -21,7 +21,7 @@ async function send(kind: UploadKind, file: File, reportId?: string) {
   }
   const form = new FormData();
   form.append("kind", kind);
-  if (reportId) form.append("reportId", reportId);
+  if (folderId) form.append(kind === "outlet_cert" ? "outletId" : "reportId", folderId);
   form.append("file", new File([blob], blob === file ? file.name : `${kind}.jpg`, { type: blob.type || file.type }));
   return uploadImage(form);
 }
@@ -31,10 +31,11 @@ const existing = (list: ExistingImage[]): PickedImage[] =>
   list.map((e) => ({ id: e.path, preview: e.url, path: e.path, status: "done", error: null }));
 
 /**
- * `reportId` names the evidence folder of a scam report (kind scam_evidence). `initial`
+ * `folderId` names the private folder: a scam report id (scam_evidence) or an outlet id
+ * (outlet_cert). `initial`
  * lists already stored images (edit forms); they start as uploaded, in that order.
  */
-export function useImageUploads(kind: UploadKind, max: number, reportId?: string, initial: ExistingImage[] = []) {
+export function useImageUploads(kind: UploadKind, max: number, folderId?: string, initial: ExistingImage[] = []) {
   const [images, setImages] = useState<PickedImage[]>(() => existing(initial));
   const live = useRef(images);
   useEffect(() => {
@@ -49,7 +50,7 @@ export function useImageUploads(kind: UploadKind, max: number, reportId?: string
     for (const file of Array.from(files ?? []).slice(0, Math.max(0, room))) {
       const id = `${Date.now()}-${Math.random()}`;
       setImages((list) => [...list, { id, preview: URL.createObjectURL(file), path: null, status: "uploading", error: null }]);
-      void send(kind, file, reportId).then((res) =>
+      void send(kind, file, folderId).then((res) =>
         res.ok ? patch(id, { status: "done", path: res.data.path }) : patch(id, { status: "error", error: res.error.fields?.file ?? res.error.message }),
       );
     }
