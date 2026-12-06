@@ -124,3 +124,42 @@ Side effect: E2E left `teen_space` on. The orchestrator reset it to off.
 - **N2:** an exception for the user's own data export (PDPL access right). Record it in AC-M5-22a.
 - **N4, N5, N6:** fix now.
 - **N3:** before launch.
+
+---
+
+# Round 3 (HEAD 3636076)
+
+**Verdict: SHIP** (local scope)
+
+## Commands
+| Check | Result |
+|---|---|
+| Lint, typecheck, build | clean |
+| check:lines | 1101 files OK |
+| Secret scan | clean |
+| rls-coverage | 66 tables / 103 files |
+| `npm test` | 739 passed |
+| RLS (seed-clear excluded) | 607 passed |
+| Targeted E2E | 56 passed |
+| teen-flag-off E2E | 2 passed |
+| Reviewer's own end-to-end check of Cyrillic passwords (register, confirm, log in, change password) | passed |
+
+## Status
+- **N1:** RESOLVED. The running stack has min length 8 and no character requirement. Weak-password errors are mapped to the right field and message in register, change and reset.
+- **N2:** RESOLVED. The export exception is recorded in AC-M5-22a.
+- **N4:** RESOLVED.
+- **N5:** RESOLVED. Every caller passes `auth.uid()`. Foreign uuids are refused.
+- **N6:** RESOLVED.
+- **Child safety:** no critical path.
+
+## New Low findings
+- **N7:** The form caps passwords at 72 characters, but GoTrue/bcrypt caps at 72 **bytes**. A Cyrillic password of about 37–72 characters passes the form, then fails with a generic error. Fix: check the byte length, or map `validation_failed` to `passwordLong`. Also, the `pwned` reason maps to the "too short" message. This matters only if leaked-password protection is turned on.
+- **N8:** `parent-link-fns.rls.test.ts` leaves 5 orphan profiles per run, because it uses raw `deleteUser` instead of `dropUser`.
+
+## Required before public launch
+- H2, M3, M6, M7
+- M5 demo-visibility flag
+- N3: validate consent versions in the trigger
+- N7
+- Cloud tasks, including setting the cloud Auth password rule to min length 8 with no character requirement
+- Test hygiene: N8
