@@ -31,6 +31,7 @@ describe("messages and conversations services", () => {
   it("sends a message with an image and a signed URL", async () => {
     f.on("messages", { data: row(1, { image_path: IMG }) });
     expect(await msgs.sendMessage({ conversationId: CONV, body: undefined, imagePath: IMG })).toMatchObject({ ok: true, data: { imageUrl: "https://signed/x" } });
+    expect(f.argsOf("storage:createSignedUrls", "args")[0]).toEqual([[IMG], 600]); // review L2: 10 minutes
     expect(f.argsOf("messages", "insert")[0]).toEqual([{ conversation_id: CONV, body: null, image_path: IMG }]);
     expect(f.argsOf("rpc:check_rate_limit", "args")[0]).toEqual([{ scope: "message", subject: "self", window_sec: 60, max: 30 }]);
   });

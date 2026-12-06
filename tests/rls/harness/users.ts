@@ -2,7 +2,7 @@
 // The signup trigger creates profile, profile_private, user_roles(user) and consents.
 // Staff roles are then set through the service client (T-M1-05). user_main_verified gets
 // a verified row (M1 Part D).
-import { admin } from "./admin";
+import { admin, authIdByEmail } from "./admin";
 import { withTeenSignup } from "./teen-flag";
 
 export const PERSONAS = [
@@ -50,23 +50,12 @@ export type HarnessUser = { persona: Persona; id: string; email: string };
 
 const cache = new Map<Persona, HarnessUser>();
 
-// Pages through every auth user: long-lived local stacks collect more than 1000 test users.
-async function findByEmail(email: string): Promise<string | undefined> {
-  for (let page = 1; page < 100; page++) {
-    const { data, error } = await admin().auth.admin.listUsers({ page, perPage: 1000 });
-    if (error) throw new Error(`listUsers failed: ${error.message}`);
-    const hit = data.users.find((u) => u.email === email);
-    if (hit || data.users.length < 1000) return hit?.id;
-  }
-  return undefined;
-}
-
 /** Creates the persona's confirmed auth user once (idempotent across runs). */
 export async function ensureUser(persona: Persona): Promise<HarnessUser> {
   const hit = cache.get(persona);
   if (hit) return hit;
   const email = emailOf(persona);
-  let id = await findByEmail(email);
+  let id = await authIdByEmail(email);
   if (!id) {
     const create = () => admin().auth.admin.createUser({
       email,

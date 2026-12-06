@@ -1,6 +1,6 @@
 // E2E users made directly on the local stack (service role, test setup only).
 import { randomBytes, randomUUID } from "node:crypto";
-import { admin } from "../../rls/harness/admin";
+import { admin, authIdByEmail } from "../../rls/harness/admin";
 
 export const E2E_PASSWORD = "E2e-local-pass-1";
 
@@ -42,6 +42,5 @@ export async function createUser(tag: string, options: Options = {}) {
 
 /** True when an auth user with this email exists. */
 export async function userExists(email: string): Promise<boolean> {
-  const { data } = await admin().auth.admin.listUsers({ page: 1, perPage: 1000 });
-  return data.users.some((u) => u.email === email);
+  return (await authIdByEmail(email)) !== undefined;
 }

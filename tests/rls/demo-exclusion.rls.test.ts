@@ -45,6 +45,7 @@ async function waitlist(demo: boolean) {
 beforeAll(async () => {
   hadDemo = (await demoTotal()) > 0;
   owner = await socialUser("dxo");
+  await as("moderator"); // creates the staff persona now, so it is in both snapshots
   code = (await owner.db.rpc("create_invite")).data as string;
 }, 60_000);
 afterAll(async () => {

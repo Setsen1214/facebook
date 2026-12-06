@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
-import { admin } from "./harness/admin";
+import { admin, authIdByEmail } from "./harness/admin";
 import { dropUser } from "./harness/fresh";
 import { setBirthdate, ubDate } from "./harness/teen";
 import { setTeenFlag, teenFlagForFile, teenSignupState } from "./harness/teen-flag";
@@ -38,8 +38,7 @@ describe("teen signup cap", () => {
     expect(ok).toHaveLength(2);
     expect(await teenSignupState()).toMatchObject({ count: before.count + 2, cap: before.count + 2 });
     expect((await admin().rpc("teen_signup_open")).data).toBe(false);
-    const users = (await admin().auth.admin.listUsers({ page: 1, perPage: 1000 })).data.users.map((u) => u.email);
-    for (const x of results.filter((y) => y.r.error)) expect(users).not.toContain(x.email);
+    for (const x of results.filter((y) => y.r.error)) expect(await authIdByEmail(x.email)).toBeUndefined();
   });
 
   it("deleted, deactivated, banned, promoted and demo teens do not count", async () => {

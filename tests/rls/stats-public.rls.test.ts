@@ -3,6 +3,8 @@ import { afterAll, describe, expect, it } from "vitest";
 import { admin } from "./harness/admin";
 import { as } from "./harness/as";
 import { dropUser, freshUser } from "./harness/fresh";
+import { bareTeen } from "./harness/teen";
+import { withTeenSignup } from "./harness/teen-flag";
 import { CONSENTS } from "./harness/users";
 
 // stats_public + sources_public (spec R10, data 3, AC-M1-26, AC-M1-28): anon reads totals,
@@ -49,6 +51,12 @@ async function register(ref: string): Promise<string> {
 }
 
 describe("stats_public / sources_public", () => {
+  it("users counts Main accounts only, never teens (review L6)", async () => {
+    const before = await stats();
+    users.push(await withTeenSignup(() => bareTeen("stats")));
+    expect((await stats()).users).toBe(before.users);
+  });
+
   it("anon reads the totals and active, non-demo public sources; nobody writes", async () => {
     const on = await source("on");
     const off = await source("off", { active: false });

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
-import { admin, anon } from "./harness/admin";
+import { admin, anon, authIdByEmail } from "./harness/admin";
 import { withTeenSignup } from "./harness/teen-flag";
 import { CONSENTS } from "./harness/users";
 
@@ -67,16 +67,14 @@ describe("signup trigger", () => {
     const mail = email();
     const res = await admin().auth.admin.createUser({ email: mail, password: PASSWORD, email_confirm: true, user_metadata: base(ubDate(13, 1)) });
     expect(res.error).not.toBeNull();
-    const list = await admin().auth.admin.listUsers({ page: 1, perPage: 1000 });
-    expect(list.data.users.some((u) => u.email === mail)).toBe(false);
+    expect(await authIdByEmail(mail)).toBeUndefined();
   });
 
   it("rejects an under-13 signup made directly against the public auth API", async () => {
     const mail = email();
     const res = await anon().auth.signUp({ email: mail, password: PASSWORD, options: { data: base(ubDate(10)) } });
     expect(res.error).not.toBeNull();
-    const list = await admin().auth.admin.listUsers({ page: 1, perPage: 1000 });
-    expect(list.data.users.some((u) => u.email === mail)).toBe(false);
+    expect(await authIdByEmail(mail)).toBeUndefined();
   });
 
   it("rejects a missing birthdate and a too-short display name", async () => {

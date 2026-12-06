@@ -72,7 +72,7 @@ Read only in `src/config/env.ts` (validated with Zod). Template: `.env.example`.
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | seed | `npm run seed:admin` only |
 | `SUPABASE_DB_URL` | CI | RLS test harness |
 | `TEST_UI_KIT` | E2E | Shows `/ui-kit` on the E2E server; never in production |
-| `SEED_DEMO_CONFIRM` | seed | Needed (with `--force`) to seed when `NODE_ENV=production` |
+| `SEED_CONFIRM` | seed | Project ref; needed (with `--force`) to seed a non-local Supabase URL |
 
 ## Scripts and tests
 

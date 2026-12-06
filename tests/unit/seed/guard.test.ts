@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { checkSeedAllowed, CONFIRM_VALUE, CONFIRM_VAR } from "../../../supabase/seed/lib/guard";
+import { checkSeedAllowed, CONFIRM_VAR } from "../../../supabase/seed/lib/guard";
 import { DEMO_DOMAIN, demoEmail, unusablePassword } from "../../../supabase/seed/lib/client";
 import { patternPng } from "../../../supabase/seed/lib/images";
 import { ADULT_NAMES, rng, sample } from "../../../supabase/seed/lib/text-mn";
@@ -18,13 +19,26 @@ describe("seed guard", () => {
     expect(checkSeedAllowed({}, [])).toMatchObject({ ok: false, reason: expect.stringContaining("SUPABASE_SERVICE_ROLE_KEY") });
   });
 
-  it("refuses production without --force and the confirmation var", () => {
-    const prod = { ...base, NODE_ENV: "production" };
-    expect(checkSeedAllowed(prod, [])).toMatchObject({ ok: false });
-    expect(checkSeedAllowed(prod, ["--force"])).toMatchObject({ ok: false });
-    expect(checkSeedAllowed({ ...prod, [CONFIRM_VAR]: "yes" }, ["--force"])).toMatchObject({ ok: false });
-    expect(checkSeedAllowed({ ...prod, [CONFIRM_VAR]: CONFIRM_VALUE }, [])).toMatchObject({ ok: false });
-    expect(checkSeedAllowed({ ...prod, [CONFIRM_VAR]: CONFIRM_VALUE }, ["--force"])).toEqual({ ok: true });
+  it("runs on localhost and 127.0.0.1 only, whatever NODE_ENV says", () => {
+    expect(checkSeedAllowed({ ...base, NEXT_PUBLIC_SUPABASE_URL: "http://localhost:54321", NODE_ENV: "production" }, [])).toEqual({ ok: true });
+    for (const url of ["https://abcd1234.supabase.co", "http://10.0.0.5:54321", "http://localhost.evil.test", "not a url"]) {
+      expect(checkSeedAllowed({ ...base, NEXT_PUBLIC_SUPABASE_URL: url }, []), url).toMatchObject({ ok: false });
+    }
+  });
+
+  it("allows a remote host only with --force and SEED_CONFIRM equal to its project ref (review M5)", () => {
+    const remote = { ...base, NEXT_PUBLIC_SUPABASE_URL: "https://abcd1234.supabase.co" };
+    expect(checkSeedAllowed(remote, ["--force"])).toMatchObject({ ok: false });
+    expect(checkSeedAllowed({ ...remote, [CONFIRM_VAR]: "yes-demo-data" }, ["--force"])).toMatchObject({ ok: false });
+    expect(checkSeedAllowed({ ...remote, [CONFIRM_VAR]: "other-ref" }, ["--force"])).toMatchObject({ ok: false });
+    expect(checkSeedAllowed({ ...remote, [CONFIRM_VAR]: "abcd1234" }, [])).toMatchObject({ ok: false });
+    expect(checkSeedAllowed({ ...remote, [CONFIRM_VAR]: "abcd1234" }, ["--force"])).toEqual({ ok: true });
+  });
+
+  it("the teen step never touches the global teen flag", () => {
+    const src = readFileSync("supabase/seed/steps/teen-users.ts", "utf8");
+    expect(src).not.toMatch(/feature_flags/);
+    expect(src).toMatch(/seed_allow_teen/);
   });
 });
 

@@ -1,6 +1,6 @@
 import "server-only";
 import { getEnv } from "@/config/env";
-import { EXPORT_SECTIONS, ownerFilter } from "@/lib/export-sections";
+import { ownerFilter, RPC_SECTIONS, TABLE_SECTIONS } from "@/lib/export-sections";
 import { verifyReauth } from "@/lib/reauth";
 import { getServerClient } from "@/server/db/server-client";
 import { fail, ok } from "@/server/http";
@@ -12,19 +12,24 @@ import type { ApiResult } from "@/types/api";
 // query to the user's rows; each query also filters by the user id. No ID images exist after
 // a decision, and image paths are never exported.
 // Every later user-data table is a section in lib/export-sections.ts (M6), at most
-// SECTION_LIMIT rows each.
+// SECTION_LIMIT rows each. Sections RLS can hide from their author come from export_my_rows.
 
 const SECTION_LIMIT = 5000;
 type Db = Awaited<ReturnType<typeof getServerClient>>;
 
 async function sections(db: Db, uid: string): Promise<Record<string, unknown[]>> {
   const out: Record<string, unknown[]> = {};
-  const results = await Promise.all(EXPORT_SECTIONS.map((s) =>
-    db.from(s.table as "posts").select(s.columns).or(ownerFilter(s, uid)).limit(SECTION_LIMIT)));
+  const [own, ...results] = await Promise.all([
+    db.rpc("export_my_rows"),
+    ...TABLE_SECTIONS.map((s) => db.from(s.table as "posts").select(s.columns).or(ownerFilter(s, uid)).limit(SECTION_LIMIT)),
+  ]);
+  if (own.error) throw new Error("export: own rows failed");
   results.forEach((r, i) => {
     if (r.error) throw new Error("export: section failed");
-    out[EXPORT_SECTIONS[i]!.key] = (r.data ?? []) as unknown[];
+    out[TABLE_SECTIONS[i]!.key] = (r.data ?? []) as unknown[];
   });
+  const rows = (own.data ?? {}) as Record<string, unknown[] | undefined>;
+  for (const s of RPC_SECTIONS) out[s.key] = rows[s.key] ?? [];
   return out;
 }
 

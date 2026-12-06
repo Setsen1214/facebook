@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { EXPORT_SECTIONS } from "@/lib/export-sections";
+import { EXPORT_SECTIONS, RPC_SECTIONS, TABLE_SECTIONS } from "@/lib/export-sections";
 import { signReauth } from "@/lib/reauth";
 
 vi.mock("server-only", () => ({}));
@@ -14,8 +14,10 @@ vi.mock("@/server/services/rate-limit.service", () => ({
 // Fake client: records every table and filter, and returns one row per table.
 const calls: { table: string; columns: string; filter: [string, string] }[] = [];
 const getUser = vi.fn();
+const rpc = vi.fn(async () => ({ data: Object.fromEntries(RPC_SECTIONS.map((s) => [s.key, [{ table: s.table }]])), error: null }));
 const db = {
   auth: { getUser },
+  rpc,
   from: (table: string) => ({
     select: (columns: string) => ({
       eq: (col: string, val: string) => {
@@ -68,13 +70,19 @@ describe("export.service (AC-M1-19)", () => {
     expect(Object.keys(r.data)).toEqual(
       expect.arrayContaining(["profile", "private", "role", "consents", "sanctions", "deletionRequest"]),
     );
-    expect(calls.length).toBe(6 + EXPORT_SECTIONS.length);
+    expect(calls.length).toBe(6 + TABLE_SECTIONS.length);
+    expect(rpc).toHaveBeenCalledWith("export_my_rows");
     for (const c of calls) {
       if (c.filter[0] === "or") expect(c.filter[1].split(",").every((f) => f.endsWith(".eq.u1"))).toBe(true);
       else expect(c.filter[1]).toBe("u1");
       expect(c.columns).not.toMatch(/path|image|selfie|front|hash|token|reviewer|decided_by/);
     }
     expect(r.data.teenPosts).toEqual([{ table: "teen_posts" }]);
+  });
+
+  it("reads sent messages and teen sections through export_my_rows (review M4)", () => {
+    expect(RPC_SECTIONS.map((s) => s.key)).toEqual(expect.arrayContaining(["messagesSent", "teenPosts", "teenProfile", "teenComments"]));
+    expect(TABLE_SECTIONS.length + RPC_SECTIONS.length).toBe(EXPORT_SECTIONS.length);
   });
 
   it("covers every user-data table added since M1", () => {

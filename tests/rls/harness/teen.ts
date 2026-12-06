@@ -8,7 +8,7 @@ import { socialUser } from "./social";
 import { ensureTeenRoom } from "./teen-flag";
 import { CONSENTS } from "./users";
 
-const PASSWORD = "Teen-user-local-1!";
+export const TEEN_PASSWORD = "Teen-user-local-1!";
 export const TEEN_BIRTHDATE = "2012-03-03";
 
 export const sha256 = (v: string) => createHash("sha256").update(v.trim().toLowerCase()).digest("hex");
@@ -17,7 +17,7 @@ async function createTeenAuth(tag: string, birthdate: string) {
   await ensureTeenRoom();
   const email = `rls.m5.${tag}.${randomUUID().slice(0, 8)}@example.test`;
   const { data, error } = await admin().auth.admin.createUser({
-    email, password: PASSWORD, email_confirm: true,
+    email, password: TEEN_PASSWORD, email_confirm: true,
     user_metadata: { display_name: `Teen ${tag}`, birthdate, consents: CONSENTS },
   });
   if (error || !data.user) throw new Error(`teen user failed: ${error?.message}`);
@@ -27,7 +27,7 @@ async function createTeenAuth(tag: string, birthdate: string) {
 /** Confirmed 13-15 user (teen space) with a client carrying its JWT. Not yet approved. */
 export async function teenUser(tag: string, birthdate = TEEN_BIRTHDATE): Promise<FreshUser> {
   const { id, email } = await createTeenAuth(tag, birthdate);
-  const session = await anon().auth.signInWithPassword({ email, password: PASSWORD });
+  const session = await anon().auth.signInWithPassword({ email, password: TEEN_PASSWORD });
   if (!session.data.session) throw new Error(`teen sign-in failed: ${session.error?.message}`);
   return { id, email, db: withToken(session.data.session.access_token) };
 }

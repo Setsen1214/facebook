@@ -297,14 +297,14 @@ isOneToOne: false
                   ]
                 },"conversations": {
                   Row: {
-                    "created_at": string,"created_by": string,"id": string,"is_demo": boolean,"kind": string,"last_message_at": string | null,"user_hi": string,"user_lo": string
+                    "created_at": string,"created_by": string,"id": string,"is_demo": boolean,"kind": string,"last_message_at": string | null,"teen_closed_at": string | null,"user_hi": string,"user_lo": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by": string,"id"?: string,"is_demo"?: boolean,"kind"?: string,"last_message_at"?: string | null,"user_hi": string,"user_lo": string
+                    "created_at"?: string,"created_by": string,"id"?: string,"is_demo"?: boolean,"kind"?: string,"last_message_at"?: string | null,"teen_closed_at"?: string | null,"user_hi": string,"user_lo": string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"id"?: string,"is_demo"?: boolean,"kind"?: string,"last_message_at"?: string | null,"user_hi"?: string,"user_lo"?: string
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"is_demo"?: boolean,"kind"?: string,"last_message_at"?: string | null,"teen_closed_at"?: string | null,"user_hi"?: string,"user_lo"?: string
                   }
                   Relationships: [
                     {
@@ -1025,6 +1025,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"seed_teen_allow": {
+                  Row: {
+                    "email": string,"expires_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "email": string,"expires_at"?: string
+                  }
+                  Update: {
+                    "email"?: string,"expires_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"source_visits": {
                   Row: {
                     "count": number,"day": string,"source_id": string
@@ -1116,6 +1130,20 @@ isOneToOne: false
       referencedRelation: "teen_posts"
       referencedColumns: ["id"]
     }
+                  ]
+                },"teen_dm_retained": {
+                  Row: {
+                    "body": string,"conversation_id": string,"deleted_at": string,"message_id": string,"sender_id": string | null,"sent_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"conversation_id": string,"deleted_at"?: string,"message_id": string,"sender_id"?: string | null,"sent_at": string
+                  }
+                  Update: {
+                    "body"?: string,"conversation_id"?: string,"deleted_at"?: string,"message_id"?: string,"sender_id"?: string | null,"sent_at"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"teen_friendships": {
                   Row: {
@@ -1585,6 +1613,9 @@ isOneToOne: true
 "conversation_peer":
 { Args: { "p_conversation": string }; Returns: string
                            },
+"conversation_space_ok":
+{ Args: { "p_conversation": string }; Returns: boolean
+                           },
 "create_invite":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -1617,6 +1648,9 @@ isOneToOne: true
                            },
 "edit_article":
 { Args: { "p_body": string,"p_id": string,"p_summary": string,"p_title": string }; Returns: string
+                           },
+"export_my_rows":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "feed_page":
 { Args: { "p_id"?: string,"p_limit"?: number,"p_tier"?: number,"p_ts"?: string }; Returns: {
@@ -1695,6 +1729,9 @@ isOneToOne: true
                            },
 "my_space":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_teen_approved":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "new_teen_handle_code":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -1855,6 +1892,9 @@ isOneToOne: true
 "search_query":
 { Args: { "p_q": string }; Returns: string
                            },
+"seed_allow_teen":
+{ Args: { "p_email": string }; Returns: undefined
+                           },
 "set_teen_signup_cap":
 { Args: { "p_cap": number }; Returns: number
                            },
@@ -1879,6 +1919,9 @@ isOneToOne: true
 "teen_blocked_between":
 { Args: { "p_a": string,"p_b": string }; Returns: boolean
                            },
+"teen_can_block":
+{ Args: { "p_blocked": string }; Returns: boolean
+                           },
 "teen_can_dm":
 { Args: { "p_a": string,"p_b": string }; Returns: boolean
                            },
@@ -1893,6 +1936,12 @@ isOneToOne: true
                            },
 "teen_group_active":
 { Args: { "p_group": string }; Returns: boolean
+                           },
+"teen_in_space":
+{ Args: { "p_uid": string }; Returns: boolean
+                           },
+"teen_pair_in_space":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
                            },
 "teen_post_visible":
 { Args: { "p_author": string,"p_group": string,"p_status": string,"p_viewer": string }; Returns: boolean

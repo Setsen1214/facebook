@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { admin } from "./harness/admin";
+import { admin, authIdByEmail } from "./harness/admin";
 import type { FreshUser } from "./harness/fresh";
 import { dropAll } from "./harness/social";
 import { approvedTeen, befriend, sha256, teenGroup } from "./harness/teen";
@@ -57,8 +57,7 @@ describe("teen_space off", () => {
       user_metadata: { display_name: "Off", birthdate: "2012-05-05", consents: CONSENTS },
     });
     expect(res.error).not.toBeNull();
-    const users = (await admin().auth.admin.listUsers({ page: 1, perPage: 1000 })).data.users;
-    expect(users.some((u) => u.email === email)).toBe(false);
+    expect(await authIdByEmail(email)).toBeUndefined();
     expect((await teenSignupState()).count).toBe(before.count);
   });
 });

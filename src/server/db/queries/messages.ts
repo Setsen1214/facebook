@@ -7,11 +7,11 @@ import { afterCursor } from "./keyset";
 
 // Conversation and message queries with the request-scoped client. RLS: participants
 // only, and messages are hidden from both sides while a block exists (orchestrator
-// decision); staff and parents read nothing. DM images are signed for 1 hour.
+// decision); staff and parents read nothing. DM images are signed for 10 minutes.
 type Db = SupabaseClient<Database>;
 
 const MESSAGE_COLUMNS = "id, conversation_id, sender_id, body, image_path, read_at, deleted_at, created_at";
-const SIGNED_URL_SEC = 3600;
+const DM_SIGNED_URL_SEC = 600; // spec: DM images are signed for 10 minutes
 
 export type MessageRow = {
   id: string; conversation_id: string; sender_id: string; body: string | null; image_path: string | null;
@@ -46,7 +46,7 @@ export async function markRead(db: Db, uid: string, conversationId: string): Pro
 
 export async function toMessages(db: Db, rows: MessageRow[]): Promise<Message[]> {
   const paths = rows.map((r) => r.image_path).filter((p): p is string => !!p);
-  const urls = paths.length ? ((await signedUrls(db, DM_MEDIA_BUCKET, paths, SIGNED_URL_SEC)) ?? []) : [];
+  const urls = paths.length ? ((await signedUrls(db, DM_MEDIA_BUCKET, paths, DM_SIGNED_URL_SEC)) ?? []) : [];
   const urlOf = (p: string | null) => (p ? (urls[paths.indexOf(p)] ?? null) : null);
   return rows.map((r) => ({
     id: r.id, conversationId: r.conversation_id, senderId: r.sender_id, body: r.body, imageUrl: urlOf(r.image_path),

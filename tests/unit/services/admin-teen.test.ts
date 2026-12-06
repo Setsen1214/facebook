@@ -29,6 +29,20 @@ describe("admin-teen.service", () => {
     expect(r.ok && r.data.map((i) => [i.id, i.priority, i.slaBreached])).toEqual([["g1", "urgent", false], ["p2", "normal", true], ["p1", "normal", false]]);
   });
 
+  it("orders by created_at before the limit and always includes reported items (review M2)", async () => {
+    f.on("reports", { data: [{ target_id: "p9" }] })
+      .on("teen_posts", { data: [{ id: "p1", author_id: "a", body: "x", created_at: ago(30) }] }, { data: [{ id: "p9", author_id: "c", body: "z", created_at: ago(1) }] })
+      .on("teen_groups", { data: [] });
+    const r = await svc.listTeenQueue();
+    expect(r.ok && r.data.map((i) => [i.id, i.priority])).toEqual([["p9", "urgent"], ["p1", "normal"]]);
+    const [oldest, reported] = f.callsTo("teen_posts").map((c) => c.ops.map(([op]) => op));
+    expect(oldest!.indexOf("order")).toBeGreaterThan(-1);
+    expect(oldest!.indexOf("order")).toBeLessThan(oldest!.indexOf("limit"));
+    expect(f.argsOf("teen_posts", "order")[0]).toEqual(["created_at", { ascending: true }]);
+    expect(reported).toContain("in");
+    expect(f.argsOf("reports", "in")[0]).toEqual(["target_type", ["teen_post", "teen_group"]]);
+  });
+
   it("decisions need a reason and go through decide_teen_content", async () => {
     expect(decideTeenContentSchema.safeParse({ type: "post", id: "6a7c6a5e-2b2b-4c4c-8d8d-111111111111", decision: "approve", reason: "" }).success).toBe(false);
     const id = "6a7c6a5e-2b2b-4c4c-8d8d-111111111111";

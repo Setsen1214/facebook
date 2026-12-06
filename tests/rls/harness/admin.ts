@@ -71,3 +71,9 @@ export async function sql<T = Record<string, unknown>>(query: string): Promise<T
   if (!res.ok) throw new Error(`sql failed (${res.status}): ${JSON.stringify(body)}`);
   return body as T[];
 }
+
+/** Auth user id for an email, read straight from auth.users (no 1000-user page limit). */
+export async function authIdByEmail(email: string): Promise<string | undefined> {
+  const rows = await sql<{ id: string }>(`select id from auth.users where lower(email) = lower('${email.replace(/'/g, "''")}')`);
+  return rows[0]?.id;
+}

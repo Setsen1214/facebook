@@ -7,7 +7,8 @@ import { ensureAllUsers, ensureUser, type Persona } from "./harness/users";
 const ids = {} as Record<Persona, string>;
 
 async function visibleIds(actor: Persona | "anon") {
-  const { data, error } = await (await as(actor)).from("profiles").select("id");
+  // Filter by the persona ids: an unfiltered select stops at PostgREST's 1000-row page.
+  const { data, error } = await (await as(actor)).from("profiles").select("id").in("id", Object.values(ids));
   return { ids: (data ?? []).map((r) => r.id), error };
 }
 

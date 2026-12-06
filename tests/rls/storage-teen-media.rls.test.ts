@@ -4,6 +4,7 @@ import { admin, anon } from "./harness/admin";
 import { as } from "./harness/as";
 import type { FreshUser } from "./harness/fresh";
 import { dropAll, socialUser } from "./harness/social";
+import { teenUser } from "./harness/teen";
 import { setTeenFlag } from "./harness/teen-flag";
 import { buildTeenWorld, TINY_WEBP, worldUsers, type TeenWorld } from "./harness/teen-world";
 
@@ -55,5 +56,12 @@ describe("teen-media bucket", () => {
     expect((await up(w.a.db, `${w.b.id}/${randomUUID()}.webp`)).error).not.toBeNull();
     expect((await up(w.a.db, `${w.a.id}/${randomUUID()}.png`, "image/png")).error).not.toBeNull();
     expect((await up(adult.db, `${adult.id}/${randomUUID()}.webp`)).error).not.toBeNull();
+  });
+
+  it("a teen without parent approval cannot upload (review L7)", async () => {
+    const fresh = await teenUser("stmu");
+    const res = await fresh.db.storage.from("teen-media").upload(`${fresh.id}/${randomUUID()}.webp`, TINY_WEBP, { contentType: "image/webp" });
+    expect(res.error).not.toBeNull();
+    await dropAll([fresh]);
   });
 });

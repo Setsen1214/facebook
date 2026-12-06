@@ -32,16 +32,29 @@ export function toItem(type: "post" | "group", r: Row & { authorId: string; text
 export const queueOrder = (a: TeenQueueItem, b: TeenQueueItem) =>
   a.priority !== b.priority ? (a.priority === "urgent" ? -1 : 1) : Date.parse(a.createdAt) - Date.parse(b.createdAt);
 
+const QUEUE_LIMIT = 100;
+const NONE = { data: [] as never[], error: null };
+const uniq = <T extends { id: string }>(rows: T[]) => [...new Map(rows.map((r) => [r.id, r])).values()];
+
 export async function listTeenQueue(): Promise<ApiResult<TeenQueueItem[]>> {
   const staff = await requireStaff();
   if (!staff.ok) return staff;
   const db = await getServerClient();
-  const posts = await db.from("teen_posts").select("id, author_id, body, created_at").eq("status", "pending").limit(100);
-  const groups = await db.from("teen_groups").select("id, created_by, name, created_at").eq("status", "pending").limit(100);
-  if (posts.error || groups.error) throw new Error("admin-teen: queue failed");
-  const ids = [...(posts.data ?? []), ...(groups.data ?? [])].map((r) => r.id);
-  const reports = ids.length ? await db.from("reports").select("target_id").eq("status", "open").in("target_id", ids) : { data: [] };
-  const reported = new Set((reports.data ?? []).map((r) => r.target_id));
+  // Reported items always make the list; the rest are the oldest (ordered BEFORE the limit).
+  const reports = await db.from("reports").select("target_id").eq("status", "open")
+    .in("target_type", ["teen_post", "teen_group"]).limit(1000);
+  if (reports.error) throw new Error("admin-teen: queue failed");
+  const rep = [...new Set((reports.data ?? []).flatMap((r) => (r.target_id ? [r.target_id] : [])))];
+  const reported = new Set(rep);
+  const postQ = () => db.from("teen_posts").select("id, author_id, body, created_at").eq("status", "pending");
+  const groupQ = () => db.from("teen_groups").select("id, created_by, name, created_at").eq("status", "pending");
+  const [oldP, repP, oldG, repG] = await Promise.all([
+    postQ().order("created_at", { ascending: true }).limit(QUEUE_LIMIT), rep.length ? postQ().in("id", rep) : NONE,
+    groupQ().order("created_at", { ascending: true }).limit(QUEUE_LIMIT), rep.length ? groupQ().in("id", rep) : NONE,
+  ]);
+  if (oldP.error || repP.error || oldG.error || repG.error) throw new Error("admin-teen: queue failed");
+  const posts = { data: uniq([...(repP.data ?? []), ...(oldP.data ?? [])]) };
+  const groups = { data: uniq([...(repG.data ?? []), ...(oldG.data ?? [])]) };
   // Image posts are why posts are pending: staff see the images (signed, 10 min, staff RLS).
   const imgs = await imagesOf(db, (posts.data ?? []).map((r) => r.id));
   const urls = imgs.length ? await signedUrls(db, TEEN_MEDIA_BUCKET, imgs.map((i) => i.path), 600) : [];

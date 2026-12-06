@@ -2,17 +2,19 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { admin } from "./harness/admin";
 import type { FreshUser } from "./harness/fresh";
 import { dropAll, postAs } from "./harness/social";
-import { approvedTeen, befriend, setBirthdate, teenPost, ubDate } from "./harness/teen";
+import { listenMessages } from "./harness/realtime";
+import { approvedTeen, befriend, setBirthdate, TEEN_PASSWORD, teenPost, ubDate } from "./harness/teen";
 import { teenFlagForFile } from "./harness/teen-flag";
 import { markVerified } from "./harness/users";
 
 // M5 follow-up (child safety): when x is promoted at 16 and friend z is still a teen, their
 // friendship goes dormant. In both directions nobody sees the other's profile or content,
 // messages or friends the other; the row is in no friends list or parent dashboard. z's own
-// promotion converts it into mutual follows.
+// promotion converts it into mutual follows. Review fix M1: their teen DM, written before
+// the promotion, is hidden from both sides (REST and realtime) once x leaves the space.
 teenFlagForFile();
 let x: FreshUser, z: FreshUser, px: FreshUser, pz: FreshUser;
-let fid: string, conv: string, zPost: string, xPost: string;
+let fid: string, conv: string, zPost: string, xPost: string, liveBefore: number;
 const status = async () => (await admin().from("teen_friendships").select("status").eq("id", fid).single()).data?.status;
 const follows = async (a: string, b: string) =>
   (await admin().from("follows").select("follower_id").eq("follower_id", a).eq("followee_id", b)).data?.length ?? 0;
@@ -22,6 +24,11 @@ beforeAll(async () => {
   [x, px, z, pz] = [p.teen, p.parent, q.teen, q.parent];
   fid = await befriend(x.id, z.id);
   conv = (await x.db.rpc("open_teen_conversation", { p_other: z.id })).data as string;
+  const probe = await listenMessages(z.email, TEEN_PASSWORD, conv);
+  const sent = await x.db.from("messages").insert({ conversation_id: conv, sender_id: x.id, body: "before" });
+  if (sent.error) throw new Error(`pre-promotion message failed: ${sent.error.message}`);
+  liveBefore = await probe.waitFor(5000);
+  await probe.stop();
   zPost = (await teenPost(z)).id;
   await setBirthdate(x.id, ubDate(16));
   await admin().rpc("promote_teens", { p_user: x.id });
@@ -38,7 +45,7 @@ describe("dormant cross-space friendship", () => {
     }
     const overview = (await pz.db.rpc("parent_overview", { p_teen: z.id })).data as { friends: unknown[] };
     expect(overview.friends).toEqual([]);
-    expect((await z.db.rpc("teen_are_friends", { p_a: z.id, p_b: x.id })).data).toBe(false);
+    expect((await admin().rpc("teen_are_friends", { p_a: z.id, p_b: x.id })).data).toBe(false);
   });
 
   it("neither sees the other's profile or content", async () => {
@@ -56,6 +63,20 @@ describe("dormant cross-space friendship", () => {
     expect((await x.db.rpc("open_teen_conversation", { p_other: z.id })).error).not.toBeNull();
     expect((await z.db.from("messages").insert({ conversation_id: conv, sender_id: z.id, body: "hi" })).error).not.toBeNull();
     expect((await x.db.from("messages").insert({ conversation_id: conv, sender_id: x.id, body: "hi" })).error).not.toBeNull();
+  });
+
+  it("the pre-promotion teen DM is hidden from both, also over realtime", async () => {
+    expect(liveBefore).toBe(1);
+    for (const u of [x, z]) {
+      expect((await u.db.from("messages").select("id").eq("conversation_id", conv)).data).toEqual([]);
+      expect((await u.db.from("conversations").select("id").eq("id", conv)).data).toEqual([]);
+    }
+    const probe = await listenMessages(z.email, TEEN_PASSWORD, conv);
+    await admin().from("messages").insert({ conversation_id: conv, sender_id: z.id, body: "after" });
+    expect(await probe.waitFor(3000)).toBe(0);
+    await probe.stop();
+    const row = await admin().from("conversations").select("teen_closed_at").eq("id", conv).single();
+    expect(row.data?.teen_closed_at).not.toBeNull();
   });
 
   it("neither can friend or follow the other", async () => {

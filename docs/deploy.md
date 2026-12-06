@@ -26,7 +26,10 @@ Free plan; before any public or commercial launch move to **Vercel Pro** and **S
    version of `additional_redirect_urls` in `supabase/config.jsonc`):
    `https://<domain>/auth/callback` and, for previews, `https://*-<team>.vercel.app/auth/callback`.
 4. **Auth > Providers > Email:** confirm email on, secure email change on. Keep the
-   default rate limits; the local E2E raise is never copied.
+   default rate limits; the local E2E raise is never copied. **Auth > Providers > Email >
+   Password:** minimum length `8`, requirements "letters and digits" (same as
+   `supabase/config.jsonc` and the register form). The signup trigger also refuses any
+   signup without the three signup consents (`consent_required`).
 5. **Auth > SMTP (Resend):** host `smtp.resend.com`, port `465`, user `resend`, password =
    a Resend API key, sender = the verified `MAIL_FROM` address on your domain. Verify the
    domain in Resend first (SPF and DKIM records).
@@ -52,7 +55,7 @@ Free plan; before any public or commercial launch move to **Vercel Pro** and **S
 | `ID_IMAGE_MAX_AGE_DAYS` | `7` |
 | `ANALYTICS_ENABLED` | `1`, and enable Web Analytics in the Vercel project |
 
-Never set `TEST_UI_KIT`, `ADMIN_PASSWORD` or `SEED_DEMO_CONFIRM` on Vercel.
+Never set `TEST_UI_KIT`, `ADMIN_PASSWORD` or `SEED_CONFIRM` on Vercel.
 3. Add the domain, then deploy `main`.
 
 ## 4. Crons and schedules
@@ -79,8 +82,11 @@ Sign in at `/admin/login`, set up TOTP, change the password, clear the shell his
 
 ## 6. Demo data
 
-Run `npm run seed:demo` on a **staging** project only. The seed refuses `NODE_ENV=production`
-unless given `--force` and `SEED_DEMO_CONFIRM=yes-demo-data`. Remove with `npm run seed:demo:clear`.
+Run `npm run seed:demo` on a **staging** project only. The seed (and its clear) refuses any
+Supabase URL whose host is not `localhost` or `127.0.0.1`, unless given `--force` and
+`SEED_CONFIRM=<project-ref>` matching the URL (`https://<project-ref>.supabase.co`). It never
+switches the `teen_space` flag: demo teens are admitted one by one through the service-role
+`seed_allow_teen` RPC. Remove with `npm run seed:demo:clear`.
 
 ## 7. Post-deploy checks
 
