@@ -3,6 +3,7 @@
   "crons": [
     { "path": "/api/cron/purge-id-images", "schedule": "0 19 * * *" },
     { "path": "/api/cron/anonymize-accounts", "schedule": "30 19 * * *" },
-    { "path": "/api/cron/note-clusters", "schedule": "0 20 * * *" }
+    { "path": "/api/cron/note-clusters", "schedule": "0 20 * * *" },
+    { "path": "/api/cron/purge-metadata", "schedule": "30 20 * * *" }
   ]
 }

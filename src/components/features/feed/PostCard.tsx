@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
 import { CommentList } from "@/components/features/comments/CommentList";
 import { formatRelative } from "@/lib/i18n/format";
@@ -41,6 +42,7 @@ export function PostCard({ post, ...events }: { post: Post } & PostListEvents) {
               {post.author.displayName}
             </Link>
             {post.author.verified && <VerifiedBadge compact />}
+            {post.author.isDemo && <DemoBadge />}
             <PostKindTag kind={post.kind} />
           </p>
           <p className="text-sm text-gray-700">

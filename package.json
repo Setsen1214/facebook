@@ -15,7 +15,9 @@
     "db:types": "supabase gen types typescript --local > src/types/database.types.ts",
     "db:reset": "supabase db reset && npm run db:types",
     "env:local": "node scripts/local-env.mjs",
-    "seed:admin": "node --env-file-if-exists=.env.local supabase/seed/create-admin.ts"
+    "seed:admin": "node --env-file-if-exists=.env.local supabase/seed/create-admin.ts",
+    "seed:demo": "node --env-file-if-exists=.env.local supabase/seed/demo.ts",
+    "seed:demo:clear": "node --env-file-if-exists=.env.local supabase/seed/demo-clear.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

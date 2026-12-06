@@ -17,4 +17,7 @@ export const common = {
   online: "Холболт сэргэлээ.",
   required: "Энэ талбарыг бөглөнө үү.",
   showMore: "Цааш үзэх",
+  /** Label on seeded demo content (AC-M6-16). */
+  demo: "Demo",
+  demoHint: "Жишээ (демо) өгөгдөл, жинхэнэ хүн биш",
 } as const;

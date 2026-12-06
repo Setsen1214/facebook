@@ -5,10 +5,10 @@ import type { AuthorSummary } from "@/types/post";
 
 // Author summaries for lists (posts, comments, messages, notifications, search). Profiles
 // RLS applies: a profile the viewer may not see is absent and gets a blank summary.
-// The badge comes from verified_public (AC-M1-40).
+// The badge comes from verified_public (AC-M1-40); demo accounts carry isDemo (AC-M6-16).
 type Db = SupabaseClient<Database>;
 
-export type ProfileRow = { id: string; handle: string; display_name: string; avatar_path: string | null };
+export type ProfileRow = { id: string; handle: string; display_name: string; avatar_path: string | null; is_demo?: boolean };
 
 export const blankAuthor = (id: string): AuthorSummary => ({ id, handle: "", displayName: "", avatarUrl: null, verified: false });
 
@@ -19,6 +19,7 @@ export function toAuthor(db: Db, row: ProfileRow, verified: boolean): AuthorSumm
     displayName: row.display_name,
     avatarUrl: publicUrl(db, AVATARS_BUCKET, row.avatar_path),
     verified,
+    ...(row.is_demo ? { isDemo: true } : {}),
   };
 }
 
@@ -34,7 +35,7 @@ export async function fetchAuthors(db: Db, ids: (string | null)[]): Promise<Map<
   const unique = [...new Set(ids.filter((id): id is string => !!id))];
   if (unique.length === 0) return new Map();
   const [profiles, verified] = await Promise.all([
-    db.from("profiles").select("id, handle, display_name, avatar_path").in("id", unique),
+    db.from("profiles").select("id, handle, display_name, avatar_path, is_demo").in("id", unique),
     selectVerified(db, unique),
   ]);
   if (profiles.error) throw new Error("authors: profiles select failed");

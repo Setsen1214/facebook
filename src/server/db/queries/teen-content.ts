@@ -9,11 +9,11 @@ import { afterCursor } from "./keyset";
 type Db = SupabaseClient<Database>;
 
 export type TeenPostRow = {
-  id: string; author_id: string; group_id: string | null; kind: string; body: string; status: string; has_images: boolean; created_at: string;
+  id: string; author_id: string; group_id: string | null; kind: string; body: string; status: string; has_images: boolean; created_at: string; is_demo?: boolean;
 };
 export type TeenCommentRow = { id: string; post_id: string; author_id: string; body: string; created_at: string };
 
-const POST_COLUMNS = "id, author_id, group_id, kind, body, status, has_images, created_at";
+const POST_COLUMNS = "id, author_id, group_id, kind, body, status, has_images, is_demo, created_at";
 
 export async function postsPage(db: Db, cursor: Cursor | null, take: number, groupId?: string): Promise<TeenPostRow[]> {
   let query = db.from("teen_posts").select(POST_COLUMNS).in("status", ["visible", "pending"]);

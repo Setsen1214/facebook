@@ -242,7 +242,7 @@ Consent rows are insert-only. Withdrawing `cross_border` triggers the delete-acc
 - Enumeration safety: login, forgot-password and register return identical messages whether or not the email exists.
 - Account lock after 3 rejected verifications; only an admin can unlock (audit logged).
 - No-adult-contact rule enforced in RLS and DB constraints (see data doc), not in services alone.
-- Teen signup cap: `TEEN_SIGNUP_CAP` (env) is a launch throttle tied to moderation staffing. It counts currently active teen-space accounts (not deleted, deactivated, banned, promoted or demo), not every teen signup ever; the signup trigger checks it under a lock.
+- Teen signup cap: `TEEN_SIGNUP_CAP` (env) is a launch throttle tied to moderation staffing. It counts currently active teen-space accounts (not deleted, deactivated, banned, promoted or demo; suspended accounts still count), not every teen signup ever; the signup trigger checks it under a lock.
 - Demo data: `is_demo = true`, excluded from every metric, stats, invite count and public search unless the viewer is in a demo environment flag. Demo label on every demo item.
 
 ## 7. Testing strategy

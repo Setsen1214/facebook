@@ -28,6 +28,8 @@ export const envSchema = z.object({
   SUPABASE_DB_URL: z.string().optional(),
   // Test-only: lets the E2E production server serve /ui-kit. Honoured on localhost only.
   TEST_UI_KIT: bool,
+  // Vercel Analytics script (AC-M6-12): set on the Vercel project; off locally.
+  ANALYTICS_ENABLED: bool,
 });
 
 export type Env = z.infer<typeof envSchema>;

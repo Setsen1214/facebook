@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { admin } from "./harness/admin";
+import { dropUser } from "./harness/fresh";
 import { setBirthdate, ubDate } from "./harness/teen";
 import { setTeenFlag, teenFlagForFile, teenSignupState } from "./harness/teen-flag";
 import { CONSENTS } from "./harness/users";
@@ -22,7 +23,7 @@ const signup = (birthdate = "2012-04-04") => {
 afterAll(async () => {
   const s = await teenSignupState();
   await admin().rpc("set_teen_signup_cap", { p_cap: s.count + 50 });
-  for (const id of created) await admin().auth.admin.deleteUser(id).catch(() => undefined);
+  for (const id of created) await dropUser(id);
   await setTeenFlag(false);
 });
 

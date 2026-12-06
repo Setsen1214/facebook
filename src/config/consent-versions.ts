@@ -16,7 +16,7 @@ export type ConsentKind = (typeof CONSENT_KINDS)[number];
 export const CONSENT_VERSIONS: Record<ConsentKind, string> = {
   terms: "2026-12-draft",
   privacy: "2026-12-draft",
-  cross_border: "2026-12-draft",
+  cross_border: "2026-12-draft-2", // M6: lists Vercel Analytics
   id_verification: "2026-12-draft",
   guardian: "2026-12-draft",
   scam_report: "2026-12-draft",

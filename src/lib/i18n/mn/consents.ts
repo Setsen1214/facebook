@@ -5,7 +5,7 @@ export const consentLabels: Record<SignupConsent, string> = {
   terms: "Үйлчилгээний нөхцөлийг зөвшөөрч байна.",
   privacy: "Нууцлалын бодлоготой танилцаж, зөвшөөрч байна.",
   cross_border:
-    "Миний мэдээлэл гадаадад байрлах үйлчилгээ үзүүлэгчдэд (Supabase — Өмнөд Солонгос, Vercel — АНУ болон дэлхий даяар, Resend — АНУ) боловсруулагдахыг зөвшөөрч байна.",
+    "Миний мэдээлэл гадаадад байрлах үйлчилгээ үзүүлэгчдэд (Supabase — Өмнөд Солонгос, Vercel болон Vercel Analytics (хуудас үзэлтийн нэргүй статистик) — АНУ болон дэлхий даяар, Resend — АНУ) боловсруулагдахыг зөвшөөрч байна.",
 };
 
 export const consentLinks: Record<SignupConsent, { href: string; label: string }> = {

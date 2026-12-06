@@ -1,5 +1,6 @@
 import "server-only";
 import { getEnv } from "@/config/env";
+import { EXPORT_SECTIONS, ownerFilter } from "@/lib/export-sections";
 import { verifyReauth } from "@/lib/reauth";
 import { getServerClient } from "@/server/db/server-client";
 import { fail, ok } from "@/server/http";
@@ -10,8 +11,22 @@ import type { ApiResult } from "@/types/api";
 // is limited to 3 per day per user. Runs with the user's own client, so RLS limits every
 // query to the user's rows; each query also filters by the user id. No ID images exist after
 // a decision, and image paths are never exported.
-// Later milestones add sections here: posts, comments, messages sent, follows, listings,
-// verification status (M1 Part D, M2, M3).
+// Every later user-data table is a section in lib/export-sections.ts (M6), at most
+// SECTION_LIMIT rows each.
+
+const SECTION_LIMIT = 5000;
+type Db = Awaited<ReturnType<typeof getServerClient>>;
+
+async function sections(db: Db, uid: string): Promise<Record<string, unknown[]>> {
+  const out: Record<string, unknown[]> = {};
+  const results = await Promise.all(EXPORT_SECTIONS.map((s) =>
+    db.from(s.table as "posts").select(s.columns).or(ownerFilter(s, uid)).limit(SECTION_LIMIT)));
+  results.forEach((r, i) => {
+    if (r.error) throw new Error("export: section failed");
+    out[EXPORT_SECTIONS[i]!.key] = (r.data ?? []) as unknown[];
+  });
+  return out;
+}
 
 export type ExportContext = { reauthToken: string | null | undefined; nowSec: number };
 export type ExportData = { exportedAt: string; account: { email: string | null; createdAt: string } } & Record<string, unknown>;
@@ -37,6 +52,7 @@ export async function exportMyData(ctx: ExportContext): Promise<ApiResult<Export
   ]);
   const failed = [profile, privateRow, role, consents, sanctions, deletion].find((r) => r.error);
   if (failed) throw new Error("export: query failed");
+  const more = await sections(db, uid);
 
   return ok({
     exportedAt: new Date(ctx.nowSec * 1000).toISOString(),
@@ -47,5 +63,6 @@ export async function exportMyData(ctx: ExportContext): Promise<ApiResult<Export
     consents: consents.data ?? [],
     sanctions: sanctions.data ?? [],
     deletionRequest: deletion.data,
+    ...more,
   });
 }

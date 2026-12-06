@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { InviteSummary } from "@/components/features/invites/InviteSummary";
 import { ProfileHeader } from "@/components/features/profile/ProfileHeader";
 import { ProfileTabs } from "@/components/features/profile/ProfileTabs";
 import { profileCopy } from "@/lib/i18n/mn/profile";
@@ -24,6 +25,7 @@ export default async function ProfilePage({ params }: Props) {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-xl px-3 focus:outline-none sm:px-0">
       <ProfileHeader profile={profile.data} trust={trust.ok ? trust.data : null} />
+      {profile.data.isSelf ? <InviteSummary /> : null}
       <ProfileTabs userId={profile.data.id} businesses={businesses.ok ? businesses.data : []} />
     </main>
   );

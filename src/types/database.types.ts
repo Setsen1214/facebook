@@ -433,6 +433,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"invite_links": {
+                  Row: {
+                    "code": string,"created_at": string,"id": string,"is_demo": boolean,"owner_id": string,"source_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"owner_id": string,"source_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"owner_id"?: string,"source_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invite_links_owner_id_fkey"
+      columns: ["owner_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invite_links_source_id_fkey"
+      columns: ["source_id"]
+isOneToOne: true
+      referencedRelation: "sources"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"likes": {
                   Row: {
                     "created_at": string,"target_id": string,"target_type": string,"user_id": string
@@ -524,6 +550,20 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
+                  ]
+                },"metrics_daily": {
+                  Row: {
+                    "active_users": number,"active_week": number,"d1_eligible": number,"d1_return": number | null,"d1_returned": number,"d7_eligible": number,"d7_return": number | null,"d7_returned": number,"day": string,"open_reports": number,"posts": number,"posts_week": number,"refreshed_at": string,"signups": number,"verified": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active_users"?: number,"active_week"?: number,"d1_eligible"?: number,"d1_return"?: never,"d1_returned"?: number,"d7_eligible"?: number,"d7_return"?: never,"d7_returned"?: number,"day": string,"open_reports"?: number,"posts"?: number,"posts_week"?: number,"refreshed_at"?: string,"signups"?: number,"verified"?: number
+                  }
+                  Update: {
+                    "active_users"?: number,"active_week"?: number,"d1_eligible"?: number,"d1_return"?: never,"d1_returned"?: number,"d7_eligible"?: number,"d7_return"?: never,"d7_returned"?: number,"day"?: string,"open_reports"?: number,"posts"?: number,"posts_week"?: number,"refreshed_at"?: string,"signups"?: number,"verified"?: number
+                  }
+                  Relationships: [
+                    
                   ]
                 },"moderation_actions": {
                   Row: {
@@ -1386,7 +1426,21 @@ isOneToOne: true
                 }
           }
           Views: {
-            "profile_private_staff": {
+            "invite_stats": {
+                  Row: {
+                    "code": string,"created_at": string,"id": string,"joined": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "code"?: string | null,"created_at"?: string | null,"id"?: string | null,"joined"?: never
+                         }
+                        Update: {
+                           "code"?: string | null,"created_at"?: string | null,"id"?: string | null,"joined"?: never
+                         }
+                        Relationships: [
+                    
+                  ]
+                },"profile_private_staff": {
                   Row: {
                     "birthdate": string | null,"created_at": string,"last_login_at": string | null,"ref_source": string | null,"user_id": string
                   }
@@ -1531,6 +1585,9 @@ isOneToOne: true
 "conversation_peer":
 { Args: { "p_conversation": string }; Returns: string
                            },
+"create_invite":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "create_parent_link":
 { Args: { "p_email_hash": string,"p_token_hash": string }; Returns: string
                            },
@@ -1614,6 +1671,9 @@ isOneToOne: true
 "me_summary":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"metrics_snapshot":
+{ Args: { "p_day": string }; Returns: Json
+                           },
 "moderate_content":
 { Args: { "p_action": string,"p_reason": string,"p_report"?: string,"p_target_id": string,"p_target_type": string }; Returns: undefined
                            },
@@ -1683,6 +1743,9 @@ isOneToOne: true
 "publish_article":
 { Args: { "p_author_name": string,"p_body": string,"p_outlet": string,"p_sources": Json,"p_title": string }; Returns: string
                            },
+"purge_metadata":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "purge_rate_limits":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1691,6 +1754,9 @@ isOneToOne: true
                            },
 "record_source_visit":
 { Args: { "p_slug": string }; Returns: boolean
+                           },
+"refresh_metrics":
+{ Args: { "p_from"?: string,"p_to"?: string }; Returns: number
                            },
 "refresh_teen_approval":
 { Args: { "p_teen": string }; Returns: undefined
@@ -1876,6 +1942,11 @@ isOneToOne: true
       } },
 "user_age":
 { Args: { "birthdate": string }; Returns: number
+                           },
+"user_storage_objects":
+{ Args: { "p_uid": string }; Returns: {
+              "bucket": string,"path": string
+            }[]
                            },
 "write_audit":
 { Args: { "p_action": string,"p_actor"?: string,"p_details"?: Json,"p_target_id"?: string,"p_target_type": string }; Returns: string

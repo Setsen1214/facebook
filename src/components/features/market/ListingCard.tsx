@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { t } from "@/lib/i18n/format";
 import { marketCopy as m } from "@/lib/i18n/mn/market";
 import { formatMnt } from "@/lib/money";
@@ -23,7 +24,7 @@ export function ListingCard({ listing, showStatus = false }: { listing: Listing;
           <span className="text-lg font-bold text-gray-900">{formatMnt(listing.priceMnt)}</span>
           <span className="text-sm text-gray-700">{listing.city} · {m.conditions[listing.condition]}</span>
           <span className="flex flex-wrap gap-1">
-            {listing.isDemo && <Badge tone="warning">{m.demo}</Badge>}
+            {listing.isDemo && <DemoBadge />}
             {showStatus && <Badge tone={listing.status === "active" ? "success" : "neutral"}>{m.statuses[listing.status]}</Badge>}
           </span>
         </span>

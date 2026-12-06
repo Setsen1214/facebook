@@ -11,7 +11,7 @@ import type { Profile, ProfileView } from "@/types/profile";
 // name, bio, city and avatar (column grants + RLS); the handle is never written here. The
 // avatar must be in the caller's own avatars folder.
 
-const COLUMNS = "id, handle, display_name, avatar_path, bio, city, created_at";
+const COLUMNS = "id, handle, display_name, avatar_path, bio, city, is_demo, created_at";
 
 async function load(db: Db, column: "id" | "handle", value: string): Promise<Profile | null> {
   const { data, error } = await db.from("profiles").select(COLUMNS).eq(column, value).maybeSingle();

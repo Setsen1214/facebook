@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { EXPORT_SECTIONS } from "@/lib/export-sections";
 import { signReauth } from "@/lib/reauth";
 
 vi.mock("server-only", () => ({}));
@@ -21,6 +22,10 @@ const db = {
         calls.push({ table, columns, filter: [col, val] });
         const res = { data: table === "consents" || table === "user_sanctions" ? [{ table }] : { table }, error: null };
         return { maybeSingle: async () => res, order: async () => res, then: (f: (v: unknown) => unknown) => f(res) };
+      },
+      or: (filter: string) => {
+        calls.push({ table, columns, filter: ["or", filter] });
+        return { limit: async () => ({ data: [{ table }], error: null }) };
       },
     }),
   }),
@@ -63,10 +68,21 @@ describe("export.service (AC-M1-19)", () => {
     expect(Object.keys(r.data)).toEqual(
       expect.arrayContaining(["profile", "private", "role", "consents", "sanctions", "deletionRequest"]),
     );
-    expect(calls.length).toBe(6);
+    expect(calls.length).toBe(6 + EXPORT_SECTIONS.length);
     for (const c of calls) {
-      expect(c.filter[1]).toBe("u1");
-      expect(c.columns).not.toMatch(/path|image|selfie|front/);
+      if (c.filter[0] === "or") expect(c.filter[1].split(",").every((f) => f.endsWith(".eq.u1"))).toBe(true);
+      else expect(c.filter[1]).toBe("u1");
+      expect(c.columns).not.toMatch(/path|image|selfie|front|hash|token|reviewer|decided_by/);
+    }
+    expect(r.data.teenPosts).toEqual([{ table: "teen_posts" }]);
+  });
+
+  it("covers every user-data table added since M1", () => {
+    const tables = new Set(EXPORT_SECTIONS.map((s) => s.table));
+    for (const t of ["verifications", "posts", "comments", "likes", "messages", "follows", "listings", "deals", "reviews",
+      "scam_reports", "articles", "context_notes", "note_ratings", "teen_profiles", "teen_posts", "parent_links", "invite_links",
+      "user_activity_days"]) {
+      expect(tables.has(t), t).toBe(true);
     }
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/Badge";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { formatRelative } from "@/lib/i18n/format";
 import { teenCopy as m } from "@/lib/i18n/mn/teen";
 import type { TeenPost } from "@/types/teen";
@@ -15,6 +16,7 @@ export function TeenPostCard({ post }: { post: TeenPost }) {
       <header className="mb-2 flex flex-wrap items-center gap-2">
         <span className="font-semibold text-gray-900">{post.authorName}</span>
         <Badge>{m.kinds[post.kind]}</Badge>
+        {post.isDemo && <DemoBadge />}
         {post.status === "pending" && <Badge tone="warning">{m.pendingReview}</Badge>}
         <time dateTime={post.createdAt} className="ml-auto text-sm text-gray-700">{formatRelative(post.createdAt)}</time>
       </header>

@@ -1,4 +1,5 @@
 import "server-only";
+import { invitesCopy } from "@/lib/i18n/mn/invites";
 import { getServerClient } from "@/server/db/server-client";
 import { ok } from "@/server/http";
 import { requireStaff } from "@/server/services/admin-guard.service";
@@ -11,7 +12,7 @@ import type { AdminMetrics, ReturnRate, SourceRow } from "@/types/admin";
 
 type Raw = {
   users: number; verified: number; signups_today: number; signups_7d: number;
-  per_source: { slug: string; label: string; visits: number; signups: number }[]; no_source: number;
+  per_source: { slug: string; label: string | null; group?: string | null; visits: number; signups: number }[]; no_source: number;
   d1: { eligible: number; returned: number } | null; d7: { eligible: number; returned: number } | null;
   posts_week: number; active_week: number; open_reports: number;
   oldest_urgent: string | null; oldest_normal: string | null;
@@ -33,7 +34,7 @@ export function shapeMetrics(raw: Raw): AdminMetrics {
     verified: num(raw.verified),
     signupsToday: num(raw.signups_today),
     signups7d: num(raw.signups_7d),
-    perSource: (raw.per_source ?? []).map((s): SourceRow => ({ slug: s.slug, label: s.label, visits: num(s.visits), signups: num(s.signups) })),
+    perSource: (raw.per_source ?? []).map((s): SourceRow => ({ slug: s.slug, label: s.group === "invites" ? invitesCopy.statsGroup : s.label ?? s.slug, visits: num(s.visits), signups: num(s.signups) })),
     noSource: num(raw.no_source),
     d1: rate(raw.d1),
     d7: rate(raw.d7),

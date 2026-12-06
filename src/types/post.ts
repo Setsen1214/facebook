@@ -9,6 +9,8 @@ export type AuthorSummary = {
   displayName: string;
   avatarUrl: string | null;
   verified: boolean;
+  /** Seeded demo account (AC-M6-16); absent for real accounts. */
+  isDemo?: boolean;
 };
 
 export type PostImage = { url: string; position: number };

@@ -52,7 +52,7 @@ Part of `02-spec.md`. Conventions:
 | `user_sanctions` | `user_id`, `kind` (suspend/ban), `reason`, `starts_at`, `ends_at`, `created_by`, `lifted_by`, `lifted_at` | admin | Select: owner (kind, reason, ends_at), staff. Write: none (admin service via function with audit). |
 | `admin_audit_log` | `actor_id`, `action`, `target_type`, `target_id`, `details jsonb` (no PII), `created_at` | system | Select: admin. Insert: function `write_audit()` only. No update/delete. |
 | `admin_sessions` | `user_id pk`, `last_seen_at`, `aal2_at` | system | No client access. Read/written by middleware through service client. |
-| `user_activity_days` | `user_id`, `day date` (pk both), `is_demo` | system | No client access. Written by function `touch_activity()` once per user per day at session refresh. Used for D1/D7 and activity metrics. |
+| `user_activity_days` | `user_id`, `day date` (pk both), `is_demo` | system | Select: owner only (M6, for the data export). No client writes. Written by function `touch_activity()` once per user per day at session refresh. Used for D1/D7 and activity metrics. |
 | `account_deletion_requests` | `user_id pk`, `requested_at`, `cancelled_at`, `anonymized_at` | user | Select/insert: owner. Cancel (set `cancelled_at`) by owner within 30 days. Anonymize by cron. |
 
 Views: `sources_public`, `stats_public` (totals, per-source counts with min-3 rule), `verified_public`.

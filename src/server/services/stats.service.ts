@@ -1,4 +1,5 @@
 import "server-only";
+import { invitesCopy } from "@/lib/i18n/mn/invites";
 import { statsCopy } from "@/lib/i18n/mn/stats";
 import { getServerClient } from "@/server/db/server-client";
 import { ok } from "@/server/http";
@@ -6,16 +7,17 @@ import type { ApiResult } from "@/types/api";
 import type { PublicStats, SourceCount } from "@/types/stats";
 
 // Public growth stats (AC-M1-26) from the stats_public view: anon readable, demo rows
-// excluded and the min-3 rule applied in the DB. The folded row (label null) is "other".
+// excluded and the min-3 rule applied in the DB. The folded row (label null) is "other";
+// all invite links are one row with group "invites" (AC-M6-03).
 
-type RawSource = { label?: unknown; count?: unknown };
+type RawSource = { label?: unknown; count?: unknown; group?: unknown };
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v ?? 0) || 0);
 
 export function toPerSource(raw: unknown): SourceCount[] {
   if (!Array.isArray(raw)) return [];
   return (raw as RawSource[]).map((r) => ({
-    label: typeof r.label === "string" ? r.label : statsCopy.other,
+    label: r.group === "invites" ? invitesCopy.statsGroup : typeof r.label === "string" ? r.label : statsCopy.other,
     count: num(r.count),
   }));
 }

@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { formatDate, t } from "@/lib/i18n/format";
-import { marketCopy } from "@/lib/i18n/mn/market";
 import { scamCopy as m } from "@/lib/i18n/mn/scam";
 import type { ScamMatch } from "@/types/scam";
 
@@ -20,7 +20,7 @@ export function ScamResults({ matches }: { matches: ScamMatch[] }) {
             <p className="flex flex-wrap items-center gap-2 font-semibold text-gray-900">
               {s.username ? `@${s.username}` : m.subjectKinds.phone}
               <Badge tone="danger">{m.types[s.type]}</Badge>
-              {s.isDemo && <Badge tone="warning">{marketCopy.demo}</Badge>}
+              {s.isDemo && <DemoBadge />}
             </p>
             {s.date && <p className="text-sm text-gray-700">{t(m.decidedOn, { date: formatDate(s.date) })}</p>}
             {s.decisionSummary && <p className="text-gray-900">{s.decisionSummary}</p>}

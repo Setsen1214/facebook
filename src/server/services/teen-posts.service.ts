@@ -34,6 +34,7 @@ async function toPosts(db: Db, uid: string, rows: q.TeenPostRow[]): Promise<Teen
     images: images.flatMap((img, i) => (img.post_id === r.id && urls?.[i] ? [urls[i]] : [])),
     createdAt: r.created_at,
     mine: r.author_id === uid,
+    ...(r.is_demo ? { isDemo: true } : {}),
   }));
 }
 

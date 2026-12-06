@@ -51,6 +51,8 @@ export type TeenPost = {
   images: string[];
   createdAt: string;
   mine: boolean;
+  /** Seeded demo post (AC-M6-16). */
+  isDemo?: boolean;
 };
 export type TeenComment = { id: string; postId: string; authorId: string; authorName: string; body: string; createdAt: string };
 export type TeenGroup = { id: string; name: string; kind: "hobby" | "homework"; description: string | null; status: "pending" | "active" | "rejected"; member: boolean };

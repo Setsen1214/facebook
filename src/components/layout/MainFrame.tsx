@@ -7,10 +7,9 @@ import type { Me } from "@/types/me";
 import { navFor } from "@/lib/nav";
 import { BottomNav } from "./BottomNav";
 import { Header } from "./Header";
-import { OfflineBanner } from "./OfflineBanner";
 import { Sidebar } from "./Sidebar";
 
-// Main-space frame (mobile first): header, offline banner, side navigation on desktop
+// Main-space frame (mobile first): header, side navigation on desktop
 // and bottom tabs on mobile. Pages render their own <main id="main"> (skip-link target).
 // A teen-space account (it may open /settings) gets the minimal teen links and no bell.
 export function MainFrame({ me, actions, children }: { me: Me; actions?: ReactNode; children: ReactNode }) {
@@ -31,7 +30,6 @@ export function MainFrame({ me, actions, children }: { me: Me; actions?: ReactNo
           </>
         }
       />
-      <OfflineBanner />
       <div className="mx-auto flex w-full max-w-5xl flex-1 gap-6 px-0 py-4 sm:px-4">
         <Sidebar items={nav.all} />
         <div className="min-w-0 flex-1 pb-20 md:pb-4">{children}</div>

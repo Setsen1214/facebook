@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
 import { ReportDialog } from "@/components/features/feed/ReportDialog";
 import { profileCopy as m } from "@/lib/i18n/mn/profile";
@@ -52,6 +53,7 @@ export function ProfileHeader({ profile, trust = null }: { profile: ProfileView;
           <h1 id="profile-name" className="flex flex-wrap items-center gap-2 text-xl font-bold text-gray-900">
             {profile.displayName}
             {profile.verified && <VerifiedBadge />}
+            {profile.isDemo && <DemoBadge />}
           </h1>
           <p className="text-sm text-gray-700">@{profile.handle}{profile.city && <> · {profile.city}</>}</p>
         </div>

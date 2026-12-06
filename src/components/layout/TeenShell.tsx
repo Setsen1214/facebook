@@ -3,7 +3,6 @@ import { teenCopy as m } from "@/lib/i18n/mn/teen";
 import type { NavItem } from "@/types/nav";
 import { BottomNav } from "./BottomNav";
 import { Header } from "./Header";
-import { OfflineBanner } from "./OfflineBanner";
 import { Sidebar } from "./Sidebar";
 
 // Teen-space frame (spec features M5 UX): visibly different from Main (teal band and
@@ -23,7 +22,6 @@ export function TeenShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-teal-50">
       <Header />
       <p className="bg-teal-800 px-4 py-1 text-center text-sm font-semibold text-white">{m.spaceName}</p>
-      <OfflineBanner />
       <div className="mx-auto flex w-full max-w-5xl flex-1 gap-6 px-0 py-4 sm:px-4">
         <Sidebar items={TEEN_NAV} />
         <div className="min-w-0 flex-1 pb-20 md:pb-4">{children}</div>

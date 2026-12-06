@@ -17,7 +17,9 @@ let before: M, after: M;
 const slug = `mx-${randomUUID().slice(0, 8)}`;
 const UB = "(now() at time zone 'Asia/Ulaanbaatar')::date";
 
+// M6: D1/D7 and weekly numbers come from today's metrics_daily row, so refresh it first.
 async function metrics(): Promise<M> {
+  await admin().rpc("refresh_metrics", {});
   const { data, error } = await (await as("moderator")).rpc("admin_metrics");
   if (error) throw new Error(`admin_metrics: ${error.message}`);
   return data as unknown as M;

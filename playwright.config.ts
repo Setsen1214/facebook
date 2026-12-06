@@ -43,7 +43,8 @@ export default defineConfig({
     // SITE_URL must match the E2E origin: mutating routes compare Origin with it (spec 6.3).
     // TEST_UI_KIT lets the production server show /ui-kit (localhost only, src/config/env.ts).
     // TEEN_SIGNUP_CAP: test runs keep adding teens; the cap itself is unit and RLS tested.
-    env: { SITE_URL: BASE_URL, TEST_UI_KIT: "1", TEEN_SIGNUP_CAP: "100000" },
+    // ANALYTICS_ENABLED: analytics.spec checks the script; specs stub /_vercel/insights.
+    env: { SITE_URL: BASE_URL, TEST_UI_KIT: "1", TEEN_SIGNUP_CAP: "100000", ANALYTICS_ENABLED: "1" },
     url: `${BASE_URL}/api/health`,
     reuseExistingServer: !CI,
     timeout: DEV || REUSE ? 120_000 : 360_000,
