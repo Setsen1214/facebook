@@ -36,7 +36,8 @@ test("feed pages by 15, loads more on scroll, refreshes by pull", async ({ page 
   });
   await signIn(page, user);
   await page.goto("/feed");
-  await expect(page.getByTestId("feed-skeleton")).toBeVisible();
+  // The route loading.tsx and the list may both show a skeleton for a moment.
+  await expect(page.getByTestId("feed-skeleton").first()).toBeVisible();
   await expect(cards(page)).toHaveCount(15);
   await expect(cards(page).first()).toContainText(`${tag} #49`);
   expect(await axeViolations(page)).toEqual([]);
