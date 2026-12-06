@@ -1,0 +1,90 @@
+# 05 — Review (STEP 5), round 1
+
+Reviewer: `reviewer` agent (Opus), working independently. HEAD 95edbaf. The review covers local scope only. Cloud tasks T-M2-C1..C4 and T-M6-31/32 are **PENDING (cloud)**.
+
+## Verdict: **FIX FIRST**
+
+## Commands run
+
+| Command | Result |
+|---|---|
+| lint, typecheck | exit 0 |
+| `npm test` | 132 files, 726 passed |
+| RLS (seed-clear excluded so the user's demo data stays intact) | 98 files, 578 passed |
+| check:lines | 1081 files OK |
+| scan-secrets | clean |
+| rls-coverage | 64 tables / 98 test files |
+| build | exit 0 |
+| E2E, selected: headers, csrf, admin-access, system-states, admin-categories, ui-kit, posts, dm, analytics | 68 passed |
+
+Catalog checks:
+- RLS is enabled and forced on every public table.
+- All ~150 SECURITY DEFINER functions set `search_path=""`.
+- Staff access requires aal2.
+- Anon can use only `scam_public`, `sources_public`, `stats_public`, `is_feature_on`, `is_active_source` and `scam_check`.
+
+## AC summary
+
+- Most ACs PASS. Cloud ACs are PENDING.
+- **PARTIAL** ACs:
+  - AC-M1-07 (H2)
+  - AC-M1-19 (M4)
+  - AC-M1-22 (H1)
+  - AC-M2-32, AC-M6-13, AC-M6-14 (M7)
+  - AC-M5-19a (M1)
+- AC-M2-27 passes at the service layer only (M3).
+- AC-M1-39 passes for id-docs only (M6).
+
+## Findings
+
+### Critical
+None. No adult other than a linked, verified 18+ parent or staff at aal2 can read, friend or message a teen.
+
+### High
+- **H1.** The signup trigger does not require consents, and GoTrue allows 6-character passwords with no rules (`config.jsonc:212,218,221`).
+  - A direct `/auth/v1/signup` creates an account with no PDPL consent rows.
+  - It also skips the register rate limit and the password rule.
+- **H2.** The login lockout can be bypassed through GoTrue's `/auth/v1/token`. Failures are counted only on the Server Action path. This blocks launch.
+
+### Medium
+- **M1.** The teen DM archive stays readable across spaces indefinitely. `messages_select_participant` has no space check, and `purge_teen_archives` runs only once both users are in main. The dormant test never sends a pre-promotion message.
+- **M2.** The teen moderation queue applies `limit(100)` with no `order` (`admin-teen.service.ts:39-40`). The oldest and urgent items can be dropped.
+- **M3.** Rate limits exist only in services. Direct PostgREST inserts on posts, comments, messages, reports and listings bypass them.
+- **M4.** The export is incomplete. Sent messages are hidden under a block. Teen sections come back empty when the flag is off.
+- **M5.** The seed guard relies only on `NODE_ENV`. The seed flips the global teen flag, and there is no demo-visibility flag (spec 6.3).
+- **M6.** The purge cron skips `outlet-docs` and sends no expiry notification (`cron-purge-id-images.service.ts:14`).
+- **M7.** Admin queues (verification, scam, outlets, teen) use fixed limits instead of cursor lists.
+
+### Low
+- **L1.** Teen helper functions (`teen_can_see`, `is_parent_of`, …) accept arbitrary uuids from any authenticated user, so anyone can probe the graph.
+- **L2.** DM signed URLs last 3600 s. The spec says 10 min.
+- **L3.** The parent email hash is unsalted SHA-256. It should be an HMAC with a pepper.
+- **L4.** Tests that read only the first 1000 auth users or profiles can pass without checking anything. Affected: `signup-triggers`, `teen-signup-cap`, `teen-flag-off`, e2e `helpers/users.ts`, `profiles.rls`.
+- **L5.** The env-to-DB teen cap is overwritten on every signup. The `cron-` naming is used to get past the lint whitelist.
+- **L6.** `stats_public.users` includes teens.
+- **L7.** `teen_media_insert_own` does not require an approved teen.
+- **L8.** `allowedOrigins` is hard-coded to localhost:3000 in every environment.
+- **L9.** There is no way to withdraw cross-border consent.
+- **L10.** Nothing checks that `ID_HMAC_PEPPER` and `PHONE_HMAC_PEPPER` differ.
+- **L11.** Minor layering slips: `auth/callback`, and types imported from `server/db/queries`.
+- **L12.** A promoted user's old comments stay visible in the teen space.
+- **L13.** The rls-coverage heuristic is weak.
+- **L14.** `clientIp` trusts XFF (fine on Vercel only). This should be documented.
+- **L15.** A sender can tombstone a teen DM before it is reported, which can destroy grooming evidence.
+
+## Must fix before SHIP (local)
+1. H1
+2. M1
+3. M2
+4. M4
+5. M5 (the guard part)
+
+## Required before public launch
+- H2, M3, M6, M7
+- the M5 demo-visibility flag
+- the cloud tasks
+
+## Accepted deviations (stricter than the spec)
+- Parents get no access to teen posts or profiles.
+- Teen DMs are text-only.
+- Deactivated users can log in only to reach the deletion page.
