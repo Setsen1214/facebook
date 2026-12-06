@@ -364,6 +364,7 @@ TeenShell visually distinct from Main. Pending approval screen (explains waiting
 | AC-M5-17 | `promote_teens()` moves a user whose 16th birthday is today (boundary test: day before no, day of yes), is idempotent, and runs at login for that user. |
 | AC-M5-18 | After promotion: `space='main'`, profile uses the teen's display name and avatar, hobbies and groups are dropped, parent link is `revoked(promoted)`, the user is unverified with a banner to verify, and each accepted friendship becomes a mutual follow when both friends are `main` (the later promotion completes it). |
 | AC-M5-19 | A promoted user cannot see teen content afterwards; an adult cannot contact a still-teen user through any path (regression run of AC-M5-10 after promotion of others). |
+| AC-M5-19a | While two friends are in different spaces (one promoted, one still a teen) their friendship is `dormant`: neither sees the other's profile or content, messages or friends the other (enforced in RLS and SQL helpers), and it appears in neither friends list nor the parent dashboard; the younger user's promotion turns it into mutual follows (RLS test `teen-dormant-friendship`). |
 | AC-M5-20 | Teen storage bucket `teen-media` is private; signed URLs expire in 10 minutes; main users and anon cannot read (storage RLS test). |
 | AC-M5-21 | Teen content is excluded from Main search, directory, feed, news, stats and scam-check (query tests). |
 | AC-M5-22 | A teen's own deletion or the parent's request to delete follows the account deletion flow; teen DMs content is tombstoned. |

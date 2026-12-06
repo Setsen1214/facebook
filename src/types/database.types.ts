@@ -1249,14 +1249,14 @@ isOneToOne: false
                   ]
                 },"teen_signup_state": {
                   Row: {
-                    "cap": number,"count": number,"id": boolean,"updated_at": string
+                    "cap": number,"id": boolean,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cap"?: number,"count"?: number,"id"?: boolean,"updated_at"?: string
+                    "cap"?: number,"id"?: boolean,"updated_at"?: string
                   }
                   Update: {
-                    "cap"?: number,"count"?: number,"id"?: boolean,"updated_at"?: string
+                    "cap"?: number,"id"?: boolean,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1803,6 +1803,9 @@ isOneToOne: true
                            },
 "take_teen_signup_slot":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"teen_active_count":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "teen_are_friends":
 { Args: { "p_a": string,"p_b": string }; Returns: boolean

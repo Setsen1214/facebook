@@ -14,10 +14,13 @@ export function teenFlagForFile(): void {
   afterAll(() => setTeenFlag(false));
 }
 
+/** `count` = currently active teen-space accounts (teen_active_count), `cap` = the cap. */
 export async function teenSignupState(): Promise<{ count: number; cap: number }> {
-  const { data, error } = await admin().from("teen_signup_state").select("count, cap").single();
+  const { data, error } = await admin().from("teen_signup_state").select("cap").single();
   if (error || !data) throw new Error(`teen signup state failed: ${error?.message}`);
-  return data;
+  const n = await admin().rpc("teen_active_count");
+  if (n.error) throw new Error(`teen active count failed: ${n.error.message}`);
+  return { count: n.data as number, cap: data.cap };
 }
 
 /** Keeps room under the cap for `n` more teen signups (test runs keep adding teens). */

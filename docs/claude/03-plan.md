@@ -11,6 +11,7 @@ Source: `02-spec.md`, `02-spec-data.md`, `02-spec-features.md`. Layout: `/Users/
   - `R <path>` = `npx vitest run -c vitest.rls.config.ts <path>` (needs `supabase start`).
   - `E <path>` = `npx playwright test <path>` (needs `supabase start` + `npm run dev`).
   - `GATE` = `npm run lint && npm run typecheck && npm test && npm run check:lines`.
+  - E2E projects: `mobile-360`, `desktop-1280` and `teen-flag-off` (depends on both, runs last, leaves the teen flag off). Full suite: `npx playwright test --workers=2`. One spec or a grep: add `--project=mobile-360 --project=desktop-1280` (e.g. `npx playwright test tests/e2e/feed.spec.ts --project=mobile-360 --project=desktop-1280`), else the dependency pulls in the full suite. Flag-off spec alone: `--project=teen-flag-off --no-deps`. CI `@smoke` uses the two named projects; nightly runs the full suite.
 - Every TS/TSX file stays under 100 non-blank lines. Every SQL file under 100 lines. If a file would grow past ~80, split it before writing. One component, hook, service, action, route or validator per file (small related schemas may share a `*.schema.ts` file).
 - SQL files: `supabase/migrations/<ts>_<m>_<name>.sql`. Create with `supabase migration new <m>_<name>` one at a time, so timestamps increase in dependency order. Never edit an applied migration after its milestone is merged; add a new `create or replace` migration instead.
 - After every DB batch run `npm run db:types` (regenerates `src/types/database.types.ts`, excluded from the line rule). Only one agent runs it at a time.

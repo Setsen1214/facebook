@@ -87,7 +87,7 @@ describe("main personas see no teen rows", () => {
       expect((await db.from("conversations").select("id").eq("id", w.conv)).data, who).toEqual([]);
       expect((await db.from("messages").select("id").eq("id", w.message)).data, who).toEqual([]);
       expect((await db.storage.from("teen-media").download(w.mediaPath)).data, who).toBeNull();
-      expect((await db.from("teen_signup_state").select("count")).error, who).not.toBeNull();
+      expect((await db.from("teen_signup_state").select("cap")).error, who).not.toBeNull();
     }
   });
 

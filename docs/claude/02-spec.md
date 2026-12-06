@@ -180,7 +180,7 @@ Folders follow STRUCTURE.md exactly. Four additions, all justified by the approv
 | `CRON_SECRET` | server | Bearer token for `/api/cron/*` |
 | `RESEND_API_KEY`, `MAIL_FROM` | server | Parent-link email |
 | `TEEN_SPACE_ENABLED` | server | Initial value of flag `teen_space` (DB flag wins when present) |
-| `TEEN_SIGNUP_CAP` | server | Max teen accounts (default 50) |
+| `TEEN_SIGNUP_CAP` | server | Max currently active teen accounts (default 50, see 6.3) |
 | `ID_IMAGE_MAX_AGE_DAYS` | server | Safety-net purge age (default 7) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | seed only | First admin, read only by `create-admin.ts` |
 | `SUPABASE_DB_URL` | CI/tests | RLS harness connection |
@@ -242,6 +242,7 @@ Consent rows are insert-only. Withdrawing `cross_border` triggers the delete-acc
 - Enumeration safety: login, forgot-password and register return identical messages whether or not the email exists.
 - Account lock after 3 rejected verifications; only an admin can unlock (audit logged).
 - No-adult-contact rule enforced in RLS and DB constraints (see data doc), not in services alone.
+- Teen signup cap: `TEEN_SIGNUP_CAP` (env) is a launch throttle tied to moderation staffing. It counts currently active teen-space accounts (not deleted, deactivated, banned, promoted or demo), not every teen signup ever; the signup trigger checks it under a lock.
 - Demo data: `is_demo = true`, excluded from every metric, stats, invite count and public search unless the viewer is in a demo environment flag. Demo label on every demo item.
 
 ## 7. Testing strategy

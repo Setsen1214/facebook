@@ -57,7 +57,8 @@ jobs:
         run: npm run env:local
       - run: npm run test:rls
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --grep @smoke
+      # Named projects only: teen-flag-off depends on both, so a bare run would pull in the full suite.
+      - run: npx playwright test --project=mobile-360 --project=desktop-1280 --grep @smoke
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
