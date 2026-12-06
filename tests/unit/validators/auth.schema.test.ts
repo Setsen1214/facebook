@@ -69,6 +69,12 @@ describe("other auth schemas", () => {
     expect(resetPasswordSchema.safeParse({ password: "short1", confirmPassword: "short1" }).success).toBe(false);
   });
 
+  it("accepts a Cyrillic-only password with a digit (review N1)", () => {
+    expect(resetPasswordSchema.safeParse({ password: "нууцүгээ123", confirmPassword: "нууцүгээ123" }).success).toBe(true);
+    const ok = changePasswordSchema.safeParse({ current: "old", next: "нууцүгээ123", confirm: "нууцүгээ123" });
+    expect(ok.success).toBe(true);
+  });
+
   it("change password needs a different new password", () => {
     const same = changePasswordSchema.safeParse({ current: "abc12345", next: "abc12345", confirm: "abc12345" });
     expect(same.success ? {} : fieldsFrom(same.error).next).toBe(m.passwordSame);

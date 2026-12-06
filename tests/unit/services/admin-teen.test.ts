@@ -43,6 +43,17 @@ describe("admin-teen.service", () => {
     expect(f.argsOf("reports", "in")[0]).toEqual(["target_type", ["teen_post", "teen_group"]]);
   });
 
+  it("reads the oldest 100 open reports, ordered before the limit (review N4)", async () => {
+    f.on("reports", { data: [] }).on("teen_posts", { data: [] }).on("teen_groups", { data: [] });
+    await svc.listTeenQueue();
+    const ops = f.callsTo("reports")[0]!.ops.map(([op]) => op);
+    expect(ops.indexOf("order")).toBeGreaterThan(-1);
+    expect(ops.indexOf("order")).toBeLessThan(ops.indexOf("limit"));
+    expect(f.argsOf("reports", "order")[0]).toEqual(["created_at", { ascending: true }]);
+    expect(f.argsOf("reports", "limit")[0]).toEqual([100]);
+    expect(f.callsTo("teen_posts").map((c) => c.ops.map(([op]) => op))).toHaveLength(1);
+  });
+
   it("decisions need a reason and go through decide_teen_content", async () => {
     expect(decideTeenContentSchema.safeParse({ type: "post", id: "6a7c6a5e-2b2b-4c4c-8d8d-111111111111", decision: "approve", reason: "" }).success).toBe(false);
     const id = "6a7c6a5e-2b2b-4c4c-8d8d-111111111111";

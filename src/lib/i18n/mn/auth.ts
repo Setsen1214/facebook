@@ -22,6 +22,7 @@ export const authErrors = {
   passwordLong: "Нууц үг 72 тэмдэгтээс ихгүй байна.",
   passwordLetter: "Нууц үгэнд дор хаяж нэг үсэг оруулна уу.",
   passwordDigit: "Нууц үгэнд дор хаяж нэг тоо оруулна уу.",
+  passwordLetterDigit: "Нууц үгэнд дор хаяж нэг үсэг, нэг тоо оруулна уу.",
   passwordMismatch: "Нууц үг таарахгүй байна.",
   passwordSame: "Шинэ нууц үг одоогийнхоос өөр байх ёстой.",
   displayNameLength: "Нэр 2-40 тэмдэгт байна.",

@@ -4,6 +4,7 @@ import { CONSENT_VERSIONS } from "@/config/consent-versions";
 import { ageBracket, ageFromBirthdate } from "@/lib/age";
 import { authErrors } from "@/lib/i18n/mn/auth";
 import { logger } from "@/lib/logger";
+import { weakPasswordMessage } from "@/lib/weak-password";
 import { getServerClient } from "@/server/db/server-client";
 import { fail, ok } from "@/server/http";
 import { teenSignupOpen } from "@/server/services/cron-teen-cap.service";
@@ -72,6 +73,8 @@ export async function register(input: RegisterInput, ctx: RegisterContext): Prom
     if (error.status === 429) return fail("RATE_LIMITED", { retryAfterSec: 60 });
     // An existing account must look exactly like a new one (enumeration safety).
     if (error.code === "user_already_exists" || error.code === "email_exists") return ok({ next: "verify-email" });
+    const weak = weakPasswordMessage(error);
+    if (weak) return fail("VALIDATION", { fields: { password: weak } });
     // The trigger refused a teen (cap filled meanwhile): GoTrue hides the reason, so ask again.
     if (teen && !(await teenSignupOpen())) return capReached();
     logger.error("auth.register: signUp failed", { code: error.code ?? "unknown", status: error.status });

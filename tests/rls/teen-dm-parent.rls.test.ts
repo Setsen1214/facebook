@@ -5,6 +5,7 @@ import type { FreshUser } from "./harness/fresh";
 import { dropAll } from "./harness/social";
 import { setTeenFlag } from "./harness/teen-flag";
 import { buildTeenWorld, worldUsers, type TeenWorld } from "./harness/teen-world";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // AC-M5-11, AC-M5-15: the linked parent (and staff) never read a teen's DMs: zero rows on
 // conversations and messages, no dm-media; reading or marking read is impossible.
@@ -19,6 +20,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await setTeenFlag(false);
   await dropAll(worldUsers(w));
+  await dropTeenRetained([w.conv]);
 });
 
 describe("parents and teen DMs", () => {

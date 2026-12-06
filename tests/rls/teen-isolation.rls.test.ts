@@ -6,6 +6,7 @@ import { approvedOutlet, articleAs } from "./harness/news";
 import { dropAll, socialUser } from "./harness/social";
 import { setTeenFlag } from "./harness/teen-flag";
 import { buildTeenWorld, TEEN_TABLES, worldUsers, type TeenWorld } from "./harness/teen-world";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // AC-M5-02, AC-M5-03, AC-M5-21: a teen reads zero Main rows from the M3/M4 tables and Main
 // search, feed, directory, news and scam-check never return teen data. Staff signed in at
@@ -28,6 +29,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await setTeenFlag(false);
   await dropAll([adult, ...worldUsers(w)]);
+  await dropTeenRetained([w.conv]);
 });
 
 describe("a teen sees no Main rows", () => {

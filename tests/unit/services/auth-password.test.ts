@@ -80,6 +80,15 @@ describe("auth-password.service", () => {
     expect(auth.signOut).not.toHaveBeenCalled();
   });
 
+  it("maps weak_password reasons to field messages (review N1)", async () => {
+    auth.updateUser.mockResolvedValue({ error: { code: "weak_password", status: 422, reasons: ["characters"] } });
+    const c = await svc.changePassword({ current: "old12345", next: "abc12345", confirm: "abc12345" });
+    expect(c).toMatchObject({ error: { code: "VALIDATION", fields: { next: authErrors.passwordLetterDigit } } });
+    auth.updateUser.mockResolvedValue({ error: { code: "weak_password", status: 422, reasons: ["length"] } });
+    const r = await svc.resetPassword({ password: "abc12345", confirmPassword: "abc12345" });
+    expect(r).toMatchObject({ error: { code: "VALIDATION", fields: { password: authErrors.passwordShort } } });
+  });
+
   it("change password is blocked while the email key is locked", async () => {
     peekLimit.mockResolvedValue({ allowed: false, remaining: 0, retryAfterSec: 99 });
     expect(await svc.changePassword({ current: "x", next: "abc12345", confirm: "abc12345" })).toMatchObject({ error: { code: "RATE_LIMITED" } });

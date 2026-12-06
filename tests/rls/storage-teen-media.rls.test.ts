@@ -7,6 +7,7 @@ import { dropAll, socialUser } from "./harness/social";
 import { teenUser } from "./harness/teen";
 import { setTeenFlag } from "./harness/teen-flag";
 import { buildTeenWorld, TINY_WEBP, worldUsers, type TeenWorld } from "./harness/teen-world";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // AC-M5-20: teen-media is private; teens read images of posts they can see and avatars of
 // teens they can see; Main users, the parent and anon read nothing; uploads only into the
@@ -23,6 +24,7 @@ afterAll(async () => {
   await admin().storage.from("teen-media").remove([w.mediaPath]);
   await setTeenFlag(false);
   await dropAll([adult, ...worldUsers(w)]);
+  await dropTeenRetained([w.conv]);
 });
 
 describe("teen-media bucket", () => {

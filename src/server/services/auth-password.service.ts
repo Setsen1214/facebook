@@ -2,6 +2,7 @@ import "server-only";
 import { getEnv } from "@/config/env";
 import { authErrors } from "@/lib/i18n/mn/auth";
 import { logger } from "@/lib/logger";
+import { type AuthErrorLike, weakPasswordMessage } from "@/lib/weak-password";
 import { getPasswordCheckClient, getServerClient } from "@/server/db/server-client";
 import { fail, ok } from "@/server/http";
 import { checkLimit, peekLimit, rateLimited, subjects } from "@/server/services/rate-limit.service";
@@ -19,9 +20,10 @@ const callback = (next: string) => `${getEnv().SITE_URL}/auth/callback?next=${ne
 const wrongPassword = (field: string) => fail("UNAUTHENTICATED", { fields: { [field]: authErrors.loginFailed } });
 
 /** Maps an updateUser password error to a field error, or INTERNAL. */
-function passwordError(error: { code?: string; status?: number }, field: string): ApiResult<never> {
+function passwordError(error: AuthErrorLike, field: string): ApiResult<never> {
   if (error.code === "same_password") return fail("VALIDATION", { fields: { [field]: authErrors.passwordSame } });
-  if (error.code === "weak_password") return fail("VALIDATION", { fields: { [field]: authErrors.passwordShort } });
+  const weak = weakPasswordMessage(error);
+  if (weak) return fail("VALIDATION", { fields: { [field]: weak } });
   logger.error("auth: password update failed", { code: error.code ?? "unknown", status: error.status });
   return fail("INTERNAL");
 }

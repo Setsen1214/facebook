@@ -5,13 +5,14 @@ import type { FreshUser } from "./harness/fresh";
 import { dropAll, postAs, socialUser } from "./harness/social";
 import { approvedTeen, befriend, teenGroup, teenPost } from "./harness/teen";
 import { teenFlagForFile } from "./harness/teen-flag";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // AC-M5-13: reports filed by teens are urgent, as are reports on teen targets and any
 // minor_safety report; a teen message report snapshots the chat; reporters (and parents)
 // never read the snapshot or other people's reports; staff see the urgent priority.
 teenFlagForFile();
 let a: FreshUser, pa: FreshUser, b: FreshUser, adult: FreshUser;
-let post: string, group: string, message: string, mainPost: string;
+let post: string, group: string, message: string, mainPost: string, conv: string;
 const report = (u: FreshUser, target_type: string, target_id: string, reason = "spam") =>
   u.db.from("reports").insert({ reporter_id: u.id, target_type, target_id, reason }).select("id, priority, status").single();
 
@@ -22,11 +23,14 @@ beforeAll(async () => {
   await befriend(a.id, b.id);
   group = await teenGroup(b.id, [a.id]);
   post = (await teenPost(b)).id;
-  const conv = (await a.db.rpc("open_teen_conversation", { p_other: b.id })).data as string;
+  conv = (await a.db.rpc("open_teen_conversation", { p_other: b.id })).data as string;
   message = (await b.db.from("messages").insert({ conversation_id: conv, sender_id: b.id, body: "Сайн уу" }).select("id").single()).data!.id;
   mainPost = await postAs(adult, "энгийн нийтлэл");
 });
-afterAll(() => dropAll([a, pa, b, adult]));
+afterAll(async () => {
+  await dropAll([a, pa, b, adult]);
+  await dropTeenRetained([conv]);
+});
 
 describe("teen reports", () => {
   it("a teen's report on a teen post, group or profile is urgent even for spam", async () => {

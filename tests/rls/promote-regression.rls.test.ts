@@ -6,6 +6,7 @@ import { setBirthdate, ubDate } from "./harness/teen";
 import { setTeenFlag } from "./harness/teen-flag";
 import { buildTeenWorld, worldUsers, type TeenWorld } from "./harness/teen-world";
 import { adultContactCases } from "./harness/teen-contact";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // AC-M5-19, AC-M5-22: after a friend is promoted, the adult-contact matrix still holds for
 // the remaining teen (the promoted user is now an adult too); the teen DM is hidden from
@@ -22,6 +23,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await setTeenFlag(false);
   await dropAll([verified, ...worldUsers(w)]);
+  await dropTeenRetained([w.conv]);
 });
 
 describe("after promotion", () => {

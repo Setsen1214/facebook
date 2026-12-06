@@ -75,6 +75,12 @@ describe("auth-register.service", () => {
     expect(await register(input("2000-01-01"), ctx)).toEqual({ ok: true, data: { next: "verify-email" } });
   });
 
+  it("maps GoTrue weak_password to a password field error (review N1)", async () => {
+    signUp.mockResolvedValue({ data: {}, error: { code: "weak_password", status: 422, reasons: ["length"] } });
+    const r = await register(input("2000-01-01"), ctx);
+    expect(r).toMatchObject({ ok: false, error: { code: "VALIDATION", fields: { password: authErrors.passwordShort } } });
+  });
+
   it("maps other auth errors to INTERNAL without leaking them", async () => {
     signUp.mockResolvedValue({ data: {}, error: { code: "unexpected", status: 500, message: "db detail" } });
     const r = await register(input("2000-01-01"), ctx);

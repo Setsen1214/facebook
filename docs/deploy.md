@@ -27,8 +27,10 @@ Free plan; before any public or commercial launch move to **Vercel Pro** and **S
    `https://<domain>/auth/callback` and, for previews, `https://*-<team>.vercel.app/auth/callback`.
 4. **Auth > Providers > Email:** confirm email on, secure email change on. Keep the
    default rate limits; the local E2E raise is never copied. **Auth > Providers > Email >
-   Password:** minimum length `8`, requirements "letters and digits" (same as
-   `supabase/config.jsonc` and the register form). The signup trigger also refuses any
+   Password:** minimum length `8`, character requirements **none** (same as
+   `supabase/config.jsonc`). Do not pick "letters and digits": GoTrue counts only ASCII
+   letters and would refuse Cyrillic passwords such as `нууцүгээ123`. The app enforces
+   "a letter (Cyrillic or Latin) + a digit" in its forms. The signup trigger also refuses any
    signup without the three signup consents (`consent_required`).
 5. **Auth > SMTP (Resend):** host `smtp.resend.com`, port `465`, user `resend`, password =
    a Resend API key, sender = the verified `MAIL_FROM` address on your domain. Verify the

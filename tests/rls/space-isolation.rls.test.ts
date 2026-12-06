@@ -5,6 +5,7 @@ import type { FreshUser } from "./harness/fresh";
 import { dropAll, follow, postAs, socialUser, socialUsers } from "./harness/social";
 import { setTeenFlag } from "./harness/teen-flag";
 import { buildTeenWorld, TEEN_TABLES, worldUsers, type TeenWorld } from "./harness/teen-world";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // Space isolation (orchestrator rule): a teen-space account reads zero Main rows from
 // every M2 table, even when rows exist; and (M5) Main personas read zero rows from every
@@ -38,6 +39,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await setTeenFlag(false);
   await dropAll([a, b, unverified, ...worldUsers(w)]);
+  await dropTeenRetained([w.conv]);
 });
 
 describe("teen space isolation", () => {

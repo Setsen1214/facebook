@@ -33,6 +33,7 @@ export const queueOrder = (a: TeenQueueItem, b: TeenQueueItem) =>
   a.priority !== b.priority ? (a.priority === "urgent" ? -1 : 1) : Date.parse(a.createdAt) - Date.parse(b.createdAt);
 
 const QUEUE_LIMIT = 100;
+const REPORT_LIMIT = 100;
 const NONE = { data: [] as never[], error: null };
 const uniq = <T extends { id: string }>(rows: T[]) => [...new Map(rows.map((r) => [r.id, r])).values()];
 
@@ -41,8 +42,9 @@ export async function listTeenQueue(): Promise<ApiResult<TeenQueueItem[]>> {
   if (!staff.ok) return staff;
   const db = await getServerClient();
   // Reported items always make the list; the rest are the oldest (ordered BEFORE the limit).
+  // The oldest REPORT_LIMIT open reports keep the `.in()` id list (a URL) short (review N4).
   const reports = await db.from("reports").select("target_id").eq("status", "open")
-    .in("target_type", ["teen_post", "teen_group"]).limit(1000);
+    .in("target_type", ["teen_post", "teen_group"]).order("created_at", { ascending: true }).limit(REPORT_LIMIT);
   if (reports.error) throw new Error("admin-teen: queue failed");
   const rep = [...new Set((reports.data ?? []).flatMap((r) => (r.target_id ? [r.target_id] : [])))];
   const reported = new Set(rep);

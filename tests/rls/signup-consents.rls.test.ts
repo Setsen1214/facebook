@@ -4,7 +4,8 @@ import { admin, authIdByEmail, stack } from "./harness/admin";
 import { CONSENTS } from "./harness/users";
 
 // Review fix H1: a direct GoTrue signup (no app form) needs all three signup consents and
-// a password of 8+ characters with letters and digits (supabase/config.jsonc).
+// a password of 8+ characters (supabase/config.jsonc). Review N1: GoTrue has no character-class
+// rule, so Cyrillic-only passwords work; the letter + digit rule lives in the app forms.
 const email = () => `rls.consent.${randomUUID().slice(0, 8)}@example.test`;
 const GOOD = "Consent-local-pass-1";
 const created: string[] = [];
@@ -45,12 +46,20 @@ describe("direct signup guards", () => {
     expect(await idOf(mail)).toBeUndefined();
   });
 
-  it("refuses a 6-character password and a password without digits", async () => {
-    for (const pw of ["abc123", "OnlyLettersHere"]) {
+  it("refuses a 6-character password, also a Cyrillic one", async () => {
+    for (const pw of ["abc123", "нууц12"]) {
       const mail = email();
       expect(await signup(mail, pw, meta(CONSENTS))).toBe(422);
       expect(await idOf(mail)).toBeUndefined();
     }
+  });
+
+  it("accepts a Cyrillic-only 8+ character password (review N1)", async () => {
+    const mail = email();
+    expect(await signup(mail, "нууцүгээ123", meta(CONSENTS))).toBe(200);
+    const id = await idOf(mail);
+    expect(id).toBeDefined();
+    created.push(id!);
   });
 
   it("accepts a signup with all consents and a strong password", async () => {

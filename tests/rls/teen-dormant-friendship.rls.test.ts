@@ -6,6 +6,7 @@ import { listenMessages } from "./harness/realtime";
 import { approvedTeen, befriend, setBirthdate, TEEN_PASSWORD, teenPost, ubDate } from "./harness/teen";
 import { teenFlagForFile } from "./harness/teen-flag";
 import { markVerified } from "./harness/users";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // M5 follow-up (child safety): when x is promoted at 16 and friend z is still a teen, their
 // friendship goes dormant. In both directions nobody sees the other's profile or content,
@@ -35,7 +36,10 @@ beforeAll(async () => {
   await markVerified(x.id);
   xPost = await postAs(x, "Сайн байна уу");
 });
-afterAll(() => dropAll([x, z, px, pz]));
+afterAll(async () => {
+  await dropAll([x, z, px, pz]);
+  await dropTeenRetained([conv]);
+});
 
 describe("dormant cross-space friendship", () => {
   it("is dormant, and only staff can read the row", async () => {

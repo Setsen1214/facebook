@@ -4,6 +4,7 @@ import type { FreshUser } from "./harness/fresh";
 import { dropAll } from "./harness/social";
 import { approvedTeen, befriend, teenUser } from "./harness/teen";
 import { teenFlagForFile } from "./harness/teen-flag";
+import { dropTeenRetained } from "./harness/teen-retained";
 
 // AC-M5-11: teen DMs between accepted, approved friends only; blocked when either side has
 // dm_allowed=false, after a block, or for teens who are not friends or not approved.
@@ -19,7 +20,10 @@ beforeAll(async () => {
   pending = await teenUser("tmp");
   await befriend(a.id, b.id);
 });
-afterAll(() => dropAll([a, b, stranger, pending, ...ps]));
+afterAll(async () => {
+  await dropAll([a, b, stranger, pending, ...ps]);
+  await dropTeenRetained([conv]);
+});
 
 describe("teen DMs", () => {
   it("friends open a teen conversation and exchange messages", async () => {
