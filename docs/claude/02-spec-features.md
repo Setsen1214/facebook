@@ -368,7 +368,7 @@ TeenShell visually distinct from Main. Pending approval screen (explains waiting
 | AC-M5-20 | Teen storage bucket `teen-media` is private; signed URLs expire in 10 minutes; main users and anon cannot read (storage RLS test). |
 | AC-M5-21 | Teen content is excluded from Main search, directory, feed, news, stats and scam-check (query tests). |
 | AC-M5-22 | A teen's own deletion or the parent's request to delete follows the account deletion flow; teen DMs content is tombstoned. |
-| AC-M5-22a | Teen conversations are readable only while both participants are in the teen space; once either leaves (promotion), the archive is hidden from both and purged 30 days later. Deleted teen DM bodies are kept 30 days for staff at aal2 only (evidence), then purged; this includes account deletion. |
+| AC-M5-22a | Teen conversations are readable only while both participants are in the teen space; once either leaves (promotion), the archive is hidden from both and purged 30 days later. Deleted teen DM bodies are kept 30 days for staff at aal2 only (evidence), then purged; this includes account deletion. Exception: a user's own data export (PDPL access right) includes their own sent teen messages. |
 
 ---
 

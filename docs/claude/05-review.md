@@ -88,3 +88,39 @@ None. No adult other than a linked, verified 18+ parent or staff at aal2 can rea
 - Parents get no access to teen posts or profiles.
 - Teen DMs are text-only.
 - Deactivated users can log in only to reach the deletion page.
+
+---
+
+# Round 2 (HEAD 0432674)
+
+**Verdict: FIX FIRST** (one regression).
+
+## Commands
+- `npm test`: 730 passed
+- RLS: 603 passed (seed-clear excluded)
+- Lines: 1097 files OK
+- rls-coverage: 66 tables / 103 files
+- Lint, typecheck, build, secret scan: all clean
+- Targeted E2E: 62 passed (auth-register, teen-onboarding, teen-parent, teen-promotion, teen-social, dm, settings, admin-access)
+
+## Round-1 items
+H1, M1, M2, M4, M5, L1, L2, L4, L6, L7, L12 and L15 are all **RESOLVED**.
+
+## Child safety
+No critical child-safety path. Teen DMs are now closed across spaces. Retained message bodies are visible only to staff at aal2.
+
+## New findings
+- **N1 (Medium, must fix): Cyrillic-only passwords.** GoTrue's `letters_digits` rule requires an ASCII letter. The app rule accepts Cyrillic letters. So a password like `нууцүгээ123` passes the form, then fails at GoTrue with a generic or wrong error.
+- **N2 (Low, spec):** `export_my_rows` returns a promoted user's own teen DM bodies. AC-M5-22a says the archive is "hidden from both".
+- **N3 (Low, launch):** consent versions are not validated in the trigger.
+- **N4 (Low):** the teen queue reports query is unordered and capped at 1000. A large `.in()` list can overflow the request URL.
+- **N5 (Low):** `teen_blocked_between` and `is_teen_group_member` are still callable with any uuids.
+- **N6 (Low, tests):** RLS runs leave `teen_dm_retained` rows behind.
+
+Side effect: E2E left `teen_space` on. The orchestrator reset it to off.
+
+## Orchestrator decisions for the fix
+- **N1:** keep GoTrue at `minimum_password_length` 8 with `password_requirements: ""`. The app rule (a letter, Cyrillic or Latin, plus a digit) stays the policy. A direct-API signup can still skip the letter and digit rule, but that weakens only the caller's own account. Map `weak_password` to correct field errors.
+- **N2:** an exception for the user's own data export (PDPL access right). Record it in AC-M5-22a.
+- **N4, N5, N6:** fix now.
+- **N3:** before launch.
