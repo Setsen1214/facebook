@@ -16,17 +16,19 @@ import type { Notification } from "@/types/notification";
 
 // /notifications (AC-M2-17): newest first through useInfiniteList, an unread dot (with
 // text), live new rows through Realtime, and "mark all read". A deal opens its page; a
-// staff decision on a scam report about the user opens the response form (M3).
+// staff decision on a scam report about the user opens the response form (M3); the M5
+// promotion notice (turned 16) opens /verify.
 function hrefOf(n: Notification): string | null {
   if (n.type === "message") return "/messages";
   if (n.type === "deal" && n.targetId) return `/deals/${n.targetId}`;
   if (n.type === "system" && n.targetType === "scam" && n.targetId) return `/scam-check/${n.targetId}/respond`;
+  if (n.type === "system" && n.targetType === "promotion") return "/verify";
   return n.actor?.handle ? `/u/${n.actor.handle}` : null;
 }
 
 function Item({ n }: { n: Notification }) {
   const href = hrefOf(n);
-  const text = <>{n.actor && <strong className="inline-flex items-center gap-1">{n.actor.displayName}{n.actor.verified && <VerifiedBadge compact />}</strong>} {m.types[n.type]}</>;
+  const text = <>{n.actor && <strong className="inline-flex items-center gap-1">{n.actor.displayName}{n.actor.verified && <VerifiedBadge compact />}</strong>} {n.targetType === "promotion" ? m.promotion : m.types[n.type]}</>;
   return (
     <div data-testid="notification" className={`flex items-center gap-3 rounded-xl border border-gray-200 p-3 ${n.readAt ? "bg-white" : "bg-blue-50"}`}>
       <Avatar name={n.actor?.displayName || m.system} src={n.actor?.avatarUrl} size="sm" />

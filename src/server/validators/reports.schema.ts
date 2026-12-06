@@ -3,7 +3,7 @@ import { reportsCopy as m } from "@/lib/i18n/mn/reports";
 
 // Report inputs (spec features M2 createReport/decideReport, AC-M2-19, AC-M2-21).
 
-export const REPORT_TARGETS = ["post", "comment", "profile", "business", "message", "article", "note"] as const;
+export const REPORT_TARGETS = ["post", "comment", "profile", "business", "message", "article", "note", "teen_post", "teen_group"] as const;
 export const REPORT_REASONS = ["spam", "harassment", "scam", "impersonation", "minor_safety", "hate", "other"] as const;
 
 export const createReportSchema = z.object({

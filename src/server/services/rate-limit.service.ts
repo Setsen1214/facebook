@@ -29,6 +29,12 @@ export const LIMITS = {
   outlet_apply: { windowSec: DAY, max: 3 },
   note: { windowSec: DAY, max: 10 },
   note_rate: { windowSec: HOUR, max: 60 },
+  parent_invite: { windowSec: DAY, max: 5 },
+  teen_friend_request: { windowSec: HOUR, max: 20 },
+  teen_post: { windowSec: HOUR, max: 10 },
+  teen_comment: { windowSec: HOUR, max: 30 },
+  teen_message: { windowSec: MINUTE, max: 20 },
+  teen_group: { windowSec: DAY, max: 3 },
 } as const;
 
 export type LimitScope = keyof typeof LIMITS;

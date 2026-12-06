@@ -709,6 +709,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"parent_links": {
+                  Row: {
+                    "approved_at": string | null,"birthdate_attested": boolean,"created_at": string,"decided_at": string | null,"expires_at": string,"id": string,"is_demo": boolean,"parent_email_hash": string | null,"parent_id": string | null,"revoke_reason": string | null,"status": string,"teen_id": string,"token_hash": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approved_at"?: string | null,"birthdate_attested"?: boolean,"created_at"?: string,"decided_at"?: string | null,"expires_at"?: string,"id"?: string,"is_demo"?: boolean,"parent_email_hash"?: string | null,"parent_id"?: string | null,"revoke_reason"?: string | null,"status"?: string,"teen_id": string,"token_hash"?: string | null
+                  }
+                  Update: {
+                    "approved_at"?: string | null,"birthdate_attested"?: boolean,"created_at"?: string,"decided_at"?: string | null,"expires_at"?: string,"id"?: string,"is_demo"?: boolean,"parent_email_hash"?: string | null,"parent_id"?: string | null,"revoke_reason"?: string | null,"status"?: string,"teen_id"?: string,"token_hash"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parent_links_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parent_links_teen_id_fkey"
+      columns: ["teen_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"post_hashtags": {
                   Row: {
                     "post_id": string,"tag_id": string
@@ -999,6 +1025,242 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"teen_blocks": {
+                  Row: {
+                    "blocked_id": string,"blocker_id": string,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "blocked_id": string,"blocker_id"?: string,"created_at"?: string
+                  }
+                  Update: {
+                    "blocked_id"?: string,"blocker_id"?: string,"created_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_blocks_blocked_id_fkey"
+      columns: ["blocked_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_blocks_blocker_id_fkey"
+      columns: ["blocker_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_comments": {
+                  Row: {
+                    "author_id": string,"body": string,"created_at": string,"id": string,"is_demo": boolean,"moderation_reason": string | null,"post_id": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string,"body": string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"post_id": string,"status"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"created_at"?: string,"id"?: string,"is_demo"?: boolean,"moderation_reason"?: string | null,"post_id"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_comments_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_comments_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "teen_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_friendships": {
+                  Row: {
+                    "created_at": string,"id": string,"is_demo": boolean,"requested_by": string,"status": string,"updated_at": string,"user_hi": string,"user_lo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"is_demo"?: boolean,"requested_by": string,"status"?: string,"updated_at"?: string,"user_hi": string,"user_lo": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"is_demo"?: boolean,"requested_by"?: string,"status"?: string,"updated_at"?: string,"user_hi"?: string,"user_lo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_friendships_requested_by_fkey"
+      columns: ["requested_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_friendships_user_hi_fkey"
+      columns: ["user_hi"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_friendships_user_lo_fkey"
+      columns: ["user_lo"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_group_members": {
+                  Row: {
+                    "created_at": string,"group_id": string,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"group_id": string,"role"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"group_id"?: string,"role"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_group_members_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "teen_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_group_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_groups": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"description": string | null,"id": string,"is_demo": boolean,"kind": string,"moderation_reason": string | null,"name": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"kind": string,"moderation_reason"?: string | null,"name": string,"status"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"kind"?: string,"moderation_reason"?: string | null,"name"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_groups_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_post_images": {
+                  Row: {
+                    "created_at": string,"id": string,"path": string,"position": number,"post_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"path": string,"position": number,"post_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"path"?: string,"position"?: number,"post_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_post_images_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "teen_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_posts": {
+                  Row: {
+                    "author_id": string,"body": string,"created_at": string,"group_id": string | null,"has_images": boolean,"id": string,"is_demo": boolean,"kind": string,"moderation_reason": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string,"body": string,"created_at"?: string,"group_id"?: string | null,"has_images"?: boolean,"id"?: string,"is_demo"?: boolean,"kind": string,"moderation_reason"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"created_at"?: string,"group_id"?: string | null,"has_images"?: boolean,"id"?: string,"is_demo"?: boolean,"kind"?: string,"moderation_reason"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_posts_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_posts_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "teen_groups"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_profiles": {
+                  Row: {
+                    "approved_at": string | null,"avatar_path": string | null,"created_at": string,"display_name": string,"handle_code": string,"hobbies": (string)[],"is_demo": boolean,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approved_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"display_name": string,"handle_code": string,"hobbies"?: (string)[],"is_demo"?: boolean,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "approved_at"?: string | null,"avatar_path"?: string | null,"created_at"?: string,"display_name"?: string,"handle_code"?: string,"hobbies"?: (string)[],"is_demo"?: boolean,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_profiles_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_settings": {
+                  Row: {
+                    "created_at": string,"dm_allowed": boolean,"friend_requests_allowed": boolean,"group_join_allowed": boolean,"teen_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dm_allowed"?: boolean,"friend_requests_allowed"?: boolean,"group_join_allowed"?: boolean,"teen_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"dm_allowed"?: boolean,"friend_requests_allowed"?: boolean,"group_join_allowed"?: boolean,"teen_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teen_settings_teen_id_fkey"
+      columns: ["teen_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teen_settings_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teen_signup_state": {
+                  Row: {
+                    "cap": number,"count": number,"id": boolean,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cap"?: number,"count"?: number,"id"?: boolean,"updated_at"?: string
+                  }
+                  Update: {
+                    "cap"?: number,"count"?: number,"id"?: boolean,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"trust_scores": {
                   Row: {
                     "breakdown": NonNullable<Json>,"computed_at": string,"score": number,"user_id": string
@@ -1208,11 +1470,17 @@ isOneToOne: true
 "anonymize_social":
 { Args: { "p_uid": string }; Returns: undefined
                            },
+"anonymize_teen":
+{ Args: { "p_uid": string }; Returns: undefined
+                           },
 "anonymize_user":
 { Args: { "p_uid": string }; Returns: undefined
                            },
 "apply_outlet":
 { Args: { "p_cert_path": string,"p_consent_version": string,"p_description": string,"p_id": string,"p_name": string,"p_slug": string }; Returns: string
+                           },
+"can_be_parent":
+{ Args: { "p_uid": string }; Returns: string
                            },
 "can_repost":
 { Args: { "p_post": string }; Returns: boolean
@@ -1226,6 +1494,28 @@ isOneToOne: true
 "cancel_account_deletion":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"check_parent_token":
+{ Args: { "p_token_hash": string }; Returns: {
+              "approved_at": string | null,
+"birthdate_attested": boolean,
+"created_at": string,
+"decided_at": string | null,
+"expires_at": string,
+"id": string,
+"is_demo": boolean,
+"parent_email_hash": string | null,
+"parent_id": string | null,
+"revoke_reason": string | null,
+"status": string,
+"teen_id": string,
+"token_hash": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "parent_links"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "check_rate_limit":
 { Args: { "max": number,"scope": string,"subject": string,"window_sec": number }; Returns: Json
                            },
@@ -1235,8 +1525,14 @@ isOneToOne: true
 "confirm_deal":
 { Args: { "p_deal": string }; Returns: Json
                            },
+"conversation_flag_ok":
+{ Args: { "p_conversation": string }; Returns: boolean
+                           },
 "conversation_peer":
 { Args: { "p_conversation": string }; Returns: string
+                           },
+"create_parent_link":
+{ Args: { "p_email_hash": string,"p_token_hash": string }; Returns: string
                            },
 "create_source":
 { Args: { "p_kind"?: string,"p_label": string,"p_slug": string }; Returns: string
@@ -1252,6 +1548,9 @@ isOneToOne: true
                            },
 "decide_scam_response":
 { Args: { "p_decision": string,"p_id": string,"p_reason": string }; Returns: undefined
+                           },
+"decide_teen_content":
+{ Args: { "p_decision": string,"p_id": string,"p_reason": string,"p_type": string }; Returns: undefined
                            },
 "decide_verification":
 { Args: { "p_decision": string,"p_hmac"?: string,"p_reason_code"?: string,"p_reason_note"?: string,"p_request": string }; Returns: Json
@@ -1294,8 +1593,20 @@ isOneToOne: true
 "is_outlet_writer":
 { Args: { "p_outlet": string,"p_uid"?: string }; Returns: boolean
                            },
+"is_parent_of":
+{ Args: { "p_parent": string,"p_teen": string }; Returns: boolean
+                           },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"is_teen_account":
+{ Args: { "p_uid": string }; Returns: boolean
+                           },
+"is_teen_approved":
+{ Args: { "p_uid": string }; Returns: boolean
+                           },
+"is_teen_group_member":
+{ Args: { "p_group": string,"p_uid": string }; Returns: boolean
                            },
 "is_verified":
 { Args: { "uid": string }; Returns: boolean
@@ -1311,6 +1622,9 @@ isOneToOne: true
               "avatar_path": string,"created_at": string,"display_name": string,"handle": string,"user_id": string
             }[]
                            },
+"my_email_hash":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "my_mutes":
 { Args: Record<PropertyKey, never>; Returns: {
               "avatar_path": string,"created_at": string,"display_name": string,"handle": string,"user_id": string
@@ -1320,6 +1634,9 @@ isOneToOne: true
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "my_space":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"new_teen_handle_code":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "note_author":
@@ -1342,14 +1659,26 @@ isOneToOne: true
 "open_outlet_cert":
 { Args: { "p_id": string }; Returns: string
                            },
+"open_teen_conversation":
+{ Args: { "p_other": string }; Returns: string
+                           },
 "outlet_folder_writable":
 { Args: { "p_folder": string }; Returns: boolean
                            },
 "owns_business":
 { Args: { "p_business": string }; Returns: boolean
                            },
+"parent_link_preview":
+{ Args: { "p_token_hash": string }; Returns: Json
+                           },
+"parent_overview":
+{ Args: { "p_teen": string }; Returns: Json
+                           },
 "peek_rate_limit":
 { Args: { "max": number,"scope": string,"subject": string,"window_sec": number }; Returns: Json
+                           },
+"promote_teens":
+{ Args: { "p_user"?: string }; Returns: number
                            },
 "publish_article":
 { Args: { "p_author_name": string,"p_body": string,"p_outlet": string,"p_sources": Json,"p_title": string }; Returns: string
@@ -1357,8 +1686,14 @@ isOneToOne: true
 "purge_rate_limits":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"purge_teen_archives":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "record_source_visit":
 { Args: { "p_slug": string }; Returns: boolean
+                           },
+"refresh_teen_approval":
+{ Args: { "p_teen": string }; Returns: undefined
                            },
 "replace_note_clusters":
 { Args: { "p_rows": Json }; Returns: number
@@ -1369,8 +1704,14 @@ isOneToOne: true
 "request_account_deletion":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"respond_parent_link":
+{ Args: { "p_accept": boolean,"p_attest": boolean,"p_consent_version": string,"p_token_hash": string }; Returns: string
+                           },
 "respond_scam_report":
 { Args: { "p_body": string,"p_kind": string,"p_report": string }; Returns: string
+                           },
+"revoke_parent_link":
+{ Args: { "p_link": string }; Returns: undefined
                            },
 "scam_check":
 { Args: { "p_handle"?: string,"p_phone_hmac"?: string }; Returns: {
@@ -1448,6 +1789,9 @@ isOneToOne: true
 "search_query":
 { Args: { "p_q": string }; Returns: string
                            },
+"set_teen_signup_cap":
+{ Args: { "p_cap": number }; Returns: number
+                           },
 "start_deal":
 { Args: { "p_listing": string }; Returns: string
                            },
@@ -1456,6 +1800,48 @@ isOneToOne: true
                            },
 "submit_verification":
 { Args: { "p_front": string,"p_request": string,"p_selfie": string }; Returns: undefined
+                           },
+"take_teen_signup_slot":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"teen_are_friends":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
+                           },
+"teen_blocked_between":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
+                           },
+"teen_can_dm":
+{ Args: { "p_a": string,"p_b": string }; Returns: boolean
+                           },
+"teen_can_see":
+{ Args: { "p_target": string,"p_viewer": string }; Returns: boolean
+                           },
+"teen_can_view_post":
+{ Args: { "p_post": string }; Returns: boolean
+                           },
+"teen_enabled":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"teen_group_active":
+{ Args: { "p_group": string }; Returns: boolean
+                           },
+"teen_post_visible":
+{ Args: { "p_author": string,"p_group": string,"p_status": string,"p_viewer": string }; Returns: boolean
+                           },
+"teen_profile_visible":
+{ Args: { "p_target": string,"p_viewer": string }; Returns: boolean
+                           },
+"teen_remove_friend":
+{ Args: { "p_other": string,"p_teen"?: string }; Returns: undefined
+                           },
+"teen_request_friend":
+{ Args: { "p_handle_code"?: string,"p_user"?: string }; Returns: string
+                           },
+"teen_respond_friend":
+{ Args: { "p_accept": boolean,"p_id": string }; Returns: undefined
+                           },
+"teen_signup_open":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "touch_activity":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -1469,6 +1855,22 @@ isOneToOne: true
 "unlock_verification":
 { Args: { "p_reason": string,"p_user": string }; Returns: undefined
                            },
+"update_teen_settings":
+{ Args: { "p_dm"?: boolean,"p_friend_requests"?: boolean,"p_group_join"?: boolean,"p_teen": string }; Returns: {
+              "created_at": string,
+"dm_allowed": boolean,
+"friend_requests_allowed": boolean,
+"group_join_allowed": boolean,
+"teen_id": string,
+"updated_at": string,
+"updated_by": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "teen_settings"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "user_age":
 { Args: { "birthdate": string }; Returns: number
                            },

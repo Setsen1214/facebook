@@ -7,7 +7,7 @@ export const adminReportsCopy = {
   age: "{days} хоног {hours} цаг",
   open: "Шийдвэрлэх",
   detailTitle: "Мэдээлэл шийдвэрлэх",
-  targets: { post: "Нийтлэл", comment: "Сэтгэгдэл", profile: "Профайл", business: "Бизнес", message: "Зурвас", article: "Мэдээ", note: "Нэмэлт тайлбар" },
+  targets: { post: "Нийтлэл", comment: "Сэтгэгдэл", profile: "Профайл", business: "Бизнес", message: "Зурвас", article: "Мэдээ", note: "Нэмэлт тайлбар", teen_post: "Өсвөрийн нийтлэл", teen_group: "Өсвөрийн бүлэг" },
   note: "Мэдээлэгчийн тайлбар",
   snapshot: "Агуулга (мэдээлэх үеийн)",
   noSnapshot: "Хуулбар алга.",

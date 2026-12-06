@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/admin/reports", label: adminCopy.nav.reports, level: "moderator" },
   { href: "/admin/scam", label: adminCopy.nav.scam, level: "moderator" },
   { href: "/admin/outlets", label: adminCopy.nav.outlets, level: "moderator" },
+  { href: "/admin/teen", label: adminCopy.nav.teen, level: "moderator" },
   { href: "/admin/users", label: adminCopy.nav.users, level: "admin" },
   { href: "/admin/categories", label: adminCopy.nav.categories, level: "admin" },
   { href: "/admin/sources", label: adminCopy.nav.sources, level: "admin" },

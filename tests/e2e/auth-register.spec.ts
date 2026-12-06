@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { authCopy, authErrors, authFields } from "@/lib/i18n/mn/auth";
 import { field, fillRegister, loginAs } from "./helpers/forms";
 import { latestAuthLink } from "./helpers/inbucket";
+import { teenUser } from "./helpers/teen";
 import { birthdateForAge, createUser, fakeIp, uniqueEmail, userExists } from "./helpers/users";
 
 // AC-M1-01, AC-M1-03, AC-M1-04, AC-M1-05, AC-M1-06 through the real forms and local mail.
@@ -47,13 +48,7 @@ test("under 13 is rejected and no account is created", async ({ page }) => {
   expect(await userExists(email)).toBe(false);
 });
 
-test("13-15 sees the coming-soon message while teen_space is off", async ({ page }) => {
-  const email = uniqueEmail("teen");
-  await page.goto("/register");
-  await fillRegister(page, email, birthdateForAge(14));
-  await expect(page.getByText(authErrors.teenComingSoon)).toBeVisible();
-  expect(await userExists(email)).toBe(false);
-});
+// 13-15 with the flag off: tests/e2e/teen-flag-off.spec.ts (runs last; the flag is global).
 
 // Staff are sent to /admin; the admin gate first asks for TOTP on /admin/login (AC-M1-15).
 test.describe("login redirects by space and role (AC-M1-06)", () => {
@@ -65,7 +60,7 @@ test.describe("login redirects by space and role (AC-M1-06)", () => {
   ];
   for (const c of cases) {
     test(`${c.tag} lands on ${c.target.source}`, async ({ page }) => {
-      const user = await createUser(c.tag, c.options);
+      const user = c.tag === "teenspace" ? await teenUser(c.tag) : await createUser(c.tag, c.options);
       await loginAs(page, user.email);
       await expect(page).toHaveURL(c.target);
     });

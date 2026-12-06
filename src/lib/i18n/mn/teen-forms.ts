@@ -1,0 +1,23 @@
+// Validation copy for teen-space and parent-link forms (spec features M5).
+export const teenForms = {
+  emailInvalid: "Зөв имэйл хаяг оруулна уу.",
+  tokenInvalid: "Холбоос буруу байна.",
+  attestRequired: "Хүүхдийн төрсөн огноог батална уу.",
+  consentRequired: "Асран хамгаалагчийн зөвшөөрлийг өгнө үү.",
+  idInvalid: "Буруу сонголт.",
+  displayName: "Нэр 1-50 тэмдэгт байна.",
+  hobby: "Сонирхол бүр 1-40 тэмдэгт байна.",
+  hobbiesMax: "Хамгийн ихдээ 10 сонирхол нэмнэ.",
+  handleCode: "Найзын код 8 тэмдэгт байна.",
+  groupName: "Бүлгийн нэр 3-60 тэмдэгт байна.",
+  groupKind: "Бүлгийн төрлөө сонгоно уу.",
+  description: "Тайлбар 500 тэмдэгтээс ихгүй байна.",
+  postBody: "Нийтлэл 1-2000 тэмдэгт байна.",
+  postKind: "Нийтлэлийн төрлөө сонгоно уу.",
+  imagesMax: "Хамгийн ихдээ 4 зураг оруулна.",
+  imagePath: "Зураг буруу байна.",
+  commentBody: "Сэтгэгдэл 1-1000 тэмдэгт байна.",
+  messageBody: "Зурвас 1-2000 тэмдэгт байна.",
+  reason: "Шалтгаанаа бичнэ үү (500 тэмдэгт хүртэл).",
+  decision: "Шийдвэрээ сонгоно уу.",
+} as const;

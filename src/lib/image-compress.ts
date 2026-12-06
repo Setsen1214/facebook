@@ -12,12 +12,15 @@ export function fitWithin(width: number, height: number, max = MAX_SIDE_PX) {
   return { width: Math.round(width * scale), height: Math.round(height * scale) };
 }
 
-function toBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob | null> {
-  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+function toBlob(canvas: HTMLCanvasElement, quality: number, type: string): Promise<Blob | null> {
+  return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
-/** Re-encodes an image file as JPEG within the limits. Throws if the browser cannot decode it. */
-export async function compressImage(file: Blob): Promise<Blob> {
+/**
+ * Re-encodes an image file within the limits, as JPEG by default (WebP for the teen-media
+ * bucket, M5). Throws if the browser cannot decode it or cannot encode the type.
+ */
+export async function compressImage(file: Blob, type: "image/jpeg" | "image/webp" = "image/jpeg"): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
   const size = fitWithin(bitmap.width, bitmap.height);
   const canvas = document.createElement("canvas");
@@ -30,7 +33,8 @@ export async function compressImage(file: Blob): Promise<Blob> {
   ctx.drawImage(bitmap, 0, 0, size.width, size.height);
   bitmap.close();
   for (const q of QUALITIES) {
-    const blob = await toBlob(canvas, q);
+    const blob = await toBlob(canvas, q, type);
+    if (blob && blob.type !== type) throw new Error("image-compress: type not supported");
     if (blob && blob.size <= MAX_BYTES) return blob;
   }
   throw new Error("image-compress: too large");

@@ -7,6 +7,8 @@ import { enforceAdmin } from "./admin-enforce";
 import { isAdminArea } from "./admin-gate";
 import { applyRefCookie } from "./ref-cookie";
 import { isPublicAnonRoute, sessionRedirect } from "./session-rules";
+import { isGatedPath, spaceGate } from "./space-gate";
+import { flagDefault } from "@/config/flags";
 import { mustEndSession, parseSessionState, UNKNOWN_STATE } from "./session-state";
 import type { Database } from "@/types/database.types";
 
@@ -63,13 +65,21 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     const { data: active } = await supabase.rpc("is_active_source", { p_slug: slug });
     return active === true;
   });
-  const target = sessionRedirect({ pathname, signedIn, space, status });
+  const flagOn = isGatedPath(pathname) ? await teenFlag(supabase) : false;
+  const gate = status === "deactivated" ? null : spaceGate({ pathname, signedIn, space, flagOn });
+  const target = gate ? gate.target : sessionRedirect({ pathname, signedIn, space, status });
   const blocked = target
     ? NextResponse.redirect(new URL(target, request.url))
     : isAdminArea(pathname)
       ? await enforceAdmin(request, supabase, data?.claims, state, signedIn)
       : null;
   return blocked ? carryCookies(response, blocked) : response;
+}
+
+/** teen_space for the space gate: DB value (anon may call is_feature_on), else env default. */
+async function teenFlag(supabase: { rpc: (fn: "is_feature_on", args: { flag_name: string }) => PromiseLike<{ data: unknown; error: unknown }> }) {
+  const { data, error } = await supabase.rpc("is_feature_on", { flag_name: "teen_space" });
+  return !error && typeof data === "boolean" ? data : flagDefault("teen_space");
 }
 
 /** Copies refreshed or cleared auth cookies and no-store headers onto a blocking response. */

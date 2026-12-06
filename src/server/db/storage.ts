@@ -13,6 +13,7 @@ export const MEDIA_PUBLIC_BUCKET = "media-public";
 export const DM_MEDIA_BUCKET = "dm-media";
 export const SCAM_EVIDENCE_BUCKET = "scam-evidence";
 export const OUTLET_DOCS_BUCKET = "outlet-docs";
+export const TEEN_MEDIA_BUCKET = "teen-media";
 
 /** Public URL of an object in a public bucket (avatars, media-public). No network call. */
 export function publicUrl(db: Db, bucket: string, path: string | null): string | null {

@@ -3,6 +3,7 @@
 // Staff roles are then set through the service client (T-M1-05). user_main_verified gets
 // a verified row (M1 Part D).
 import { admin } from "./admin";
+import { withTeenSignup } from "./teen-flag";
 
 export const PERSONAS = [
   "user_main",
@@ -62,12 +63,14 @@ export async function ensureUser(persona: Persona): Promise<HarnessUser> {
   const email = emailOf(persona);
   let id = await findByEmail(email);
   if (!id) {
-    const { data, error } = await admin().auth.admin.createUser({
+    const create = () => admin().auth.admin.createUser({
       email,
       password: TEST_PASSWORD,
       email_confirm: true,
       user_metadata: { display_name: `RLS ${persona}`, birthdate: BIRTHDATE[persona], consents: CONSENTS },
     });
+    // M5: teen signups need the teen_space flag and room under the cap (DB trigger).
+    const { data, error } = persona === "teen" ? await withTeenSignup(create) : await create();
     if (error || !data.user) throw new Error(`createUser ${persona} failed: ${error?.message}`);
     id = data.user.id;
   }

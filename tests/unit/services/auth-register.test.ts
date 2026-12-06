@@ -12,6 +12,7 @@ vi.mock("@/server/services/rate-limit.service", () => ({
 }));
 const isFeatureOn = vi.fn();
 vi.mock("@/server/services/flags.service", () => ({ isFeatureOn: (...a: unknown[]) => isFeatureOn(...a) }));
+vi.mock("@/server/services/cron-teen-cap.service", () => ({ teenSignupOpen: async () => true }));
 const signUp = vi.fn();
 vi.mock("@/server/db/server-client", () => ({ getServerClient: async () => ({ auth: { signUp } }) }));
 

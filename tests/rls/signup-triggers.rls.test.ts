@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { admin, anon } from "./harness/admin";
+import { withTeenSignup } from "./harness/teen-flag";
 import { CONSENTS } from "./harness/users";
 
 // Signup trigger + birthdate guard (spec data 10.6, AC-M1-01, AC-M1-03, AC-M1-22).
@@ -47,8 +48,8 @@ describe("signup trigger", () => {
     expect(consents.data?.map((c) => c.kind).sort()).toEqual(["cross_border", "privacy", "terms"]);
   });
 
-  it("puts ages 13-15 in the teen space and 16 in main", async () => {
-    const teen = await create(base(ubDate(13)));
+  it("puts ages 13-15 in the teen space and 16 in main (teen_space on)", async () => {
+    const teen = await withTeenSignup(() => create(base(ubDate(13))));
     const main = await create(base(ubDate(16)));
     const rows = await admin().from("profiles").select("id, space").in("id", [teen.data.user!.id, main.data.user!.id]);
     const space = Object.fromEntries((rows.data ?? []).map((r) => [r.id, r.space]));

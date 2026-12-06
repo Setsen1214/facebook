@@ -14,6 +14,8 @@ vi.mock("@/server/services/user-posts.service", () => ({ listUserPosts: (...a: u
 vi.mock("@/server/services/admin-reports.service", () => ({ listReportQueue: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/admin-users.service", () => ({ searchUsers: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/articles-query.service", () => ({ listNews: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/teen-posts.service", () => ({ listTeenFeed: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/conversation-access.service", () => ({ conversationAccess: async () => ({ ok: true, data: {} }) }));
 
 const ID = "55555555-5555-4555-8555-555555555555";
 const ROUTES: Record<string, string> = {
@@ -27,9 +29,10 @@ const ROUTES: Record<string, string> = {
   "admin/reports": "",
   "admin/users": "q=бат",
   news: "scope=all",
+  "teen/feed": "",
 };
 const read = (path: string) => readFileSync(path, "utf8");
-const LIST_SERVICES = ["feed", "comments", "search", "messages", "notifications", "directory", "reports", "user-posts", "admin-reports", "admin-users", "articles-query"];
+const LIST_SERVICES = ["feed", "comments", "search", "messages", "notifications", "directory", "reports", "user-posts", "admin-reports", "admin-users", "articles-query", "teen-posts"];
 
 // AC-M2-32, AC-M2-11: every cursor list route shares one helper (listRoute ->
 // paginationFrom -> lib/cursor) and every list service builds pages with lib/cursor toPage.
