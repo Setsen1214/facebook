@@ -3,8 +3,13 @@
 export type PasswordStrength = "weak" | "ok" | "strong";
 
 export const PASSWORD_MIN = 8;
-/** bcrypt ignores bytes after 72, so longer passwords are refused. */
+/** bcrypt ignores bytes after 72 (UTF-8), so longer passwords are refused. A Cyrillic letter is 2 bytes. */
 export const PASSWORD_MAX = 72;
+
+/** UTF-8 byte length, the unit GoTrue/bcrypt limits (launch fix N7). */
+export function passwordBytes(password: string): number {
+  return new TextEncoder().encode(password).length;
+}
 
 const CLASSES = [/[a-zа-яөүё]/, /[A-ZА-ЯӨҮЁ]/, /\d/, /[^A-Za-zА-Яа-яӨөҮүЁё\d]/];
 
@@ -21,11 +26,11 @@ export function hasDigit(password: string): boolean {
   return /\d/.test(password);
 }
 
-/** Minimum rules for every new password: 8-72 characters, a letter and a number. */
+/** Minimum rules for every new password: 8+ characters, at most 72 bytes, a letter and a number. */
 export function meetsPasswordRules(password: string): boolean {
   return (
     password.length >= PASSWORD_MIN &&
-    password.length <= PASSWORD_MAX &&
+    passwordBytes(password) <= PASSWORD_MAX &&
     hasLetter(password) &&
     hasDigit(password)
   );

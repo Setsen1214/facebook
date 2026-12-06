@@ -2,6 +2,7 @@
 import { admin } from "./admin";
 import type { FreshUser } from "./fresh";
 import { TINY_PNG } from "./verification";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 let cat: string | undefined;
 
@@ -59,6 +60,6 @@ export async function submitScam(u: FreshUser, opts: ScamOpts = {}) {
   return u.db.rpc("submit_scam_report", {
     p_id: id, p_subject_kind: kind, p_handle: (opts.handle ?? (kind === "phone" ? null : "nobody-here")) as string,
     p_phone_hmac: (opts.phoneHex ? `\\x${opts.phoneHex}` : null) as string, p_scam_type: "non_delivery",
-    p_description: "Мөнгө шилжүүлсэн ч бараа ирээгүй.", p_paths: paths, p_consent_version: "test-v1",
+    p_description: "Мөнгө шилжүүлсэн ч бараа ирээгүй.", p_paths: paths, p_consent_version: CONSENT_VERSIONS.scam_report,
   });
 }

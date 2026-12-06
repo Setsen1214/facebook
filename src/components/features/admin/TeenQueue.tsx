@@ -1,24 +1,26 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { InfiniteList } from "@/components/ui/InfiniteList";
+import { useApiList } from "@/hooks/useApiList";
 import { t } from "@/lib/i18n/format";
 import { teenAdminCopy as m } from "@/lib/i18n/mn/teen-admin";
 import { decideTeenContent } from "@/server/actions/teen-content.actions";
 import type { TeenQueueItem } from "@/types/teen";
 
 // Teen pre-moderation queue (AC-M5-12, AC-M5-13): urgent first, then oldest; 12 h SLA
-// breaches are marked in text. Every decision needs a reason (audited in the DB).
-function Item({ item }: { item: TeenQueueItem }) {
-  const router = useRouter();
+// breaches are marked in text. Every decision needs a reason (audited in the DB). A cursor
+// list through GET /api/admin/teen (AC-M6-13); a decided item leaves the list.
+function Item({ item, onDone }: { item: TeenQueueItem; onDone: () => void }) {
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   async function decide(decision: "approve" | "reject") {
     const res = await decideTeenContent({ type: item.type, id: item.id, decision, reason });
     if (!res.ok) return setError(res.error.fields?.reason ?? res.error.fields?.form ?? res.error.message);
-    router.refresh();
+    onDone();
   }
   const fieldId = `reason-${item.id}`;
   return (
@@ -49,11 +51,10 @@ function Item({ item }: { item: TeenQueueItem }) {
   );
 }
 
-export function TeenQueue({ items }: { items: TeenQueueItem[] }) {
-  if (items.length === 0) return <p className="text-gray-800">{m.empty}</p>;
+export function TeenQueue() {
+  const list = useApiList<TeenQueueItem>("/admin/teen");
   return (
-    <ul aria-label={m.queueTitle} className="flex flex-col gap-3">
-      {items.map((item) => <li key={`${item.type}-${item.id}`}><Item item={item} /></li>)}
-    </ul>
+    <InfiniteList list={list} label={m.queueTitle} pullToRefresh={false} empty={<EmptyState title={m.empty} />}
+      getKey={(item) => `${item.type}-${item.id}`} renderItem={(item) => <Item item={item} onDone={() => list.remove(item.id)} />} />
   );
 }

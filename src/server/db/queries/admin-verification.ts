@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Cursor } from "@/lib/cursor";
 import type { Database } from "@/types/database.types";
 import type { QueueItem } from "@/types/verification";
+import { afterCursor } from "./keyset";
 
 // Staff verification queries. Queue and names use the staff member's own client (RLS,
 // aal2). Paths and the duplicate flag are not granted to clients, so the whitelisted
@@ -12,14 +14,11 @@ export type ReviewRow = {
   front_path: string | null; selfie_path: string | null; flagged_duplicate: boolean;
 };
 
-export async function selectQueue(db: Db, limit = 200): Promise<QueueItem[]> {
-  const { data, error } = await db
-    .from("verification_requests")
-    .select("id, user_id, submitted_at")
-    .eq("status", "pending")
-    .not("submitted_at", "is", null)
-    .order("submitted_at", { ascending: true })
-    .limit(limit);
+/** Pending requests oldest first (submitted_at, id), `take` rows after the cursor (AC-M6-13). */
+export async function selectQueue(db: Db, after: Cursor | null, take: number): Promise<QueueItem[]> {
+  let query = db.from("verification_requests").select("id, user_id, submitted_at").eq("status", "pending").not("submitted_at", "is", null);
+  if (after) query = query.or(afterCursor(after, "asc", "submitted_at"));
+  const { data, error } = await query.order("submitted_at", { ascending: true }).order("id", { ascending: true }).limit(take);
   if (error) throw new Error("admin-verification: queue failed");
   const ids = [...new Set((data ?? []).map((r) => r.user_id))];
   const names = ids.length ? await db.from("profiles").select("id, display_name").in("id", ids) : { data: [] };

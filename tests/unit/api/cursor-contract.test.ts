@@ -13,6 +13,10 @@ vi.mock("@/server/services/directory.service", () => ({ listDirectory: (...a: un
 vi.mock("@/server/services/user-posts.service", () => ({ listUserPosts: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/admin-reports.service", () => ({ listReportQueue: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/admin-users.service", () => ({ searchUsers: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/admin-verification.service", () => ({ listQueue: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/admin-scam.service", () => ({ listScamQueue: (...a: unknown[]) => run(...a), listScamResponses: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/admin-outlets.service", () => ({ listOutletQueue: (...a: unknown[]) => run(...a), listApprovedOutlets: (...a: unknown[]) => run(...a) }));
+vi.mock("@/server/services/admin-teen.service", () => ({ listTeenQueue: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/articles-query.service", () => ({ listNews: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/teen-posts.service", () => ({ listTeenFeed: (...a: unknown[]) => run(...a) }));
 vi.mock("@/server/services/conversation-access.service", () => ({ conversationAccess: async () => ({ ok: true, data: {} }) }));
@@ -28,11 +32,18 @@ const ROUTES: Record<string, string> = {
   posts: `authorId=${ID}`,
   "admin/reports": "",
   "admin/users": "q=бат",
+  "admin/verification": "",
+  "admin/scam": "",
+  "admin/scam/responses": "",
+  "admin/outlets": "",
+  "admin/outlets/approved": "",
+  "admin/teen": "",
   news: "scope=all",
   "teen/feed": "",
 };
 const read = (path: string) => readFileSync(path, "utf8");
-const LIST_SERVICES = ["feed", "comments", "search", "messages", "notifications", "directory", "reports", "user-posts", "admin-reports", "admin-users", "articles-query", "teen-posts"];
+const LIST_SERVICES = ["feed", "comments", "search", "messages", "notifications", "directory", "reports", "user-posts", "admin-reports", "admin-users", "articles-query", "teen-posts",
+  "admin-verification", "admin-scam", "admin-outlets", "admin-teen"];
 
 // AC-M2-32, AC-M2-11: every cursor list route shares one helper (listRoute ->
 // paginationFrom -> lib/cursor) and every list service builds pages with lib/cursor toPage.

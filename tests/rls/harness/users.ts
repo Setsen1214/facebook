@@ -4,6 +4,7 @@
 // a verified row (M1 Part D).
 import { admin, authIdByEmail } from "./admin";
 import { withTeenSignup } from "./teen-flag";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 export const PERSONAS = [
   "user_main",
@@ -40,7 +41,7 @@ export const ROLE: Record<Persona, "user" | "moderator" | "admin"> = {
   admin: "admin",
 };
 
-export const CONSENTS = { terms: "test-v1", privacy: "test-v1", cross_border: "test-v1" };
+export const CONSENTS = { terms: CONSENT_VERSIONS.terms, privacy: CONSENT_VERSIONS.privacy, cross_border: CONSENT_VERSIONS.cross_border };
 
 export function emailOf(persona: Persona): string {
   return `rls.${persona.replace(/_/g, "-")}@example.test`;

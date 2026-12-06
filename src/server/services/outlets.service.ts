@@ -9,11 +9,11 @@ import type { ApplyOutletInput } from "@/server/validators/news.schema";
 import type { ApiResult } from "@/types/api";
 import type { Empty } from "@/types/auth";
 import type { Outlet } from "@/types/news";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 // Outlets (spec features M4 applyOutlet, followOutlet, unfollowOutlet; AC-M4-01, AC-M4-05).
 // Apply: verified user, rate limited, through apply_outlet() (consent row, own certificate
 // in outlet-docs, one pending application). Follows: own rows, approved outlets only.
-const CONSENT_VERSION = "outlet-2026-12";
 const APPLY_ERRORS: Record<string, ApiResult<never>> = {
   "23505": fail("CONFLICT", { fields: { name: newsFormsCopy.errors.pendingExists } }),
   "22023": fail("VALIDATION", { fields: { certPath: newsFormsCopy.errors.certRequired } }),
@@ -26,7 +26,7 @@ export async function applyOutlet(input: ApplyOutletInput): Promise<ApiResult<{ 
   const slug = outletSlug(input.name, randomBytes(3).toString("hex"));
   const { error } = await who.data.db.rpc("apply_outlet", {
     p_id: input.id, p_name: input.name, p_slug: slug, p_description: input.description,
-    p_cert_path: input.certPath, p_consent_version: CONSENT_VERSION,
+    p_cert_path: input.certPath, p_consent_version: CONSENT_VERSIONS.outlet_application,
   });
   if (!error) return ok({ id: input.id });
   const mapped = APPLY_ERRORS[error.code ?? ""];

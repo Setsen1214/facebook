@@ -163,3 +163,25 @@ Side effect: E2E left `teen_space` on. The orchestrator reset it to off.
 - N7
 - Cloud tasks, including setting the cloud Auth password rule to min length 8 with no character requirement
 - Test hygiene: N8
+
+---
+
+# Launch fixes (branch fix/launch, 2026-12-07)
+
+Not yet reviewed by the `reviewer` agent.
+
+| Item | Fix |
+|---|---|
+| H2 | GoTrue Password Verification Attempt hook `hook_password_verification_attempt`: 5 failures / 15 min per account, also for direct `/auth/v1/token`. On locally; hosted project must enable it in the dashboard (plan-dependent, see deploy.md 2.7). |
+| M3 | `enforce_insert_rate_limit` BEFORE INSERT triggers (posts, comments, messages incl. teen DMs, reports, listings, context notes, note ratings, teen posts/comments/groups). Same windows as `LIMITS`; PT429 → HTTP 429; services map it to RATE_LIMITED. |
+| M5 | `demo_content` flag (off): `can_see_user`, restrictive policies on profiles/outlets/articles/context notes, `scam_public`. Seed turns it on, clear turns it off. |
+| M6 | Daily purge also clears `outlet-docs` (decided outlets, orphan uploads past max age) via `outlet_docs_due`; expired ID requests notify the user (`system` / `verification_expired`). |
+| M7 | Verification, scam, outlets, teen queues are cursor lists with "load more" (new `/api/admin/*` list routes). Locked-users list stays a fixed list. |
+| N3 | `consent_versions` table + trigger on `consents`; drift test against `src/config/consent-versions.ts`. Found and fixed: outlets service used a stale hardcoded version. |
+| N7 | Password max is 72 UTF-8 bytes (form + server); `pwned` and GoTrue's 72-byte error get their own messages. |
+| N8 | `parent-link-fns` cleanup uses `dropUser`. |
+
+Also: product renamed to **truthlemma** (`APP_NAME`, package name); public `/pitch` deck.
+
+Results: lint, typecheck, build, check:lines (1139), secret scan clean; unit 779 passed; RLS 622 passed (clean reset);
+E2E full run 232 passed, 1 flaky (`admin-ops` ban test, 1 of 6 repeats, ban code untouched, no server errors).

@@ -23,6 +23,21 @@ describe("weakPasswordMessage", () => {
     expect(weakPasswordMessage({ code: "weak_password" })).toBe(authErrors.passwordShort);
   });
 
+  it("maps the pwned reason to its own message (N7)", () => {
+    expect(weakPasswordMessage({ code: "weak_password", reasons: ["pwned"] })).toBe(authErrors.passwordPwned);
+  });
+
+  it("maps GoTrue's 72-byte validation error to the long message (N7)", () => {
+    const error = { code: "validation_failed", message: "Password cannot be longer than 72 characters" };
+    expect(weakPasswordMessage(error)).toBe(authErrors.passwordLong);
+  });
+
+  it("counts UTF-8 bytes, so a 40-letter Cyrillic password is too long (N7)", () => {
+    expect(meetsPasswordRules("ж".repeat(40) + "1")).toBe(false);
+    expect(meetsPasswordRules("ж".repeat(35) + "1")).toBe(true);
+    expect(meetsPasswordRules("a".repeat(71) + "1")).toBe(true);
+  });
+
   it("returns null for other errors", () => {
     expect(weakPasswordMessage({ code: "same_password" })).toBeNull();
     expect(weakPasswordMessage({})).toBeNull();

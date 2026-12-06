@@ -3,13 +3,14 @@
 // is never stored or printed, and an auth ban, so they cannot log in (AC-M6-18, R19).
 import { randomBytes } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { CONSENT_VERSIONS } from "../../../src/config/consent-versions.ts";
 
 type Env = Record<string, string | undefined>;
 export type SeedDb = SupabaseClient;
 type Res<T> = { data: T | null; error: { message: string } | null };
 
 export const DEMO_DOMAIN = "@demo.invalid";
-const SEED_CONSENTS = { terms: "seed-demo", privacy: "seed-demo", cross_border: "seed-demo" };
+const SEED_CONSENTS = { terms: CONSENT_VERSIONS.terms, privacy: CONSENT_VERSIONS.privacy, cross_border: CONSENT_VERSIONS.cross_border };
 const BAN = "876000h"; // about 100 years
 
 export function seedDb(env: Env): SeedDb {

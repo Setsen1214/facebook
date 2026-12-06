@@ -1,6 +1,7 @@
 // Verification fixtures: consent, draft request, two uploaded images, submit (AC-M1-30).
 import { randomBytes } from "node:crypto";
 import { admin, type Db } from "./admin";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 /** Smallest valid PNG (1x1 gray). */
 export const TINY_PNG = Buffer.from(
@@ -13,7 +14,7 @@ export const imageName = (uid: string, rid: string, kind: "front" | "selfie") =>
   `${uid}/${rid}/${kind}-${randomBytes(4).toString("hex")}.png`;
 
 export async function giveConsent(db: Db, uid: string): Promise<void> {
-  const { error } = await db.from("consents").insert({ user_id: uid, kind: "id_verification", version: "test-v1" });
+  const { error } = await db.from("consents").insert({ user_id: uid, kind: "id_verification", version: CONSENT_VERSIONS.id_verification });
   if (error) throw new Error(`consent failed: ${error.message}`);
 }
 

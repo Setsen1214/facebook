@@ -17,6 +17,12 @@ let scamId: string | null = null;
 const markDemo = (table: "profiles" | "posts" | "listings" | "outlets" | "articles" | "teen_posts", col: string, id: string) =>
   admin().from(table).update({ is_demo: true }).eq(col, id);
 
+// Launch fix M5: demo rows show only while `demo_content` is on (off by default). Both
+// projects run this spec in parallel, so it only switches the flag on; teen-flag-off.spec.ts
+// (runs last) switches it off again.
+test.beforeAll(async () => {
+  await admin().from("feature_flags").update({ enabled: true }).eq("name", "demo_content");
+});
 test.afterAll(async () => {
   if (scamId) await admin().from("scam_reports").delete().eq("id", scamId);
   for (const id of made) await dropUser(id);

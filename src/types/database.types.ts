@@ -255,6 +255,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"consent_versions": {
+                  Row: {
+                    "kind": string,"updated_at": string,"version": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "kind": string,"updated_at"?: string,"version": string
+                  }
+                  Update: {
+                    "kind"?: string,"updated_at"?: string,"version"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"consents": {
                   Row: {
                     "created_at": string,"granted_at": string,"id": string,"kind": string,"user_id": string,"version": string
@@ -1643,6 +1657,9 @@ isOneToOne: true
 "decide_verification":
 { Args: { "p_decision": string,"p_hmac"?: string,"p_reason_code"?: string,"p_reason_note"?: string,"p_request": string }; Returns: Json
                            },
+"demo_visible":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "due_account_deletions":
 { Args: { "p_limit"?: number }; Returns: string[]
                            },
@@ -1662,6 +1679,9 @@ isOneToOne: true
                            },
 "has_role":
 { Args: { "r": string }; Returns: boolean
+                           },
+"hook_password_verification_attempt":
+{ Args: { "event": Json }; Returns: Json
                            },
 "is_active":
 { Args: { "uid": string }; Returns: boolean
@@ -1758,6 +1778,11 @@ isOneToOne: true
                            },
 "open_teen_conversation":
 { Args: { "p_other": string }; Returns: string
+                           },
+"outlet_docs_due":
+{ Args: { "p_cutoff": string,"p_limit"?: number }; Returns: {
+              "path": string
+            }[]
                            },
 "outlet_folder_writable":
 { Args: { "p_folder": string }; Returns: boolean

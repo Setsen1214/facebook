@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { decodeCursor } from "@/lib/cursor";
 import { code, fakeDb } from "../helpers/fake-db";
 
 vi.mock("server-only", () => ({}));
@@ -12,6 +13,7 @@ const svc = await import("@/server/services/admin-outlets.service");
 
 const MOD = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const OID = "22222222-2222-4222-8222-222222222222";
+const PAGE = { cursor: null, limit: 10 };
 const row = (applicant: string) => ({ id: OID, name: "Сонин", slug: "sonin-abcdef", description: "x", status: "pending", is_demo: false, created_at: "2026-12-01T00:00:00Z", applicant_id: applicant });
 
 // AC-M4-01 (certificate deleted at decision, staff-only audited view), AC-M4-02, AC-M4-11.
@@ -24,10 +26,28 @@ describe("admin-outlets.service", () => {
 
   it("the queue lists pending applications oldest first and marks the staff member's own", async () => {
     f.on("outlets", { data: [row("u1"), row(MOD)] });
-    const r = await svc.listOutletQueue();
-    expect(r).toMatchObject({ ok: true, data: [{ id: OID, isOwn: false }, { isOwn: true }] });
-    expect(f.callsTo("outlets")[0]!.ops).toContainEqual(["order", ["created_at"]]);
+    const r = await svc.listOutletQueue(PAGE);
+    expect(r).toMatchObject({ ok: true, data: { items: [{ id: OID, isOwn: false }, { isOwn: true }], nextCursor: null } });
+    expect(f.callsTo("outlets")[0]!.ops).toContainEqual(["order", ["created_at", { ascending: true }]]);
     expect(f.argsOf("outlets", "eq")).toEqual([["status", "pending"]]);
+  });
+
+  it("pending and approved lists page with a (created_at, id) cursor (AC-M6-13)", async () => {
+    const approved = (n: number) => ({ ...row("u1"), id: `${OID.slice(0, -2)}${String(n).padStart(2, "0")}`, status: "approved", created_at: `2026-12-01T00:00:${String(n).padStart(2, "0")}Z` });
+    f.on("outlets", { data: Array.from({ length: 11 }, (_, i) => approved(i)) });
+    const r = await svc.listApprovedOutlets(PAGE);
+    if (!r.ok) throw new Error("expected ok");
+    expect(r.data.items).toHaveLength(10);
+    const next = decodeCursor(r.data.nextCursor);
+    expect(next).toEqual({ ts: "2026-12-01T00:00:09Z", id: approved(9).id });
+    expect(f.argsOf("outlets", "eq")).toEqual([["status", "approved"]]);
+    expect(f.argsOf("outlets", "limit")).toEqual([[11]]);
+    f.reset();
+    f.on("outlets", { data: [] });
+    await svc.listOutletQueue({ cursor: next, limit: 10 });
+    expect(f.argsOf("outlets", "or")[0]?.[0]).toContain(`id.gt.${approved(9).id}`);
+    requireStaff.mockResolvedValue({ ok: false, error: { code: "FORBIDDEN", message: "x" } });
+    expect(code(await svc.listApprovedOutlets(PAGE))).toBe("FORBIDDEN");
   });
 
   it("a decision goes through decide_outlet and deletes the certificate folder", async () => {

@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { admin } from "./harness/admin";
-import type { FreshUser } from "./harness/fresh";
+import { dropUser, type FreshUser } from "./harness/fresh";
 import { dropAll, socialUser } from "./harness/social";
 import { bareTeen, linkApproved, parentUser, sha256, teenUser, TEEN_BIRTHDATE } from "./harness/teen";
 import { teenFlagForFile } from "./harness/teen-flag";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 // AC-M5-05..07: invite by email hash, one-time 7-day token, parent verified and 18+ with
 // the invited email, guardian consent and attestation, max 5 teens per parent, 2 parents
@@ -21,7 +22,7 @@ const invite = async (t: FreshUser, email: string, keepOpen = false) => {
   return sha256(token);
 };
 const respond = (u: FreshUser, token: string, accept = true, attest = true) =>
-  u.db.rpc("respond_parent_link", { p_token_hash: token, p_accept: accept, p_attest: attest, p_consent_version: "test-v1" });
+  u.db.rpc("respond_parent_link", { p_token_hash: token, p_accept: accept, p_attest: attest, p_consent_version: CONSENT_VERSIONS.guardian });
 
 beforeAll(async () => {
   teen = await teenUser("pfme");
@@ -32,7 +33,7 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await dropAll([teen, parent, unverified, minor, full]);
-  for (const id of dropMe) await admin().auth.admin.deleteUser(id).catch(() => undefined);
+  for (const id of dropMe) await dropUser(id);
 });
 
 describe("respond_parent_link", () => {

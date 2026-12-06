@@ -3,6 +3,7 @@
 // Idempotent: an existing user keeps its password and only gets a confirmed email and the
 // admin role. Never prints the password. Service role: whitelisted seed script (spec 4.3).
 import { createClient } from "@supabase/supabase-js";
+import { CONSENT_VERSIONS } from "../../src/config/consent-versions.ts";
 
 type Env = Record<string, string | undefined>;
 type Log = (line: string) => void;
@@ -19,7 +20,7 @@ export type SeedClient = {
 
 const REQUIRED = ["ADMIN_EMAIL", "ADMIN_PASSWORD", "NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"] as const;
 // Consent rows for a seeded staff account are marked as seeded, not as form consent.
-const SEED_CONSENTS = { terms: "seed-admin", privacy: "seed-admin", cross_border: "seed-admin" };
+const SEED_CONSENTS = { terms: CONSENT_VERSIONS.terms, privacy: CONSENT_VERSIONS.privacy, cross_border: CONSENT_VERSIONS.cross_border };
 
 async function findUserId(db: SeedClient, email: string): Promise<string | undefined> {
   for (let page = 1; page < 100; page++) {

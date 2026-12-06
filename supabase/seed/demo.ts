@@ -5,6 +5,7 @@
 // Never prints emails, passwords or keys. Undo with: npm run seed:demo:clear
 import { checkSeedAllowed } from "./lib/guard.ts";
 import { seedDb, type SeedDb } from "./lib/client.ts";
+import { setDemoFlag } from "./lib/demo-flag.ts";
 import type { SeedCtx } from "./lib/context.ts";
 import { checkCounts, countDemo, totalDemo } from "./lib/counts.ts";
 import { rng } from "./lib/text-mn.ts";
@@ -52,6 +53,7 @@ export async function runSeed(env: Env, argv: readonly string[], log: Log = cons
   const ctx: SeedCtx = { db, log, r: rng(20270211), users: [], businesses: [], posts: [], teens: [], parentId: null };
   try {
     await seedAll(ctx);
+    await setDemoFlag(db, true);
   } catch (e) {
     log(`seed-demo: failed (${e instanceof Error ? e.message : "unknown"}). Run seed:demo:clear, then retry.`);
     return 1;

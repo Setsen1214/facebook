@@ -5,6 +5,7 @@ import { submitScam } from "./harness/market";
 import { dropAll, socialUser, socialUsers } from "./harness/social";
 import { TINY_PNG } from "./harness/verification";
 import { dropScamData } from "./harness/scam-cleanup";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 // scam-evidence bucket (spec data 9, AC-M3-16): private; reporter and staff read; anon never.
 let reporter: FreshUser, other: FreshUser, unverified: FreshUser;
@@ -48,7 +49,7 @@ describe("scam-evidence storage", () => {
     expect((await put(other, name)).error).toBeNull();
     const r = await reporter.db.rpc("submit_scam_report", {
       p_id: id, p_subject_kind: "username", p_handle: "nobody-here", p_phone_hmac: null as never, p_scam_type: "other",
-      p_description: "Өөр хүний файлыг ашиглах оролдлого.", p_paths: [name], p_consent_version: "test-v1",
+      p_description: "Өөр хүний файлыг ашиглах оролдлого.", p_paths: [name], p_consent_version: CONSENT_VERSIONS.scam_report,
     });
     expect(r.error?.message).toMatch(/evidence required/);
   });

@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { decodeCursor } from "@/lib/cursor";
 
 vi.mock("server-only", () => ({}));
 const PEPPER = "unit-test-pepper-0123456789";
@@ -36,8 +37,22 @@ describe("admin verification", () => {
 
   it("queue and detail need staff", async () => {
     requireStaff.mockResolvedValue({ ok: false, error: { code: "FORBIDDEN" } });
-    expect(code(await view.listQueue())).toBe("FORBIDDEN");
+    expect(code(await view.listQueue({ cursor: null, limit: 10 }))).toBe("FORBIDDEN");
     expect(code(await view.getReview(RID))).toBe("FORBIDDEN");
+  });
+
+  it("the queue is a cursor list keyed on (submitted_at, id) (AC-M6-13)", async () => {
+    const item = (n: number) => ({ id: `${RID.slice(0, -2)}${String(n).padStart(2, "0")}`, userId: "u", displayName: "Бат", submittedAt: `2026-12-01T00:00:${String(n).padStart(2, "0")}Z` });
+    qq.selectQueue.mockResolvedValue(Array.from({ length: 11 }, (_, i) => item(i)));
+    const res = await view.listQueue({ cursor: null, limit: 10 });
+    if (!res.ok) throw new Error("expected ok");
+    expect(res.data.items).toHaveLength(10);
+    const next = decodeCursor(res.data.nextCursor);
+    expect(next).toEqual({ ts: item(9).submittedAt, id: item(9).id });
+    expect(qq.selectQueue.mock.calls[0]?.slice(1)).toEqual([null, 11]);
+    qq.selectQueue.mockResolvedValue([item(10)]);
+    expect(await view.listQueue({ cursor: next, limit: 10 })).toEqual({ ok: true, data: { items: [item(10)], nextCursor: null } });
+    expect(qq.selectQueue.mock.calls[1]?.slice(1)).toEqual([next, 11]);
   });
 
   it("issues 5-minute signed URLs only after a view_id_images audit row", async () => {

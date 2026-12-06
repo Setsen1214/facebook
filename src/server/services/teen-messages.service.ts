@@ -1,7 +1,7 @@
 import "server-only";
 import * as q from "@/server/db/queries/messages";
 import { namesOf } from "@/server/db/queries/teen-content";
-import { fail, ok } from "@/server/http";
+import { fail, ok, writeFail } from "@/server/http";
 import { teenViewer } from "@/server/services/teen-viewer.service";
 import { teenDbFail } from "@/server/teen-errors";
 import type { SendTeenMessageInput } from "@/server/validators/teen-content.schema";
@@ -28,7 +28,7 @@ export async function sendTeenMessage(input: SendTeenMessageInput): Promise<ApiR
   const who = await teenViewer("teen_message");
   if (!who.ok) return who;
   const { row, code } = await q.insertMessage(who.data.db, { conversation_id: input.conversationId, body: input.body, image_path: null });
-  if (code || !row) return fail(code === "42501" ? "FORBIDDEN" : "INTERNAL");
+  if (code || !row) return writeFail(code);
   const [message] = await q.toMessages(who.data.db, [row]);
   return message ? ok(message) : fail("INTERNAL");
 }

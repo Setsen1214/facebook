@@ -7,6 +7,7 @@ import { must, seedDb, type SeedDb } from "./lib/client.ts";
 import { countDemo, DEMO_TABLES, totalDemo } from "./lib/counts.ts";
 import { clearDemoStorage } from "./lib/clear-storage.ts";
 import { clearDemoAuth, demoAuthIds } from "./lib/clear-auth.ts";
+import { setDemoFlag } from "./lib/demo-flag.ts";
 
 type Env = Record<string, string | undefined>;
 type Log = (line: string) => void;
@@ -37,6 +38,7 @@ export async function clearDemo(db: SeedDb): Promise<ClearResult> {
   const accounts = await clearDemoAuth(db, await demoAuthIds(db));
   const left = totalDemo(await countDemo(db));
   if (left > 0) throw new Error(`${left} demo rows left`);
+  await setDemoFlag(db, false);
   return { rows, files, accounts };
 }
 

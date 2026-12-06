@@ -1,6 +1,7 @@
 // E2E users made directly on the local stack (service role, test setup only).
 import { randomBytes, randomUUID } from "node:crypto";
 import { admin, authIdByEmail } from "../../rls/harness/admin";
+import { CONSENT_VERSIONS } from "../../../src/config/consent-versions";
 
 export const E2E_PASSWORD = "E2e-local-pass-1";
 
@@ -29,7 +30,7 @@ export async function createUser(tag: string, options: Options = {}) {
     user_metadata: {
       display_name: "Туршилт Хэрэглэгч",
       birthdate: options.birthdate ?? birthdateForAge(30),
-      consents: { terms: "e2e", privacy: "e2e", cross_border: "e2e" },
+      consents: { terms: CONSENT_VERSIONS.terms, privacy: CONSENT_VERSIONS.privacy, cross_border: CONSENT_VERSIONS.cross_border },
     },
   });
   if (error || !data.user) throw new Error(`createUser failed: ${error?.message}`);

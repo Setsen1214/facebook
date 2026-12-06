@@ -4,7 +4,7 @@ import { feedCopy as m } from "@/lib/i18n/mn/feed";
 import { authorOf, fetchAuthors } from "@/server/db/queries/authors";
 import * as q from "@/server/db/queries/comments";
 import { selectLikedIds } from "@/server/db/queries/posts";
-import { fail, ok } from "@/server/http";
+import { fail, ok, writeFail } from "@/server/http";
 import { limited, verifiedViewer, viewer, type Db } from "@/server/services/viewer.service";
 import type { CreateCommentInput } from "@/server/validators/comments.schema";
 import type { ApiResult } from "@/types/api";
@@ -49,7 +49,7 @@ export async function createComment(input: CreateCommentInput): Promise<ApiResul
   if (!limit.ok) return limit;
   const { row, code } = await q.insertComment(db, { post_id: input.postId, parent_id: input.parentId ?? null, body: input.body });
   if (code === "23514") return replyRejected();
-  if (code || !row) return fail(code === "42501" ? "FORBIDDEN" : "INTERNAL");
+  if (code || !row) return writeFail(code);
   const [comment] = await toComments(db, uid, [row]);
   return comment ? ok(comment) : fail("INTERNAL");
 }

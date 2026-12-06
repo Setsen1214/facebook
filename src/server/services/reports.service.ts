@@ -1,7 +1,7 @@
 import "server-only";
 import { toPage, type Cursor } from "@/lib/cursor";
 import * as q from "@/server/db/queries/reports";
-import { fail, ok } from "@/server/http";
+import { ok, writeFail } from "@/server/http";
 import { limited, viewer } from "@/server/services/viewer.service";
 import type { CreateReportInput } from "@/server/validators/reports.schema";
 import type { ApiResult } from "@/types/api";
@@ -26,7 +26,7 @@ export async function createReport(input: CreateReportInput): Promise<ApiResult<
     reason: input.reason,
     note: input.note ?? null,
   });
-  if (code || !id) return fail(code === "42501" ? "FORBIDDEN" : "INTERNAL");
+  if (code || !id) return writeFail(code);
   return ok({ id });
 }
 

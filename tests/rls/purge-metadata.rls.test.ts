@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { admin } from "./harness/admin";
 import type { FreshUser } from "./harness/fresh";
 import { dropAll, socialUser } from "./harness/social";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 // purge_metadata() (spec 6.2, T-M6-02/06): old decided verification requests, audit rows
 // older than 2 years and tombstone consents older than 1 year go; recent rows and consents
@@ -20,8 +21,8 @@ beforeAll(async () => {
   ids.newReq = await ins("verification_requests", { user_id: u.id, status: "rejected", decided_at: new Date().toISOString(), reason_code: "blurry" });
   ids.oldAudit = await ins("admin_audit_log", { action: "rls_purge", target_type: "test", created_at: OLD });
   ids.newAudit = await ins("admin_audit_log", { action: "rls_purge", target_type: "test" });
-  ids.tombConsent = await ins("consents", { user_id: tomb, kind: "terms", version: "rls", granted_at: OLD });
-  ids.liveConsent = await ins("consents", { user_id: u.id, kind: "privacy", version: "rls", granted_at: OLD });
+  ids.tombConsent = await ins("consents", { user_id: tomb, kind: "terms", version: CONSENT_VERSIONS.terms, granted_at: OLD });
+  ids.liveConsent = await ins("consents", { user_id: u.id, kind: "privacy", version: CONSENT_VERSIONS.privacy, granted_at: OLD });
 });
 afterAll(() => dropAll([u]));
 

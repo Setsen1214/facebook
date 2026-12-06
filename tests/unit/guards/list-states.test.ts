@@ -22,6 +22,7 @@ const LISTS: [route: string, component: string][] = [
   ["src/app/admin/verification", "admin/VerificationQueue"],
   ["src/app/admin/scam", "admin/ScamQueue"],
   ["src/app/admin/teen", "admin/TeenQueue"],
+  ["src/app/admin/outlets", "admin/OutletQueue"],
 ];
 const read = (p: string) => readFileSync(p, "utf8");
 // Server-rendered lists whose child routes need a real 404 (no loading boundary allowed).

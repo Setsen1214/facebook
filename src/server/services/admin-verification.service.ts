@@ -1,4 +1,5 @@
 import "server-only";
+import { toPage, type Cursor } from "@/lib/cursor";
 import { logger } from "@/lib/logger";
 import { markImagesPurged, selectLocked, selectPersonOf, selectQueue, selectReviewRow, type LockedUser } from "@/server/db/queries/admin-verification";
 import { getServerClient } from "@/server/db/server-client";
@@ -7,7 +8,9 @@ import { ID_DOCS_BUCKET, removeFolder, signedUrls } from "@/server/db/storage";
 import { fail, ok } from "@/server/http";
 import { requireStaff } from "@/server/services/admin-guard.service";
 import { recordAudit } from "@/server/services/audit.service";
+import type { PaginationInput } from "@/server/validators/pagination.schema";
 import type { ApiResult } from "@/types/api";
+import type { Page } from "@/types/post";
 import type { ImageUrls, QueueItem, ReviewDetail } from "@/types/verification";
 
 // Staff review of ID requests (AC-M1-33, AC-M1-43). Images are shown only through
@@ -17,10 +20,12 @@ import type { ImageUrls, QueueItem, ReviewDetail } from "@/types/verification";
 export const SIGNED_URL_TTL_SEC = 300;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-export async function listQueue(): Promise<ApiResult<QueueItem[]>> {
+/** Pending requests oldest first, one cursor page (GET /api/admin/verification). */
+export async function listQueue(page: PaginationInput): Promise<ApiResult<Page<QueueItem>>> {
   const staff = await requireStaff();
   if (!staff.ok) return staff;
-  return ok(await selectQueue(await getServerClient()));
+  const rows = await selectQueue(await getServerClient(), page.cursor, page.limit + 1);
+  return ok(toPage(rows, page.limit, (r): Cursor => ({ ts: r.submittedAt, id: r.id })));
 }
 
 /** Admin only: users locked after three rejections, for the unlock form. */

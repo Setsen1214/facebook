@@ -9,11 +9,12 @@ import { adminScamCopy as m } from "@/lib/i18n/mn/admin-scam";
 
 // Staff decision on a scam report (uphold/dismiss) or on a response (accept/reject),
 // always with a reason (AC-M3-14). The DB writes the audit row and the notifications.
-type Props<T> = { id: string; action: ActionFn<T>; options: readonly ("uphold" | "dismiss" | "accept" | "reject")[] };
+// `onDone` lets a cursor list drop the decided item; otherwise the page refreshes.
+type Props<T> = { id: string; action: ActionFn<T>; options: readonly ("uphold" | "dismiss" | "accept" | "reject")[]; onDone?: () => void };
 
-export function ScamDecisionForm<T>({ id, action, options }: Props<T>) {
+export function ScamDecisionForm<T>({ id, action, options, onDone }: Props<T>) {
   const router = useRouter();
-  const f = useActionForm(action, { onSuccess: () => router.refresh() });
+  const f = useActionForm(action, { onSuccess: () => (onDone ? onDone() : router.refresh()) });
   return (
     <form action={f.formAction} noValidate className="flex flex-col gap-3">
       <input type="hidden" name="id" value={id} />

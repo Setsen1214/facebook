@@ -355,6 +355,15 @@
     //   }
     // },
 
+    // Launch fix H2: per-account login lockout for every password sign-in, also direct
+    // /auth/v1/token calls (migration fix3_login_lockout_hook).
+    "hook": {
+      "password_verification_attempt": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/hook_password_verification_attempt"
+      }
+    },
+
     // Multi-factor-authentication is available to Supabase Pro plan.
     "mfa": {
       // Control how many MFA factors can be enrolled at once per user.

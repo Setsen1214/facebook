@@ -35,7 +35,20 @@ Free plan; before any public or commercial launch move to **Vercel Pro** and **S
 5. **Auth > SMTP (Resend):** host `smtp.resend.com`, port `465`, user `resend`, password =
    a Resend API key, sender = the verified `MAIL_FROM` address on your domain. Verify the
    domain in Resend first (SPF and DKIM records).
-6. Feature flag: `teen_space` stays **off** in production until the legal review (spec Q18).
+6. Feature flags: `teen_space` stays **off** in production until the legal review (spec Q18).
+   `demo_content` stays **off** in production (demo rows hidden everywhere); the demo seed
+   turns it on for a staging project and its clear turns it off.
+7. **Auth > Hooks > Password Verification Attempt** (launch fix H2): Postgres function
+   `public.hook_password_verification_attempt`. This is the per-account login lockout
+   (5 failures / 15 min), and it also covers direct `/auth/v1/token` calls that skip the app.
+   `supabase/config.jsonc` turns it on locally only; the hosted project needs it set in the
+   dashboard. This hook type is not offered on every Supabase plan: if the dashboard does
+   not show it, the app's own email/IP lockout still covers the login form, but direct API
+   calls are limited only by GoTrue's per-IP `sign_in_sign_ups` limit. Then lower that limit
+   and turn on CAPTCHA (Auth > Attack protection) before a public launch.
+8. Database rate limits (launch fix M3) and consent-version checks (N3) ship in the
+   migrations; nothing to configure. When a consent text changes, bump
+   `src/config/consent-versions.ts` and add a migration that updates `consent_versions`.
 
 ## 3. Vercel project
 

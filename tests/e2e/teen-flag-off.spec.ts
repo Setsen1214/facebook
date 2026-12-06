@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { admin } from "../rls/harness/admin";
 import { authErrors } from "@/lib/i18n/mn/auth";
 import { teenCopy } from "@/lib/i18n/mn/teen";
 import { fillRegister, loginAs } from "./helpers/forms";
@@ -12,6 +13,11 @@ import { birthdateForAge, fakeIp, uniqueEmail, userExists } from "./helpers/user
 test.describe.configure({ mode: "serial" });
 test.beforeEach(async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-forwarded-for": fakeIp() });
+});
+// This project runs last, so it also restores the `demo_content` flag (launch fix M5) that
+// demo-label.spec.ts only switches on.
+test.afterAll(async () => {
+  await admin().from("feature_flags").update({ enabled: false }).eq("name", "demo_content");
 });
 
 test("flag off: coming-soon everywhere in /teen and /parent, no teen signups", async ({ page }) => {

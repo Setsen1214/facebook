@@ -57,3 +57,9 @@ export function toResponse<T>(result: ApiResult<T>, okStatus = 200) {
   }
   return NextResponse.json(result, { status: statusFor(result, okStatus), headers });
 }
+
+/** Failure for a DB insert error code: PT429 = DB rate-limit trigger (launch fix M3), 42501 = RLS. */
+export function writeFail(code: string | null): ApiResult<never> {
+  if (code === "PT429") return fail("RATE_LIMITED", { retryAfterSec: 60 });
+  return fail(code === "42501" ? "FORBIDDEN" : "INTERNAL");
+}

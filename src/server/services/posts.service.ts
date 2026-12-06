@@ -1,7 +1,7 @@
 import "server-only";
 import { feedCopy as m } from "@/lib/i18n/mn/feed";
 import * as q from "@/server/db/queries/posts";
-import { fail, ok } from "@/server/http";
+import { fail, ok, writeFail } from "@/server/http";
 import { toPosts } from "@/server/services/post-view.service";
 import { limited, verifiedViewer, viewer, type Viewer } from "@/server/services/viewer.service";
 import type { CreatePostInput, EditPostInput } from "@/server/validators/posts.schema";
@@ -38,7 +38,7 @@ export async function createPost(input: CreatePostInput): Promise<ApiResult<Post
     repost_of: input.repostOf ?? null,
   });
   if (code === "23514") return repostRejected();
-  if (code || !row) return fail(code === "42501" ? "FORBIDDEN" : "INTERNAL");
+  if (code || !row) return writeFail(code);
   if (!(await q.insertImages(db, row.id, input.imagePaths))) {
     await q.updateOwnPost(db, uid, row.id, { status: "removed" });
     return fail("INTERNAL");

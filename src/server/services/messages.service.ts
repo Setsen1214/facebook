@@ -1,7 +1,7 @@
 import "server-only";
 import { toPage, type Cursor } from "@/lib/cursor";
 import * as q from "@/server/db/queries/messages";
-import { fail, ok } from "@/server/http";
+import { fail, ok, writeFail } from "@/server/http";
 import { verifiedViewer, viewer } from "@/server/services/viewer.service";
 import type { SendMessageInput } from "@/server/validators/messages.schema";
 import type { ApiResult } from "@/types/api";
@@ -24,7 +24,7 @@ export async function sendMessage(input: SendMessageInput): Promise<ApiResult<Me
     body: input.body ?? null,
     image_path: input.imagePath ?? null,
   });
-  if (code || !row) return fail(code === "42501" ? "FORBIDDEN" : "INTERNAL");
+  if (code || !row) return writeFail(code);
   const [message] = await q.toMessages(db, [row]);
   return message ? ok(message) : fail("INTERNAL");
 }

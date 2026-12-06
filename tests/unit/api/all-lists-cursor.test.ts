@@ -17,6 +17,12 @@ const LISTS: [route: string, component: string][] = [
   ["messages", "dm/ChatView"],
   ["admin/reports", "admin/ReportQueue"],
   ["admin/users", "admin/UserSearch"],
+  ["admin/verification", "admin/VerificationQueue"],
+  ["admin/scam", "admin/ScamQueue"],
+  ["admin/scam/responses", "admin/ScamQueue"],
+  ["admin/outlets", "admin/OutletQueue"],
+  ["admin/outlets/approved", "admin/OutletQueue"],
+  ["admin/teen", "admin/TeenQueue"],
 ];
 
 describe("all list endpoints", () => {

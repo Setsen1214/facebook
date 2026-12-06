@@ -9,3 +9,12 @@ export function afterCursor(cursor: Cursor, dir: "asc" | "desc", column = "creat
   const ts = `"${cursor.ts}"`;
   return `${column}.${op}.${ts},and(${column}.eq.${ts},id.${op}.${cursor.id})`;
 }
+
+type Keyed = { created_at: string; id: string };
+const order = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const byKey = (a: Keyed, b: Keyed) => Date.parse(a.created_at) - Date.parse(b.created_at) || order(a.created_at, b.created_at) || order(a.id, b.id);
+
+/** Merges lists already in (created_at, id) ascending order (several tables, one queue); first `take`. */
+export function mergeAsc<T extends Keyed>(take: number, ...lists: T[][]): T[] {
+  return lists.flat().sort(byKey).slice(0, take);
+}

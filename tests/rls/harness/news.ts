@@ -3,6 +3,7 @@
 import { admin } from "./admin";
 import type { FreshUser } from "./fresh";
 import { TINY_PNG } from "./verification";
+import { CONSENT_VERSIONS } from "@/config/consent-versions";
 
 export const SOURCES = [{ label: "Үндэсний статистикийн хороо", url: "https://example.mn/stat" }];
 const BODY = "Энэ бол туршилтын мэдээний үндсэн хэсэг бөгөөд хангалттай урт байна.";
@@ -30,7 +31,7 @@ export async function applyAs(u: FreshUser, opts: { upload?: boolean } = {}) {
   }
   const res = await u.db.rpc("apply_outlet", {
     p_id: id, p_name: "Шинэ сонин", p_slug: `rls-${id.slice(0, 12)}`, p_description: "Бидний зорилго бол үнэн зөв мэдээлэл түгээх.",
-    p_cert_path: path, p_consent_version: "test-v1",
+    p_cert_path: path, p_consent_version: CONSENT_VERSIONS.outlet_application,
   });
   return { ...res, id, path };
 }

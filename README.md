@@ -1,7 +1,7 @@
-# Бодит
+# truthlemma
 
 A Mongolian-language social network where every account is one real, ID-verified person
-(pseudonyms allowed). "Бодит" is a placeholder name (`APP_NAME` in `src/config/site.ts`).
+(pseudonyms allowed). The product name is "truthlemma" (`APP_NAME` in `src/config/site.ts`).
 
 ## The problem
 

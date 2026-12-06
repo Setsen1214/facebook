@@ -41,6 +41,7 @@ export function teenFail(key: TeenErrorKey): ApiResult<never> {
 export function teenDbFail(error: { message?: string; code?: string } | null): ApiResult<never> {
   const key = teenErrorKey(error?.message);
   if (key) return teenFail(key);
+  if (error?.code === "PT429") return fail("RATE_LIMITED", { retryAfterSec: 60 });
   if (error?.code === "42501") return fail("FORBIDDEN");
   if (error?.code === "23505") return fail("CONFLICT");
   if (error?.code === "23514" || error?.code === "22023") return fail("VALIDATION");

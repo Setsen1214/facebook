@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isFutureDate, parseIsoDate } from "@/lib/age";
 import { authErrors as m } from "@/lib/i18n/mn/auth";
-import { hasDigit, hasLetter, PASSWORD_MAX, PASSWORD_MIN } from "@/lib/password-strength";
+import { hasDigit, hasLetter, PASSWORD_MAX, PASSWORD_MIN, passwordBytes } from "@/lib/password-strength";
 import type { FieldErrors } from "@/types/api";
 
 // Auth input schemas (spec features M1 Server Actions, AC-M1-02, AC-X-07).
@@ -21,11 +21,11 @@ export const emailField = z
   .max(254, { message: m.emailInvalid })
   .pipe(z.email({ message: m.emailInvalid }));
 
-/** A new password: 8-72 characters with at least one letter and one number. */
+/** A new password: 8+ characters, at most 72 UTF-8 bytes, at least one letter and one number. */
 export const newPasswordField = z
   .string({ message: m.required })
   .min(PASSWORD_MIN, { message: m.passwordShort })
-  .max(PASSWORD_MAX, { message: m.passwordLong })
+  .refine((v) => passwordBytes(v) <= PASSWORD_MAX, { message: m.passwordLong })
   .refine(hasLetter, { message: m.passwordLetter })
   .refine(hasDigit, { message: m.passwordDigit });
 
