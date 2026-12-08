@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { errorMessages } from "@/lib/i18n/mn/errors";
+import { errorMessages } from "@/lib/i18n/copy/errors";
 import { formatDate, formatRelative, t } from "@/lib/i18n/format";
 import { fail } from "@/server/http";
 import { ERROR_CODES } from "@/types/api";

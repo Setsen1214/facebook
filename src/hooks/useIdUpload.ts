@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { compressImage } from "@/lib/image-compress";
-import { verificationCopy as t } from "@/lib/i18n/mn/verification";
+import { verificationCopy as t } from "@/lib/i18n/copy/verification";
 import { uploadIdImage } from "@/server/actions/verification.actions";
 
 // One ID image: re-encode in the browser (strips EXIF, max 1600 px, 1.5 MB), then the

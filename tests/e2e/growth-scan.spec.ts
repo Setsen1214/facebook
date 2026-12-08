@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { growthCopy } from "@/lib/i18n/mn/growth";
-import { statsCopy } from "@/lib/i18n/mn/stats";
+import { growthCopy } from "@/lib/i18n/copy/growth";
+import { statsCopy } from "@/lib/i18n/copy/stats";
 import { admin } from "../rls/harness/admin";
 import { field, fillRegister } from "./helpers/forms";
 import { birthdateForAge, fakeIp, uniqueEmail } from "./helpers/users";

@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { feedCopy } from "@/lib/i18n/mn/feed";
-import { businessCopy } from "@/lib/i18n/mn/profile";
-import { reportsCopy } from "@/lib/i18n/mn/reports";
-import { searchCopy } from "@/lib/i18n/mn/search";
+import { feedCopy } from "@/lib/i18n/copy/feed";
+import { businessCopy } from "@/lib/i18n/copy/profile";
+import { reportsCopy } from "@/lib/i18n/copy/reports";
+import { searchCopy } from "@/lib/i18n/copy/search";
 import { admin } from "../rls/harness/admin";
 import { axeViolations, mainUser, seedPosts, signIn } from "./helpers/social";
 

@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { ui } from "@/lib/i18n/mn/ui";
+import { Icon } from "@/components/ui/Icon";
+import { ui } from "@/lib/i18n/copy/ui";
 import { cn } from "@/lib/utils";
 import { isActive } from "@/lib/nav";
 import type { NavItem } from "@/types/nav";
 
 const tab = cn(
-  "flex min-h-14 w-full flex-col items-center justify-center gap-0.5 text-xs",
-  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-500",
+  "flex min-h-14 w-full flex-col items-center justify-center gap-1 text-[11px]",
+  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring/40",
 );
 
 // "More" tab of the mobile bar: a disclosure button that opens the remaining links above
@@ -46,16 +47,16 @@ export function MoreMenu({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className={cn(tab, active || open ? "font-semibold text-blue-800" : "text-gray-700")}
+        className={cn(tab, active || open ? "font-semibold text-fg" : "font-medium text-fg-subtle")}
       >
-        <span aria-hidden="true">☰</span>
+        <Icon name="menu" size={24} strong={active || open} />
         {ui.nav.more}
       </button>
       <ul
         id={id}
         aria-label={ui.nav.moreMenu}
         hidden={!open}
-        className="absolute inset-x-0 bottom-full border-t border-gray-200 bg-white py-2 shadow-lg"
+        className="absolute inset-x-2 bottom-full mb-2 overscroll-contain rounded-2xl border border-transparent bg-surface p-1.5 shadow-lg"
       >
         {items.map((item) => (
           <li key={item.href}>
@@ -64,12 +65,12 @@ export function MoreMenu({ items }: { items: NavItem[] }) {
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               onClick={() => setOpen(false)}
               className={cn(
-                "flex min-h-12 items-center gap-3 px-4 text-sm",
-                "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-500",
-                isActive(pathname, item.href) ? "font-semibold text-blue-800" : "text-gray-900",
+                "flex min-h-12 items-center gap-3 rounded-xl px-3 text-[15px]",
+                "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring/40",
+                isActive(pathname, item.href) ? "bg-surface-2 font-semibold text-fg" : "font-medium text-fg",
               )}
             >
-              {item.icon && <span aria-hidden="true">{item.icon}</span>}
+              {item.icon && <Icon name={item.icon} size={22} />}
               {item.label}
             </Link>
           </li>

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { LockedAction } from "@/components/features/verification/LockedAction";
 import { useViewer } from "@/hooks/useViewer";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import { createComment } from "@/server/actions/posts-comments.actions";
 import { COMMENT_BODY_MAX } from "@/server/validators/comments.schema";
 import type { Comment } from "@/types/comment";

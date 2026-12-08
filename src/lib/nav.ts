@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/ui/Icon";
+
 /** Active when the path equals the item or is below it ("/" only matches itself). */
 export function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -5,7 +7,7 @@ export function isActive(pathname: string, href: string): boolean {
 }
 
 /** Plain nav entry; the frame adds the icon. Teen accounts never get the Main links. */
-export type NavLink = { href: string; label: string; icon: string };
+export type NavLink = { href: string; label: string; icon: IconName };
 type NavLabels = {
   home: string; search: string; market: string; news: string; messages: string; notifications: string;
   profile: string; settings: string; directory: string; scamCheck: string;
@@ -24,24 +26,25 @@ const MORE = ["/search", "/directory", "/news", "/scam-check", "/settings"];
  */
 export function navFor(me: { space: "main" | "teen"; handle: string }, t: NavLabels): NavSet {
   if (me.space === "teen") {
-    const all = [
-      { href: "/teen", label: t.home, icon: "🏠" },
-      { href: "/settings", label: t.settings, icon: "⚙" },
+    const all: NavLink[] = [
+      { href: "/teen", label: t.home, icon: "home" },
+      { href: "/settings", label: t.settings, icon: "settings" },
     ];
     return { all, bar: all, more: [] };
   }
-  const all = [
-    { href: "/feed", label: t.home, icon: "🏠" },
-    { href: "/search", label: t.search, icon: "🔍" },
-    { href: "/market", label: t.market, icon: "🛒" },
-    { href: "/news", label: t.news, icon: "📰" },
-    { href: "/messages", label: t.messages, icon: "✉" },
-    { href: "/notifications", label: t.notifications, icon: "🔔" },
-    { href: "/directory", label: t.directory, icon: "📇" },
-    { href: "/scam-check", label: t.scamCheck, icon: "🛡" },
-    { href: me.handle ? `/u/${me.handle}` : "/settings", label: t.profile, icon: "👤" },
-    { href: "/settings", label: t.settings, icon: "⚙" },
-  ].filter((l, i, arr) => arr.findIndex((x) => x.href === l.href) === i);
+  const links: NavLink[] = [
+    { href: "/feed", label: t.home, icon: "home" },
+    { href: "/search", label: t.search, icon: "search" },
+    { href: "/market", label: t.market, icon: "market" },
+    { href: "/news", label: t.news, icon: "news" },
+    { href: "/messages", label: t.messages, icon: "mail" },
+    { href: "/notifications", label: t.notifications, icon: "bell" },
+    { href: "/directory", label: t.directory, icon: "contacts" },
+    { href: "/scam-check", label: t.scamCheck, icon: "shield" },
+    { href: me.handle ? `/u/${me.handle}` : "/settings", label: t.profile, icon: "user" },
+    { href: "/settings", label: t.settings, icon: "settings" },
+  ];
+  const all = links.filter((l, i, arr) => arr.findIndex((x) => x.href === l.href) === i);
   const pick = (hrefs: string[]) => hrefs.map((h) => all.find((l) => l.href === h)!);
   return { all, bar: pick(BAR), more: pick(MORE) };
 }

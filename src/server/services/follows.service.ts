@@ -1,5 +1,5 @@
 import "server-only";
-import { profileCopy as m } from "@/lib/i18n/mn/profile";
+import { profileCopy as m } from "@/lib/i18n/copy/profile";
 import { fail, ok } from "@/server/http";
 import { viewer } from "@/server/services/viewer.service";
 import type { ApiResult } from "@/types/api";

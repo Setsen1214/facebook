@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { DemoBadge } from "@/components/ui/DemoBadge";
 import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
 import { ReportDialog } from "@/components/features/feed/ReportDialog";
-import { profileCopy as m } from "@/lib/i18n/mn/profile";
+import { profileCopy as m } from "@/lib/i18n/copy/profile";
 import { openConversation } from "@/server/actions/messages.actions";
 import { block, follow, mute, unblock, unfollow, unmute } from "@/server/actions/social.actions";
 import type { TrustView } from "@/types/market";
@@ -46,16 +46,16 @@ export function ProfileHeader({ profile, trust = null }: { profile: ProfileView;
   }
 
   return (
-    <section aria-labelledby="profile-name" className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+    <section aria-labelledby="profile-name" className="rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-start gap-4">
         <Avatar name={profile.displayName} src={profile.avatarUrl} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 id="profile-name" className="flex flex-wrap items-center gap-2 text-xl font-bold text-gray-900">
+          <h1 id="profile-name" className="flex flex-wrap items-center gap-2 text-xl font-bold text-fg">
             {profile.displayName}
             {profile.verified && <VerifiedBadge />}
             {profile.isDemo && <DemoBadge />}
           </h1>
-          <p className="text-sm text-gray-700">@{profile.handle}{profile.city && <> · {profile.city}</>}</p>
+          <p className="text-sm text-fg-muted">@{profile.handle}{profile.city && <> · {profile.city}</>}</p>
         </div>
         {!profile.isSelf && (
           <ActionMenu label={m.menu} items={[
@@ -65,14 +65,14 @@ export function ProfileHeader({ profile, trust = null }: { profile: ProfileView;
           ]} />
         )}
       </div>
-      {profile.bio && <p className="mt-3 whitespace-pre-wrap break-words text-gray-900">{profile.bio}</p>}
+      {profile.bio && <p className="mt-3 whitespace-pre-wrap break-words text-fg">{profile.bio}</p>}
       <div className="mt-3"><TrustPanel trust={trust} /></div>
-      {rel.blockedByMe && <p role="status" className="mt-3 rounded bg-amber-100 p-2 text-sm text-amber-950">{m.blockedNotice}</p>}
+      {rel.blockedByMe && <p role="status" className="mt-3 rounded bg-warning-soft p-2 text-sm text-warning-fg">{m.blockedNotice}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         {profile.isSelf ? (
           <>
             <Button variant="secondary" onClick={() => setDialog("edit")}>{m.edit}</Button>
-            <Link href="/settings/privacy" className="inline-flex min-h-11 items-center px-3 text-blue-800 underline">{m.privacy}</Link>
+            <Link href="/settings/privacy" className="inline-flex min-h-11 items-center px-3 text-link underline">{m.privacy}</Link>
           </>
         ) : !rel.blockedByMe && (
           <>
@@ -84,7 +84,7 @@ export function ProfileHeader({ profile, trust = null }: { profile: ProfileView;
           </>
         )}
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
       {dialog === "edit" && <EditProfileForm profile={profile} onClose={() => setDialog(null)} />}
       {dialog === "report" && <ReportDialog targetType="profile" targetId={profile.id} onClose={() => setDialog(null)} />}
     </section>

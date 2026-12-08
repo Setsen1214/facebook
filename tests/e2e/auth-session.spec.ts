@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext } from "@playwright/test";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 import { field, loginAs } from "./helpers/forms";
 import { latestAuthLink, mailCount } from "./helpers/inbucket";
 import { createUser, E2E_PASSWORD, fakeIp, uniqueEmail } from "./helpers/users";

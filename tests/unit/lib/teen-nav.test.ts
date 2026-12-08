@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { TEEN_NAV } from "@/components/layout/TeenShell";
+import { teenNav } from "@/components/layout/TeenShell";
+
+const TEEN_NAV = teenNav();
 import { MOBILE_BAR_MAX } from "@/lib/nav";
 
 // Teen frame (spec features M5 UX): at most five mobile tabs, teen routes only.

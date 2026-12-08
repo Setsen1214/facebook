@@ -1,5 +1,5 @@
 import "server-only";
-import { marketCopy } from "@/lib/i18n/mn/market";
+import { marketCopy } from "@/lib/i18n/copy/market";
 import { DEAL_COLUMNS, dealError, REVIEW_COLUMNS, toDeal, toReview, type DealRow, type ReviewRow } from "@/server/db/queries/deals";
 import { fail, ok } from "@/server/http";
 import { openConversation } from "@/server/services/conversations.service";

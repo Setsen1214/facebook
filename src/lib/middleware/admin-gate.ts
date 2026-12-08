@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { errorMessage } from "@/lib/i18n/mn/errors";
+import { errorMessage } from "@/lib/i18n/copy/errors";
 import { staffAllows, type StaffLevel } from "@/lib/admin-session";
 import type { SessionState } from "./session-state";
 

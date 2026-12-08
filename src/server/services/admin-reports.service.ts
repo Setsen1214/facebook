@@ -1,6 +1,6 @@
 import "server-only";
 import { toPage, type Cursor } from "@/lib/cursor";
-import { adminReportsCopy as m } from "@/lib/i18n/mn/admin-content";
+import { adminReportsCopy as m } from "@/lib/i18n/copy/admin-content";
 import { ageHours, isOverdue } from "@/lib/sla";
 import { decide, reportDetails, selectQueueTier, type QueueRow } from "@/server/db/queries/admin-reports";
 import { getServerClient } from "@/server/db/server-client";

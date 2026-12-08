@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { teenCopy as m } from "@/lib/i18n/mn/teen";
-import { reportsCopy } from "@/lib/i18n/mn/reports";
+import { teenCopy as m } from "@/lib/i18n/copy/teen";
+import { reportsCopy } from "@/lib/i18n/copy/reports";
 import { createReport } from "@/server/actions/reports.actions";
 
 // Teen report (AC-M5-13): any report from a teen-space account, on a teen target or with
@@ -28,9 +28,9 @@ export function TeenReportButton({ targetType, targetId }: { targetType: Target;
       {!open && <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(true)}>{m.report}</Button>}
       {open && (
         <form onSubmit={submit} aria-label={m.reportTitle} className="flex flex-wrap items-end gap-2">
-          <label className="flex flex-col text-sm font-medium text-gray-900">
+          <label className="flex flex-col text-sm font-medium text-fg">
             {m.reportReason}
-            <select value={reason} onChange={(e) => setReason(e.target.value as typeof reason)} className="min-h-11 rounded-lg border border-gray-400 bg-white px-2">
+            <select value={reason} onChange={(e) => setReason(e.target.value as typeof reason)} className="min-h-11 rounded-xl border border-line-strong bg-surface px-2">
               {REASONS.map((r) => <option key={r} value={r}>{reportsCopy.reasons[r]}</option>)}
             </select>
           </label>
@@ -38,7 +38,7 @@ export function TeenReportButton({ targetType, targetId }: { targetType: Target;
           <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>{m.cancel}</Button>
         </form>
       )}
-      {status && <p role={status.ok ? "status" : "alert"} className="text-sm text-gray-900">{status.text}</p>}
+      {status && <p role={status.ok ? "status" : "alert"} className="text-sm text-fg">{status.text}</p>}
     </div>
   );
 }

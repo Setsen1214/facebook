@@ -6,8 +6,8 @@ import { FormAlert } from "@/components/features/auth/FormAlert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authCopy } from "@/lib/i18n/mn/auth";
-import { sourcesCopy } from "@/lib/i18n/mn/growth";
+import { authCopy } from "@/lib/i18n/copy/auth";
+import { sourcesCopy } from "@/lib/i18n/copy/growth";
 import { createSource } from "@/server/actions/growth.actions";
 
 // Create a source (admin, AC-M1-27). The server checks the role and the slug pattern.
@@ -30,8 +30,8 @@ export function SourceForm() {
         autoCapitalize="none" autoCorrect="off" spellCheck={false}
         defaultValue={f.lastValue("slug")} error={f.fieldError("slug")} />
       <div className="flex flex-col gap-1">
-        <label htmlFor="source-kind" className="text-sm font-medium text-gray-900">{sourcesCopy.kindLabel}</label>
-        <select id="source-kind" name="kind" defaultValue="qr" className="min-h-11 rounded-lg border border-gray-400 bg-white px-3 text-gray-900">
+        <label htmlFor="source-kind" className="text-sm font-medium text-fg">{sourcesCopy.kindLabel}</label>
+        <select id="source-kind" name="kind" defaultValue="qr" className="min-h-11 rounded-xl border border-line-strong bg-surface px-3 text-fg">
           {(Object.keys(sourcesCopy.kinds) as (keyof typeof sourcesCopy.kinds)[]).map((k) => (
             <option key={k} value={k}>{sourcesCopy.kinds[k]}</option>
           ))}

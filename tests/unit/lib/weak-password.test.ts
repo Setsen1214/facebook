@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 import { meetsPasswordRules } from "@/lib/password-strength";
 import { weakPasswordMessage } from "@/lib/weak-password";
 

@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { LockedAction } from "@/components/features/verification/LockedAction";
 import { useImageUploads } from "@/hooks/useImageUploads";
 import { useViewer } from "@/hooks/useViewer";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import { createPost } from "@/server/actions/posts.actions";
 import { POST_BODY_MAX, POST_IMAGES_MAX, POST_KINDS } from "@/server/validators/posts.schema";
 import type { Post, PostKind } from "@/types/post";
@@ -36,8 +37,9 @@ export function PostComposer({ onCreated }: { onCreated: (post: Post) => void })
   }
 
   return (
-    <section aria-label={feedCopy.composerLabel} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+    <section aria-label={feedCopy.composerLabel} className="flex gap-3 border-b border-line px-4 py-4">
+      <Avatar name={me.displayName || "?"} src={me.avatarUrl} className="max-sm:hidden" />
+      <form className="flex min-w-0 flex-1 flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
         <Textarea
           label={feedCopy.composerLabel}
           hideLabel
@@ -47,12 +49,13 @@ export function PostComposer({ onCreated }: { onCreated: (post: Post) => void })
           counter={{ value: body.length, max: POST_BODY_MAX }}
           error={error ?? undefined}
           disabled={!me.canCreate}
+          className="min-h-24 resize-none border-transparent bg-surface-2 text-[17px] focus-visible:bg-surface"
         />
         {me.canCreate && <ImagePicker images={uploads.images} max={POST_IMAGES_MAX} onAdd={uploads.add} onRemove={uploads.remove} />}
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <label className="flex flex-col gap-1 text-sm font-medium text-gray-900">
-            {feedCopy.postKind}
-            <select value={kind} onChange={(e) => setKind(e.target.value as PostKind)} disabled={!me.canCreate} className="min-h-11 rounded-lg border border-gray-500 bg-white px-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label className="flex items-center gap-2 text-sm font-medium text-fg-muted">
+            <span className="max-sm:sr-only">{feedCopy.postKind}</span>
+            <select value={kind} onChange={(e) => setKind(e.target.value as PostKind)} disabled={!me.canCreate} className="min-h-11 rounded-full border border-line-strong/60 bg-surface px-3 text-sm">
               {POST_KINDS.map((k) => <option key={k} value={k}>{feedCopy.kinds[k]}</option>)}
             </select>
           </label>

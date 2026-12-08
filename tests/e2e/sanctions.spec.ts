@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { authFields } from "@/lib/i18n/mn/auth";
-import { errorMessages } from "@/lib/i18n/mn/errors";
-import { settingsCopy } from "@/lib/i18n/mn/settings";
+import { authFields } from "@/lib/i18n/copy/auth";
+import { errorMessages } from "@/lib/i18n/copy/errors";
+import { settingsCopy } from "@/lib/i18n/copy/settings";
 import { admin } from "../rls/harness/admin";
 import { loginAs } from "./helpers/forms";
 import { createUser, E2E_PASSWORD, fakeIp } from "./helpers/users";

@@ -1,0 +1,20 @@
+// English copy; mirrors locales/mn/admin-outlets.ts (same keys).
+export const adminOutletsCopy = {
+  title: "Outlet applications",
+  caption: "Pending applications, oldest first. A reason is required to reject or suspend.",
+  pending: "Pending",
+  approved: "Verified outlets",
+  empty: "No pending applications.",
+  approvedEmpty: "No verified outlets.",
+  waiting: "Waiting: {age}",
+  cert: "Certificate",
+  certOpen: "Open certificate (10 minutes)",
+  certMissing: "Certificate not found.",
+  own: "This is your own application, so you can't decide it.",
+  decision: "Decision",
+  approve: "Approve",
+  reject: "Reject",
+  suspend: "Suspend",
+  reason: "Reason",
+  submit: "Save decision",
+} as const;

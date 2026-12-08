@@ -1,9 +1,9 @@
-import { common } from "@/lib/i18n/mn/common";
+import { common } from "@/lib/i18n/copy/common";
 import { cn } from "@/lib/utils";
 
 /** One grey placeholder block. Decorative: hidden from screen readers. */
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden="true" className={cn("animate-pulse rounded-md bg-gray-200", className)} />;
+  return <div aria-hidden="true" className={cn("animate-pulse rounded-lg bg-surface-2 motion-reduce:animate-none", className)} />;
 }
 
 /** A list of placeholder rows with one announced loading label. */

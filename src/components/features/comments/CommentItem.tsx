@@ -10,7 +10,7 @@ import { ReportDialog } from "@/components/features/feed/ReportDialog";
 import { useToggleLike } from "@/hooks/useToggleLike";
 import { useViewer } from "@/hooks/useViewer";
 import { formatRelative, t } from "@/lib/i18n/format";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import { deleteComment } from "@/server/actions/posts-comments.actions";
 import type { Comment, CommentThread } from "@/types/comment";
 import { CommentForm } from "./CommentForm";
@@ -34,7 +34,7 @@ export function CommentItem({ comment, onRemoved, onReply }: Props) {
     <div data-testid="comment" className="flex gap-2">
       <Avatar name={comment.author.displayName} src={comment.author.avatarUrl} size="sm" />
       <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-1 rounded-lg bg-gray-100 px-3 py-2">
+        <div className="flex items-start justify-between gap-1 rounded-lg bg-surface-2 px-3 py-2">
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-sm font-semibold">
               <Link href={`/u/${comment.author.handle}`} className="hover:underline">{comment.author.displayName}</Link>
@@ -42,12 +42,12 @@ export function CommentItem({ comment, onRemoved, onReply }: Props) {
             </p>
             <PostBody text={comment.body} className="text-sm" />
             {comment.status !== "visible" && (
-              <p role="note" className="mt-1 rounded bg-amber-100 p-1.5 text-xs text-amber-950">{feedCopy.moderated} {comment.moderationReason ?? ""}</p>
+              <p role="note" className="mt-1 rounded bg-warning-soft p-1.5 text-xs text-warning-fg">{feedCopy.moderated} {comment.moderationReason ?? ""}</p>
             )}
           </div>
           <ActionMenu label={feedCopy.moreMenu} items={items} />
         </div>
-        <p className="flex flex-wrap items-center gap-1 text-xs text-gray-700">
+        <p className="flex flex-wrap items-center gap-1 text-xs text-fg-muted">
           <time dateTime={comment.createdAt}>{formatRelative(comment.createdAt)}</time>
           <button type="button" aria-pressed={like.liked} onClick={() => void like.toggle()} className="min-h-11 px-2 font-medium hover:underline">
             {feedCopy.like} {like.count > 0 && like.count}
@@ -56,12 +56,12 @@ export function CommentItem({ comment, onRemoved, onReply }: Props) {
             <button type="button" aria-expanded={replying} onClick={() => setReplying((v) => !v)} className="min-h-11 px-2 font-medium hover:underline">{feedCopy.reply}</button>
           )}
         </p>
-        {like.error && <p role="alert" className="text-xs text-red-700">{like.error}</p>}
+        {like.error && <p role="alert" className="text-xs text-danger">{like.error}</p>}
         {thread && (
-          <div className="mt-1 flex flex-col gap-2 border-l-2 border-gray-200 pl-3">
+          <div className="mt-1 flex flex-col gap-2 border-l-2 border-line pl-3">
             {allReplies ? <ReplyList postId={comment.postId} parentId={comment.id} /> : thread.replies.map((r) => <CommentItem key={r.id} comment={r} onRemoved={onRemoved} />)}
             {thread.hasMoreReplies && !allReplies && (
-              <button type="button" onClick={() => setAllReplies(true)} className="min-h-11 self-start text-sm font-medium text-blue-800 hover:underline">{feedCopy.moreReplies}</button>
+              <button type="button" onClick={() => setAllReplies(true)} className="min-h-11 self-start text-sm font-medium text-link hover:underline">{feedCopy.moreReplies}</button>
             )}
             {replying && onReply && (
               <CommentForm postId={comment.postId} parentId={comment.id} autoFocus label={t(feedCopy.replyTo, { name: comment.author.displayName })}

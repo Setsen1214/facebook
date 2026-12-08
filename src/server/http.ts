@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { errorMessage } from "@/lib/i18n/mn/errors";
+import { errorMessage } from "@/lib/i18n/copy/errors";
 import type { ApiResult, ErrorCode, FieldErrors } from "@/types/api";
 
 /** HTTP status for each error code (route handlers only; actions return the object). */

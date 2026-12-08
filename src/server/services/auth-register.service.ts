@@ -2,7 +2,7 @@ import "server-only";
 import { getEnv } from "@/config/env";
 import { CONSENT_VERSIONS } from "@/config/consent-versions";
 import { ageBracket, ageFromBirthdate } from "@/lib/age";
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 import { logger } from "@/lib/logger";
 import { weakPasswordMessage } from "@/lib/weak-password";
 import { getServerClient } from "@/server/db/server-client";

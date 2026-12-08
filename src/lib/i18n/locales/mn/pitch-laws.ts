@@ -5,7 +5,7 @@ export type PitchLaw = { law: string; year: string; provision: string; effect: s
 
 export const pitchLawsCopy = {
   support: {
-    heading: "Mongolian law that works for us",
+    heading: "Allies in Mongolian law",
     lead: "Several recent laws ask for exactly what the product already does.",
     effectLabel: "For us:",
     items: [
@@ -30,7 +30,7 @@ export const pitchLawsCopy = {
     ] satisfies readonly PitchLaw[],
   },
   risk: {
-    heading: "Mongolian law that constrains us",
+    heading: "Terrain we must cross: law that constrains us",
     lead: "Each item below changes how we build or launch.",
     effectLabel: "So we:",
     items: [

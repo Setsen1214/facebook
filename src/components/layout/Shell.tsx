@@ -13,7 +13,7 @@ export type ShellProps = {
 // App frame (the offline banner is in the root layout): header, sidebar (desktop) or bottom tabs (mobile), main.
 export function Shell({ nav, headerActions, children }: ShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <Header actions={headerActions} />
       <div className="mx-auto flex w-full max-w-5xl flex-1 gap-6 px-4 py-4">
         <Sidebar items={nav} />

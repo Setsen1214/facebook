@@ -1,6 +1,6 @@
 import "server-only";
-import { invitesCopy } from "@/lib/i18n/mn/invites";
-import { statsCopy } from "@/lib/i18n/mn/stats";
+import { invitesCopy } from "@/lib/i18n/copy/invites";
+import { statsCopy } from "@/lib/i18n/copy/stats";
 import { getServerClient } from "@/server/db/server-client";
 import { ok } from "@/server/http";
 import type { ApiResult } from "@/types/api";

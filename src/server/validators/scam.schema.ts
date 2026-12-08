@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { scamCopy } from "@/lib/i18n/mn/scam";
+import { scamCopy } from "@/lib/i18n/copy/scam";
 import { normalizePhone } from "@/lib/phone";
 import { handleFromProfileUrl, normalizeHandle } from "@/lib/scam-query";
 
@@ -10,22 +10,22 @@ export const SCAM_TYPES = ["fake_listing", "non_delivery", "fake_payment", "impe
 export const SUBJECT_KINDS = ["username", "phone", "profile"] as const;
 const EVIDENCE = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/;
 
-const id = z.uuid({ message: m.idInvalid });
-const reason = z.string({ message: m.reasonRequired }).trim().min(1, { message: m.reasonRequired }).max(500, { message: m.reasonRequired });
+const id = z.uuid({ error: () => m.idInvalid });
+const reason = z.string({ error: () => m.reasonRequired }).trim().min(1, { error: () => m.reasonRequired }).max(500, { error: () => m.reasonRequired });
 const jsonArray = (v: unknown) => {
   if (typeof v !== "string") return v;
   try { return JSON.parse(v); } catch { return v; }
 };
-const checked = z.preprocess((v) => v === true || v === "true" || v === "on", z.literal(true, { message: m.consentRequired }));
+const checked = z.preprocess((v) => v === true || v === "true" || v === "on", z.literal(true, { error: () => m.consentRequired }));
 
 export const submitScamReportSchema = z.object({
   reportId: id,
-  subjectKind: z.enum(SUBJECT_KINDS, { message: m.subjectInvalid }),
-  subject: z.string({ message: m.subjectInvalid }).trim().min(1, { message: m.subjectInvalid }).max(200, { message: m.subjectInvalid }),
-  scamType: z.enum(SCAM_TYPES, { message: m.typeInvalid }),
-  description: z.string({ message: m.descriptionInvalid }).trim().min(20, { message: m.descriptionInvalid }).max(2000, { message: m.descriptionInvalid }),
-  evidencePaths: z.preprocess(jsonArray, z.array(z.string().regex(EVIDENCE, { message: m.evidenceRequired }), { message: m.evidenceRequired })
-    .min(1, { message: m.evidenceRequired }).max(5, { message: m.evidenceRequired })),
+  subjectKind: z.enum(SUBJECT_KINDS, { error: () => m.subjectInvalid }),
+  subject: z.string({ error: () => m.subjectInvalid }).trim().min(1, { error: () => m.subjectInvalid }).max(200, { error: () => m.subjectInvalid }),
+  scamType: z.enum(SCAM_TYPES, { error: () => m.typeInvalid }),
+  description: z.string({ error: () => m.descriptionInvalid }).trim().min(20, { error: () => m.descriptionInvalid }).max(2000, { error: () => m.descriptionInvalid }),
+  evidencePaths: z.preprocess(jsonArray, z.array(z.string().regex(EVIDENCE, { error: () => m.evidenceRequired }), { error: () => m.evidenceRequired })
+    .min(1, { error: () => m.evidenceRequired }).max(5, { error: () => m.evidenceRequired })),
   consent: checked,
 }).transform((v, ctx) => {
   if (v.evidencePaths.some((p) => !p.startsWith(`${v.reportId}/`)) || new Set(v.evidencePaths).size !== v.evidencePaths.length) {
@@ -43,8 +43,8 @@ export const submitScamReportSchema = z.object({
 
 export const respondScamSchema = z.object({
   reportId: id,
-  kind: z.enum(["response", "appeal"], { message: m.bodyInvalid }),
-  body: z.string({ message: m.bodyInvalid }).trim().min(10, { message: m.bodyInvalid }).max(2000, { message: m.bodyInvalid }),
+  kind: z.enum(["response", "appeal"], { error: () => m.bodyInvalid }),
+  body: z.string({ error: () => m.bodyInvalid }).trim().min(10, { error: () => m.bodyInvalid }).max(2000, { error: () => m.bodyInvalid }),
 });
 
 export const decideScamReportSchema = z.object({ id, decision: z.enum(["uphold", "dismiss"]), reason });
@@ -52,7 +52,7 @@ export const decideScamResponseSchema = z.object({ id, decision: z.enum(["accept
 
 /** GET /api/scam-check?q= */
 export const scamCheckQuerySchema = z.object({
-  q: z.string({ message: m.queryInvalid }).trim().min(3, { message: m.queryInvalid }).max(200, { message: m.queryInvalid }),
+  q: z.string({ error: () => m.queryInvalid }).trim().min(3, { error: () => m.queryInvalid }).max(200, { error: () => m.queryInvalid }),
 });
 
 export type SubmitScamReportInput = z.infer<typeof submitScamReportSchema>;

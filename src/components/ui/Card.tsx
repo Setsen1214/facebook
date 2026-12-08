@@ -8,10 +8,10 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
 
 export function Card({ title, footer, className, children, ...rest }: CardProps) {
   return (
-    <section className={cn("rounded-xl border border-gray-200 bg-white p-4 shadow-sm", className)} {...rest}>
-      {title && <h2 className="mb-2 text-lg font-semibold text-gray-900">{title}</h2>}
-      <div className="text-gray-900">{children}</div>
-      {footer && <div className="mt-3 border-t border-gray-200 pt-3">{footer}</div>}
+    <section className={cn("rounded-2xl border border-line bg-surface p-5", className)} {...rest}>
+      {title && <h2 className="mb-3 text-base font-semibold tracking-tight text-fg">{title}</h2>}
+      <div className="text-fg">{children}</div>
+      {footer && <div className="mt-4 border-t border-line pt-4">{footer}</div>}
     </section>
   );
 }

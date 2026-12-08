@@ -1,5 +1,5 @@
 import { LockedAction } from "@/components/features/verification/LockedAction";
-import { newsNotesCopy as m } from "@/lib/i18n/mn/news-notes";
+import { newsNotesCopy as m } from "@/lib/i18n/copy/news-notes";
 import type { ArticleNotes } from "@/types/news";
 import { NoteForm } from "./NoteForm";
 import { NoteItem } from "./NoteItem";
@@ -10,31 +10,31 @@ import { NoteItem } from "./NoteItem";
 export function NotesSection({ articleId, notes }: { articleId: string; notes: ArticleNotes }) {
   const rater = notes.viewerVerified;
   return (
-    <section aria-labelledby="notes-heading" className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
-      <h2 id="notes-heading" className="text-lg font-semibold text-gray-900">{m.title}</h2>
-      <p className="text-sm text-gray-700">{m.intro}</p>
+    <section aria-labelledby="notes-heading" className="flex flex-col gap-3 rounded-2xl border border-line bg-canvas p-4">
+      <h2 id="notes-heading" className="text-lg font-semibold text-fg">{m.title}</h2>
+      <p className="text-sm text-fg-muted">{m.intro}</p>
       {notes.shown.length === 0 ? (
-        <p className="text-gray-900">{m.none}</p>
+        <p className="text-fg">{m.none}</p>
       ) : (
         <ul className="flex flex-col gap-2">{notes.shown.map((n) => <NoteItem key={n.id} note={n} canRate={rater} />)}</ul>
       )}
       {notes.mine && notes.mine.bridge !== "shown" && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-semibold text-gray-900">{m.yours}</h3>
-          <p className="text-sm text-gray-700">{m.yoursPending}</p>
+          <h3 className="font-semibold text-fg">{m.yours}</h3>
+          <p className="text-sm text-fg-muted">{m.yoursPending}</p>
           <ul><NoteItem note={notes.mine} canRate={false} /></ul>
         </div>
       )}
       {notes.needsRating.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-semibold text-gray-900">{m.needsMoreTitle}</h3>
-          <p className="text-sm text-gray-700">{m.needsMoreHint}</p>
+          <h3 className="font-semibold text-fg">{m.needsMoreTitle}</h3>
+          <p className="text-sm text-fg-muted">{m.needsMoreHint}</p>
           <ul className="flex flex-col gap-2">{notes.needsRating.map((n) => <NoteItem key={n.id} note={n} canRate />)}</ul>
         </div>
       )}
       {notes.canAdd && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-semibold text-gray-900">{m.add}</h3>
+          <h3 className="font-semibold text-fg">{m.add}</h3>
           <NoteForm articleId={articleId} />
         </div>
       )}

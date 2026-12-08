@@ -1,5 +1,5 @@
-import { pitchCopy } from "@/lib/i18n/mn/pitch";
-import { pitchLawsCopy } from "@/lib/i18n/mn/pitch-laws";
+import { pitchCopy } from "@/lib/i18n/copy/pitch";
+import { pitchLawsCopy } from "@/lib/i18n/copy/pitch-laws";
 import { stagger } from "./nav";
 import l from "./laws.module.css";
 import s from "./pitch.module.css";
@@ -8,7 +8,7 @@ type Props = { kind: "support" | "risk" };
 
 const MARK = { support: "✓", risk: "!" } as const;
 
-/** Ledger of laws: a jade tick for support, a cinnabar mark for risk. */
+/** Ledger of laws: a gold tick for support, a red mark for risk. */
 export function LawsSlide({ kind }: Props) {
   const c = pitchLawsCopy[kind];
   return (

@@ -1,0 +1,23 @@
+// English copy; mirrors locales/mn/teen-forms.ts (same keys).
+export const teenForms = {
+  emailInvalid: "Enter a valid email address.",
+  tokenInvalid: "Invalid link.",
+  attestRequired: "Confirm the child's birthdate.",
+  consentRequired: "Give guardian consent.",
+  idInvalid: "Invalid selection.",
+  displayName: "Name must be 1-50 characters.",
+  hobby: "Each interest must be 1-40 characters.",
+  hobbiesMax: "Add up to 10 interests.",
+  handleCode: "Friend code must be 8 characters.",
+  groupName: "Group name must be 3-60 characters.",
+  groupKind: "Choose a group type.",
+  description: "Description must be 500 characters or fewer.",
+  postBody: "Post must be 1-2000 characters.",
+  postKind: "Choose a post type.",
+  imagesMax: "Add up to 4 images.",
+  imagePath: "Invalid image.",
+  commentBody: "Comment must be 1-1000 characters.",
+  messageBody: "Message must be 1-2000 characters.",
+  reason: "Enter a reason (up to 500 characters).",
+  decision: "Choose a decision.",
+} as const;

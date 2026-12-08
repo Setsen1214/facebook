@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { adminCopy } from "@/lib/i18n/mn/admin";
-import { categoriesCopy as cc } from "@/lib/i18n/mn/admin-content";
+import { adminCopy } from "@/lib/i18n/copy/admin";
+import { categoriesCopy as cc } from "@/lib/i18n/copy/admin-content";
 import { admin } from "../rls/harness/admin";
 import { audited } from "./helpers/admin";
 import { axeViolations, mainUser, signIn } from "./helpers/social";

@@ -3,7 +3,7 @@
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { useApiList } from "@/hooks/useApiList";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import type { CommentThread } from "@/types/comment";
 import { CommentForm } from "./CommentForm";
 import { CommentItem } from "./CommentItem";

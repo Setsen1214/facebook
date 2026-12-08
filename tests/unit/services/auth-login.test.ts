@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 
 vi.mock("server-only", () => ({}));
 const peekLimit = vi.fn();

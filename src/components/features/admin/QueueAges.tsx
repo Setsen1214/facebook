@@ -1,5 +1,5 @@
 import { t } from "@/lib/i18n/format";
-import { adminReportsCopy, dashboardCopy as m } from "@/lib/i18n/mn/admin-content";
+import { adminReportsCopy, dashboardCopy as m } from "@/lib/i18n/copy/admin-content";
 import { ageParts, isOverdue, VERIFICATION_SLA_HOURS } from "@/lib/sla";
 import type { AdminMetrics } from "@/types/admin";
 
@@ -23,10 +23,10 @@ export function QueueAges({ queues, now = new Date() }: { queues: AdminMetrics["
       {rows.map((r) => {
         const late = r.since !== null && r.sla !== null && isOverdue(r.since, now, r.sla);
         return (
-          <li key={r.key} data-testid={`queue-${r.key}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900">
+          <li key={r.key} data-testid={`queue-${r.key}`} className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface p-3 text-sm text-fg">
             <span className="font-medium">{r.label}</span>
-            <span className="text-gray-700">{r.since ? age(r.since, now) : m.queueEmpty}</span>
-            {late && <span className="rounded bg-amber-200 px-1.5 py-0.5 text-xs font-semibold text-amber-950">{m.breached}</span>}
+            <span className="text-fg-muted">{r.since ? age(r.since, now) : m.queueEmpty}</span>
+            {late && <span className="rounded bg-warning-soft px-1.5 py-0.5 text-xs font-semibold text-warning-fg">{m.breached}</span>}
           </li>
         );
       })}

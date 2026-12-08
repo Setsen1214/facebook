@@ -1,8 +1,9 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import type { ReactNode } from "react";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
-import { listsCopy } from "@/lib/i18n/mn/lists";
+import { listsCopy } from "@/lib/i18n/copy/lists";
 import { Button } from "./Button";
 
 // Touch pull-to-refresh around a list (AC-M2-12) plus a refresh button as the fallback for
@@ -16,11 +17,11 @@ export function PullToRefresh({ onRefresh, busy = false, children }: PullToRefre
   return (
     <div {...handlers} data-testid="pull-to-refresh" className="touch-pan-y">
       <div className="flex items-center justify-between gap-2">
-        <p role="status" aria-live="polite" className="text-sm text-gray-700" style={{ minHeight: pull ? pull / 2 : undefined }}>
+        <p role="status" aria-live="polite" className="text-sm text-fg-muted" style={{ minHeight: pull ? pull / 2 : undefined }}>
           {hint}
         </p>
         <Button variant="ghost" size="sm" onClick={() => void onRefresh()} loading={active}>
-          <span aria-hidden="true">↻</span>
+          <Icon name="refresh" size={16} />
           {listsCopy.refresh}
         </Button>
       </div>

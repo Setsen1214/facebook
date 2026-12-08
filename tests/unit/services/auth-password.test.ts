@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/config/env", () => ({ getEnv: () => ({ SITE_URL: "http://localhost:3100" }) }));

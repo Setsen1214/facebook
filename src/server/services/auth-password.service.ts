@@ -1,6 +1,6 @@
 import "server-only";
 import { getEnv } from "@/config/env";
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 import { logger } from "@/lib/logger";
 import { type AuthErrorLike, weakPasswordMessage } from "@/lib/weak-password";
 import { getPasswordCheckClient, getServerClient } from "@/server/db/server-client";

@@ -6,8 +6,8 @@ import { FormAlert } from "@/components/features/auth/FormAlert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useActionForm } from "@/hooks/useActionForm";
-import { verificationCopy } from "@/lib/i18n/mn/verification";
-import { reviewCopy as t } from "@/lib/i18n/mn/verification-admin";
+import { verificationCopy } from "@/lib/i18n/copy/verification";
+import { reviewCopy as t } from "@/lib/i18n/copy/verification-admin";
 import { decideVerification } from "@/server/actions/verification.actions";
 
 // Approve (with the register number, hashed on the server) or reject with a reason code
@@ -23,10 +23,10 @@ export function DecisionForm({ requestId }: { requestId: string }) {
       <input type="hidden" name="requestId" value={requestId} />
       <FormAlert message={f.formError} />
       <fieldset className="flex flex-wrap gap-4">
-        <legend className="mb-1 text-sm font-medium text-gray-900">{t.decision}</legend>
+        <legend className="mb-1 text-sm font-medium text-fg">{t.decision}</legend>
         {(["approve", "reject"] as const).map((d) => (
-          <label key={d} className="flex min-h-11 items-center gap-2 text-gray-900">
-            <input type="radio" name="decision" value={d} checked={decision === d} onChange={() => setDecision(d)} className="size-5 accent-blue-700" />
+          <label key={d} className="flex min-h-11 items-center gap-2 text-fg">
+            <input type="radio" name="decision" value={d} checked={decision === d} onChange={() => setDecision(d)} className="size-5 accent-primary" />
             {d === "approve" ? t.approve : t.reject}
           </label>
         ))}
@@ -37,13 +37,13 @@ export function DecisionForm({ requestId }: { requestId: string }) {
       ) : (
         <>
           <div className="flex flex-col gap-1">
-            <label htmlFor="reason-code" className="text-sm font-medium text-gray-900">{t.reasonCode}</label>
+            <label htmlFor="reason-code" className="text-sm font-medium text-fg">{t.reasonCode}</label>
             <select id="reason-code" name="reasonCode" defaultValue="" aria-describedby="reason-code-error"
-              className="min-h-11 rounded-lg border border-gray-500 bg-white px-3 text-gray-900">
+              className="min-h-11 rounded-xl border border-line-strong bg-surface px-3 text-fg">
               <option value="" disabled>—</option>
               {REASONS.map((r) => <option key={r} value={r}>{verificationCopy.reasons[r]}</option>)}
             </select>
-            <p id="reason-code-error" aria-live="polite" className="text-sm text-red-700">{f.fieldError("reasonCode") ?? ""}</p>
+            <p id="reason-code-error" aria-live="polite" className="text-sm text-danger">{f.fieldError("reasonCode") ?? ""}</p>
           </div>
           <Input label={t.reasonNote} name="reasonNote" maxLength={500} error={f.fieldError("reasonNote")} />
         </>

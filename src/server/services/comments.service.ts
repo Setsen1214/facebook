@@ -1,6 +1,6 @@
 import "server-only";
 import { toPage, type Cursor } from "@/lib/cursor";
-import { feedCopy as m } from "@/lib/i18n/mn/feed";
+import { feedCopy as m } from "@/lib/i18n/copy/feed";
 import { authorOf, fetchAuthors } from "@/server/db/queries/authors";
 import * as q from "@/server/db/queries/comments";
 import { selectLikedIds } from "@/server/db/queries/posts";

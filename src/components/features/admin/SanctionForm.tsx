@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { useActionForm } from "@/hooks/useActionForm";
-import { adminUsersCopy as m } from "@/lib/i18n/mn/admin-users";
+import { adminUsersCopy as m } from "@/lib/i18n/copy/admin-users";
 import { sanctionUser } from "@/server/actions/admin-users.actions";
 import { SANCTION_REASON_CODES } from "@/server/validators/admin-users.schema";
 
@@ -22,15 +22,15 @@ export function SanctionForm({ userId, onDone }: { userId: string; onDone: () =>
       <fieldset className="flex flex-wrap gap-4">
         <legend className="sr-only">{m.sanctionSection}</legend>
         {(["suspend", "ban"] as const).map((k) => (
-          <label key={k} className="flex min-h-11 items-center gap-2 text-gray-900">
-            <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="size-5 accent-blue-700" />
+          <label key={k} className="flex min-h-11 items-center gap-2 text-fg">
+            <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="size-5 accent-primary" />
             {m.kinds[k]}
           </label>
         ))}
       </fieldset>
       <div className="flex flex-col gap-1">
-        <label htmlFor="reason-code" className="text-sm font-medium text-gray-900">{m.reasonCode}</label>
-        <select id="reason-code" name="reasonCode" defaultValue="other" className="min-h-11 rounded-lg border border-gray-500 bg-white px-3 text-gray-900">
+        <label htmlFor="reason-code" className="text-sm font-medium text-fg">{m.reasonCode}</label>
+        <select id="reason-code" name="reasonCode" defaultValue="other" className="min-h-11 rounded-xl border border-line-strong bg-surface px-3 text-fg">
           {SANCTION_REASON_CODES.map((c) => <option key={c} value={c}>{m.reasonCodes[c]}</option>)}
         </select>
       </div>

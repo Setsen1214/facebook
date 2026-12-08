@@ -1,5 +1,5 @@
 import "server-only";
-import { adminUsersCopy as m } from "@/lib/i18n/mn/admin-users";
+import { adminUsersCopy as m } from "@/lib/i18n/copy/admin-users";
 import { insertSanction, liftSanctions, upsertRole } from "@/server/db/queries/admin-users";
 import { getServerClient } from "@/server/db/server-client";
 import { getServiceClient } from "@/server/db/service-client";

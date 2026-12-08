@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/Input";
 import { t } from "@/lib/i18n/format";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
 import { formatMnt } from "@/lib/money";
 
 // Whole-tugrik price field (AC-M3-02). The user may type "12 500" or "12,500"; the

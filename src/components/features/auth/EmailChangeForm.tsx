@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
-import { settingsCopy } from "@/lib/i18n/mn/settings";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
+import { settingsCopy } from "@/lib/i18n/copy/settings";
 import { changeEmail } from "@/server/actions/auth-password.actions";
 import { FormAlert } from "./FormAlert";
 

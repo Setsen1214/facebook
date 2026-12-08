@@ -1,4 +1,5 @@
 import { LOCALE, TIMEZONE } from "@/lib/constants";
+import { currentLocale } from "./localize";
 
 /** Replaces {name} placeholders. Unknown placeholders stay as they are. */
 export function t(template: string, vars: Record<string, string | number> = {}): string {
@@ -31,13 +32,19 @@ export function formatDateTime(date: Date | string): string {
   return `${formatDate(d)} ${time}`;
 }
 
-/** Short relative time in Mongolian: "саяхан", "5 минутын өмнө", "2 цагийн өмнө", "3 өдрийн өмнө". */
+const RELATIVE = {
+  mn: { now: "саяхан", min: (n: number) => `${n} минутын өмнө`, hour: (n: number) => `${n} цагийн өмнө`, day: (n: number) => `${n} өдрийн өмнө` },
+  en: { now: "just now", min: (n: number) => `${n}m ago`, hour: (n: number) => `${n}h ago`, day: (n: number) => `${n}d ago` },
+} as const;
+
+/** Short relative time in the active locale: "саяхан" / "just now", "5 минутын өмнө" / "5m ago", ... */
 export function formatRelative(date: Date | string, now: Date = new Date()): string {
   const d = typeof date === "string" ? new Date(date) : date;
+  const r = RELATIVE[currentLocale()];
   const sec = Math.max(0, Math.floor((now.getTime() - d.getTime()) / 1000));
-  if (sec < 60) return "саяхан";
-  if (sec < 3600) return `${Math.floor(sec / 60)} минутын өмнө`;
-  if (sec < 86400) return `${Math.floor(sec / 3600)} цагийн өмнө`;
-  if (sec < 7 * 86400) return `${Math.floor(sec / 86400)} өдрийн өмнө`;
+  if (sec < 60) return r.now;
+  if (sec < 3600) return r.min(Math.floor(sec / 60));
+  if (sec < 86400) return r.hour(Math.floor(sec / 3600));
+  if (sec < 7 * 86400) return r.day(Math.floor(sec / 86400));
   return formatDate(d);
 }

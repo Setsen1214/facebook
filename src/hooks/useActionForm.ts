@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { authCopy } from "@/lib/i18n/mn/auth";
+import { authCopy } from "@/lib/i18n/copy/auth";
 import type { ApiResult } from "@/types/api";
 
 // Wraps a Server Action (thin adapter returning ApiResult) for a <form action={...}>.

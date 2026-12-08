@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { feedCopy as m } from "@/lib/i18n/mn/feed";
+import { feedCopy as m } from "@/lib/i18n/copy/feed";
 import { createCommentSchema, toggleLikeSchema } from "@/server/validators/comments.schema";
 import { createPostSchema, editPostSchema } from "@/server/validators/posts.schema";
 import { userTargetSchema } from "@/server/validators/social.schema";

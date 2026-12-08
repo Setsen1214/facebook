@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { listsCopy } from "@/lib/i18n/mn/lists";
+import { listsCopy } from "@/lib/i18n/copy/lists";
 import { emptyList, listReducer } from "@/lib/list-state";
 import type { ApiResult } from "@/types/api";
 import type { Page } from "@/types/post";

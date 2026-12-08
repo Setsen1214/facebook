@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { feedCopy as m } from "@/lib/i18n/mn/feed";
+import { feedCopy as m } from "@/lib/i18n/copy/feed";
 import { detectImageKind, type ImageKind } from "@/lib/magic-bytes";
 
 // uploadImage (spec features M2, AC-M2-04, AC-M1-31): one image per call. Checked on the
@@ -20,18 +20,18 @@ export type UploadInput = { kind: UploadKind; bytes: Uint8Array; imageKind: Imag
 
 export const uploadSchema = z
   .object({
-    kind: z.enum(UPLOAD_KINDS, { message: m.imageInvalid }),
-    conversationId: z.uuid({ message: m.idInvalid }).optional(),
-    reportId: z.uuid({ message: m.idInvalid }).optional(),
-    outletId: z.uuid({ message: m.idInvalid }).optional(),
+    kind: z.enum(UPLOAD_KINDS, { error: () => m.imageInvalid }),
+    conversationId: z.uuid({ error: () => m.idInvalid }).optional(),
+    reportId: z.uuid({ error: () => m.idInvalid }).optional(),
+    outletId: z.uuid({ error: () => m.idInvalid }).optional(),
     file: z
-      .instanceof(Blob, { message: m.imageNotImage })
-      .refine((f) => (UPLOAD_MIME as readonly string[]).includes(f.type), { message: m.imageNotImage }),
+      .instanceof(Blob, { error: () => m.imageNotImage })
+      .refine((f) => (UPLOAD_MIME as readonly string[]).includes(f.type), { error: () => m.imageNotImage }),
   })
-  .refine((v) => v.kind !== "dm" || v.conversationId, { message: m.idInvalid, path: ["conversationId"] })
-  .refine((v) => v.kind !== "scam_evidence" || v.reportId, { message: m.idInvalid, path: ["reportId"] })
-  .refine((v) => v.kind !== "outlet_cert" || v.outletId, { message: m.idInvalid, path: ["outletId"] })
-  .refine((v) => v.file.size > 0 && v.file.size <= UPLOAD_MAX_BYTES[v.kind], { message: m.imageTooBig, path: ["file"] })
+  .refine((v) => v.kind !== "dm" || v.conversationId, { error: () => m.idInvalid, path: ["conversationId"] })
+  .refine((v) => v.kind !== "scam_evidence" || v.reportId, { error: () => m.idInvalid, path: ["reportId"] })
+  .refine((v) => v.kind !== "outlet_cert" || v.outletId, { error: () => m.idInvalid, path: ["outletId"] })
+  .refine((v) => v.file.size > 0 && v.file.size <= UPLOAD_MAX_BYTES[v.kind], { error: () => m.imageTooBig, path: ["file"] })
   .transform(async (v, ctx): Promise<UploadInput> => {
     const bytes = new Uint8Array(await v.file.arrayBuffer());
     const imageKind = detectImageKind(bytes);

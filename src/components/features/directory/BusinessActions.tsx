@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ReportDialog } from "@/components/features/feed/ReportDialog";
-import { businessCopy as m } from "@/lib/i18n/mn/profile";
+import { businessCopy as m } from "@/lib/i18n/copy/profile";
 import { openConversation } from "@/server/actions/messages.actions";
 import type { Business } from "@/types/business";
 
@@ -14,7 +14,7 @@ export function BusinessActions({ business, isOwner }: { business: Business; isO
   const router = useRouter();
   const [reporting, setReporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const link = "inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-4 font-medium text-white hover:bg-blue-800";
+  const link = "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-medium text-white hover:bg-primary-hover";
 
   async function message() {
     const res = await openConversation({ userId: business.ownerId });
@@ -32,7 +32,7 @@ export function BusinessActions({ business, isOwner }: { business: Business; isO
         <a href={`tel:${business.contactValue.replace(/[^\d+]/g, "")}`} className={link}>{m.contact}</a>
       )}
       {!isOwner && <Button variant="ghost" onClick={() => setReporting(true)}>{m.report}</Button>}
-      {error && <p role="alert" className="w-full text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-danger">{error}</p>}
       {reporting && <ReportDialog targetType="business" targetId={business.id} onClose={() => setReporting(false)} />}
     </div>
   );

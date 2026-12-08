@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { teenCopy, teenLinkCopy } from "@/lib/i18n/mn/teen";
-import { parentCopy } from "@/lib/i18n/mn/teen-parent";
-import { teenSocialCopy } from "@/lib/i18n/mn/teen-social";
-import { teenErrors } from "@/lib/i18n/mn/teen-errors";
+import { teenCopy, teenLinkCopy } from "@/lib/i18n/copy/teen";
+import { parentCopy } from "@/lib/i18n/copy/teen-parent";
+import { teenSocialCopy } from "@/lib/i18n/copy/teen-social";
+import { teenErrors } from "@/lib/i18n/copy/teen-errors";
 import { field, fillRegister } from "./helpers/forms";
 import { latestAuthLink } from "./helpers/inbucket";
 import { axeViolations, mainUser, signIn } from "./helpers/social";

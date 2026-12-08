@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isFutureDate, parseIsoDate } from "@/lib/age";
-import { authErrors as m } from "@/lib/i18n/mn/auth";
+import { authErrors as m } from "@/lib/i18n/copy/auth";
 import { hasDigit, hasLetter, PASSWORD_MAX, PASSWORD_MIN, passwordBytes } from "@/lib/password-strength";
 import type { FieldErrors } from "@/types/api";
 
@@ -10,46 +10,46 @@ import type { FieldErrors } from "@/types/api";
 const isChecked = (v: unknown) => v === true || v === "on" || v === "true";
 
 /** Required checkbox: must be ticked. */
-export const requiredCheckbox = z.preprocess(isChecked, z.literal(true, { message: m.consentRequired }));
+export const requiredCheckbox = z.preprocess(isChecked, z.literal(true, { error: () => m.consentRequired }));
 /** Optional checkbox: ticked or not. */
 export const optionalCheckbox = z.preprocess(isChecked, z.boolean());
 
 export const emailField = z
-  .string({ message: m.emailInvalid })
+  .string({ error: () => m.emailInvalid })
   .trim()
   .toLowerCase()
-  .max(254, { message: m.emailInvalid })
-  .pipe(z.email({ message: m.emailInvalid }));
+  .max(254, { error: () => m.emailInvalid })
+  .pipe(z.email({ error: () => m.emailInvalid }));
 
 /** A new password: 8+ characters, at most 72 UTF-8 bytes, at least one letter and one number. */
 export const newPasswordField = z
-  .string({ message: m.required })
-  .min(PASSWORD_MIN, { message: m.passwordShort })
-  .refine((v) => passwordBytes(v) <= PASSWORD_MAX, { message: m.passwordLong })
-  .refine(hasLetter, { message: m.passwordLetter })
-  .refine(hasDigit, { message: m.passwordDigit });
+  .string({ error: () => m.required })
+  .min(PASSWORD_MIN, { error: () => m.passwordShort })
+  .refine((v) => passwordBytes(v) <= PASSWORD_MAX, { error: () => m.passwordLong })
+  .refine(hasLetter, { error: () => m.passwordLetter })
+  .refine(hasDigit, { error: () => m.passwordDigit });
 
 /** An existing password (login, re-auth): never reveals the rules. */
-export const currentPasswordField = z.string({ message: m.required }).min(1, { message: m.required }).max(PASSWORD_MAX * 4);
+export const currentPasswordField = z.string({ error: () => m.required }).min(1, { error: () => m.required }).max(PASSWORD_MAX * 4);
 
 /** Real name or pseudonym, 2-40 characters after trimming (AC-X-07). */
 export const displayNameField = z
-  .string({ message: m.displayNameLength })
+  .string({ error: () => m.displayNameLength })
   .trim()
-  .min(2, { message: m.displayNameLength })
-  .max(40, { message: m.displayNameLength });
+  .min(2, { error: () => m.displayNameLength })
+  .max(40, { error: () => m.displayNameLength });
 
 export const birthdateField = z
-  .string({ message: m.birthdateInvalid })
+  .string({ error: () => m.birthdateInvalid })
   .refine((v) => parseIsoDate(v) !== null && !isFutureDate(v) && v >= "1900-01-01", {
-    message: m.birthdateInvalid,
+    error: () => m.birthdateInvalid,
   });
 
 export const registerSchema = z
   .object({
     email: emailField,
     password: newPasswordField,
-    confirmPassword: z.string({ message: m.passwordMismatch }),
+    confirmPassword: z.string({ error: () => m.passwordMismatch }),
     displayName: displayNameField,
     birthdate: birthdateField,
     consents: z.object({
@@ -58,7 +58,7 @@ export const registerSchema = z
       crossBorder: requiredCheckbox,
     }),
   })
-  .refine((v) => v.password === v.confirmPassword, { message: m.passwordMismatch, path: ["confirmPassword"] });
+  .refine((v) => v.password === v.confirmPassword, { error: () => m.passwordMismatch, path: ["confirmPassword"] });
 
 export const loginSchema = z.object({
   email: emailField,

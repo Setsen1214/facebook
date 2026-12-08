@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { common } from "../../src/lib/i18n/mn/common";
-import { systemCopy as m } from "../../src/lib/i18n/mn/system";
+import { common } from "../../src/lib/i18n/copy/common";
+import { systemCopy as m } from "../../src/lib/i18n/copy/system";
 
 // T-M6-08 (AC-M6-04): unknown route shows the Mongolian 404 with a link home; a thrown
 // server error shows the Mongolian 500 without a stack; offline shows the banner, and a

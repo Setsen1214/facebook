@@ -1,11 +1,19 @@
 import { expect, test, type Page } from "@playwright/test";
 import { t } from "@/lib/i18n/format";
-import { notificationsCopy } from "@/lib/i18n/mn/dm";
-import { profileCopy } from "@/lib/i18n/mn/profile";
+import { notificationsCopy } from "@/lib/i18n/copy/dm";
+import { profileCopy } from "@/lib/i18n/copy/profile";
 import { axeViolations, mainUser, secondBrowser, seedPosts, signIn } from "./helpers/social";
 
 // AC-M2-14..17: follow, realtime notification and unread count in another browser,
 // mark all read; mute hides posts silently; block hides both ways; privacy lists.
+
+// Mobile: the header bell's name carries the unread count; desktop: the rail link's description.
+const expectUnread = async (page: Page, n: number) => {
+  const label = t(notificationsCopy.bellLabel, { n });
+  const bell = page.locator('a[href="/notifications"]:visible').first();
+  if (test.info().project.name === "desktop-1280") await expect(bell).toHaveAccessibleDescription(label, { timeout: 3000 });
+  else await expect(bell).toHaveAccessibleName(label, { timeout: 3000 });
+};
 
 const menuAction = async (page: Page, name: string) => {
   await page.getByRole("button", { name: profileCopy.menu }).click();
@@ -26,11 +34,11 @@ test("a follow shows up live as a notification with an unread count", async ({ p
 
   const item = page.getByTestId("notification").filter({ hasText: notificationsCopy.types.follow });
   await expect(item).toBeVisible({ timeout: 3000 });
-  await expect(page.getByRole("link", { name: t(notificationsCopy.bellLabel, { n: 1 }) })).toBeVisible({ timeout: 3000 });
+  await expectUnread(page, 1);
   expect(await axeViolations(page)).toEqual([]);
 
   await page.getByRole("button", { name: notificationsCopy.markAllRead }).click();
-  await expect(page.getByRole("link", { name: t(notificationsCopy.bellLabel, { n: 0 }) })).toBeVisible();
+  await expectUnread(page, 0);
   await expect(item.getByText(notificationsCopy.unread)).toHaveCount(0);
   await other.close();
 });

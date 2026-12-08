@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import { authCopy } from "@/lib/i18n/mn/auth";
-import { deletionCopy } from "@/lib/i18n/mn/settings";
+import { authCopy } from "@/lib/i18n/copy/auth";
+import { deletionCopy } from "@/lib/i18n/copy/settings";
 import { cancelDeletion } from "@/server/actions/auth-account.actions";
 import { logout } from "@/server/actions/auth.actions";
 import { FormAlert } from "./FormAlert";

@@ -1,8 +1,8 @@
 // M3 scam E2E steps (AC-M3-09..14): report through the form, staff decision in the queue,
 // and the public check from a signed-out browser.
 import { expect, type Browser, type Page } from "@playwright/test";
-import { adminScamCopy as a } from "@/lib/i18n/mn/admin-scam";
-import { scamCopy as m } from "@/lib/i18n/mn/scam";
+import { adminScamCopy as a } from "@/lib/i18n/copy/admin-scam";
+import { scamCopy as m } from "@/lib/i18n/copy/scam";
 import { admin } from "../../rls/harness/admin";
 import { fakeIp } from "./users";
 import { photo } from "./verification";

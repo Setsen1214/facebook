@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { verificationCopy as t } from "@/lib/i18n/mn/verification";
-import { reviewCopy as r } from "@/lib/i18n/mn/verification-admin";
+import { verificationCopy as t } from "@/lib/i18n/copy/verification";
+import { reviewCopy as r } from "@/lib/i18n/copy/verification-admin";
 import { admin } from "../rls/harness/admin";
 import { leaksInLogs } from "./helpers/log-capture";
 import { approve, pendingRequestId, randomRegister, reviewer, signedInUser, submitId } from "./helpers/verification";

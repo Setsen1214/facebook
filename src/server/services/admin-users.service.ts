@@ -1,5 +1,6 @@
 import "server-only";
 import { ageOn, todayInUb } from "@/lib/age";
+import { CLOCK_SKEW_SEC } from "@/lib/clock";
 import { toPage, type Cursor } from "@/lib/cursor";
 import { searchUsers as searchRows, selectUser } from "@/server/db/queries/admin-users";
 import { getServerClient } from "@/server/db/server-client";
@@ -25,9 +26,10 @@ export async function searchUsers(q: string, page: PaginationInput): Promise<Api
   return ok(toPage(rows, page.limit, (r): Cursor => ({ ts: r.createdAt, id: r.id })));
 }
 
-/** A sanction is in force when not lifted, started and not ended. */
+/** A sanction is in force when not lifted, started and not ended. The start is stamped by the
+ * database clock, so a just-created sanction counts as started despite a small clock skew. */
 export function activeSanction(list: SanctionView[], now = Date.now()): SanctionView | null {
-  return list.find((s) => !s.liftedAt && Date.parse(s.startsAt) <= now && (!s.endsAt || Date.parse(s.endsAt) > now)) ?? null;
+  return list.find((s) => !s.liftedAt && Date.parse(s.startsAt) <= now + CLOCK_SKEW_SEC * 1000 && (!s.endsAt || Date.parse(s.endsAt) > now)) ?? null;
 }
 
 export async function getUser(id: string): Promise<ApiResult<AdminUserDetail>> {

@@ -72,3 +72,8 @@ export function devPagesEnabled(): boolean {
   const env = getEnv();
   return env.TEST_UI_KIT && new URL(env.SITE_URL).hostname === "localhost";
 }
+
+/** True in the Node.js server runtime (Next sets NEXT_RUNTIME; instrumentation uses it). */
+export function isNodeRuntime(): boolean {
+  return process.env.NEXT_RUNTIME === "nodejs";
+}

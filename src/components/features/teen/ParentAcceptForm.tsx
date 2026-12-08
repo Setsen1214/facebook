@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormAlert } from "@/components/features/auth/FormAlert";
 import { Button } from "@/components/ui/Button";
-import { parentCopy as m } from "@/lib/i18n/mn/teen-parent";
+import { parentCopy as m } from "@/lib/i18n/copy/teen-parent";
 import { respondParentLink } from "@/server/actions/teen.actions";
 
 // Parent acceptance (AC-M5-06, AC-M5-07): accepting needs the birthdate attestation and the
@@ -28,14 +28,14 @@ export function ParentAcceptForm({ token }: { token: string }) {
     if (accept) router.push("/parent");
   }
 
-  const box = "mt-1 size-5 shrink-0 accent-teal-800";
+  const box = "mt-1 size-5 shrink-0 accent-teen";
   return (
     <form onSubmit={(e) => { e.preventDefault(); void respond(true); }} className="flex flex-col gap-3">
-      <label className="flex gap-2 text-gray-900">
+      <label className="flex gap-2 text-fg">
         <input type="checkbox" className={box} checked={attest} onChange={(e) => setAttest(e.target.checked)} required />
         {m.attest}
       </label>
-      <label className="flex gap-2 text-gray-900">
+      <label className="flex gap-2 text-fg">
         <input type="checkbox" className={box} checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
         {m.consent}
       </label>

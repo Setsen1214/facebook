@@ -1,5 +1,5 @@
 import "server-only";
-import { marketCopy } from "@/lib/i18n/mn/market";
+import { marketCopy } from "@/lib/i18n/copy/market";
 import { LISTING_COLUMNS, listingWriteError, toListing, type ListingRow } from "@/server/db/queries/listings";
 import { fail, ok } from "@/server/http";
 import { verifiedViewer, viewer, type Db } from "@/server/services/viewer.service";

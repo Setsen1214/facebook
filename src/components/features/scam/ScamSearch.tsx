@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useScamCheck } from "@/hooks/useScamCheck";
-import { scamCopy as m } from "@/lib/i18n/mn/scam";
+import { scamCopy as m } from "@/lib/i18n/copy/scam";
 import { Disclaimer } from "./Disclaimer";
 import { ScamResults } from "./ScamResults";
 
@@ -23,7 +23,7 @@ export function ScamSearch() {
         <Button type="submit" loading={state.status === "loading"}>{m.search}</Button>
       </form>
       <Disclaimer />
-      {state.status === "error" && !state.fields?.q && <p role="alert" className="text-red-700">{state.message}</p>}
+      {state.status === "error" && !state.fields?.q && <p role="alert" className="text-danger">{state.message}</p>}
       {state.status === "done" && <ScamResults matches={state.result.matches} />}
     </div>
   );

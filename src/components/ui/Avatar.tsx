@@ -1,5 +1,5 @@
 import { t } from "@/lib/i18n/format";
-import { ui } from "@/lib/i18n/mn/ui";
+import { ui } from "@/lib/i18n/copy/ui";
 import { cn } from "@/lib/utils";
 
 export type AvatarSize = "sm" | "md" | "lg";
@@ -23,10 +23,10 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
   const base = cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full", SIZES[size], className);
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element -- signed Storage URLs; next/image added with media (M2)
-    return <img src={src} alt={label} className={cn(base, "object-cover")} />;
+    return <img src={src} alt={label} className={cn(base, "object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10")} />;
   }
   return (
-    <span role="img" aria-label={label} className={cn(base, "bg-blue-100 font-semibold text-blue-900")}>
+    <span role="img" aria-label={label} className={cn(base, "bg-primary-soft font-semibold text-primary-soft-fg")}>
       {initials(name)}
     </span>
   );

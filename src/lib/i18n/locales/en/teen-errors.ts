@@ -1,0 +1,21 @@
+// English copy; mirrors locales/mn/teen-errors.ts (same keys).
+export const teenErrors = {
+  teen_space_off: "Teen space is opening soon.",
+  teen_cap_reached: "Teen sign-ups are full right now. Please try again soon.",
+  not_allowed: "You don't have permission to do this.",
+  not_approved: "This is available after your parent or guardian approves the parent link.",
+  not_found: "Not found. Check the code and try again.",
+  exists: "A friend request has already been sent.",
+  requests_off: "This user isn't accepting friend requests right now.",
+  only_tighten: "Only your parent can turn this setting on.",
+  teen_limit: "You've reached the maximum number of links.",
+  parent_limit: "A parent can link to at most 5 children.",
+  already_linked: "This link has already been approved.",
+  invalid_token: "The link is invalid or has already been used.",
+  expired: "The link has expired. Ask your child to send it again.",
+  not_verified: "Verify your identity first to approve the link.",
+  under_18: "Only people aged 18 or older can approve the link.",
+  email_mismatch: "This link was sent to a different email address. Sign in with that address.",
+  attestation_required: "Confirm the child's birthdate and give your consent.",
+  mail_failed: "Couldn't send the email. Please try again.",
+} as const;

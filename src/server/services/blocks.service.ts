@@ -1,5 +1,5 @@
 import "server-only";
-import { profileCopy as m } from "@/lib/i18n/mn/profile";
+import { profileCopy as m } from "@/lib/i18n/copy/profile";
 import { AVATARS_BUCKET, publicUrl } from "@/server/db/storage";
 import { fail, ok } from "@/server/http";
 import { viewer, type Viewer } from "@/server/services/viewer.service";

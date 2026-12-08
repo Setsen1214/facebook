@@ -1,5 +1,5 @@
-import { errorMessages } from "@/lib/i18n/mn/errors";
-import { adminUsersCopy, sanctionNotice } from "@/lib/i18n/mn/admin-users";
+import { errorMessages } from "@/lib/i18n/copy/errors";
+import { adminUsersCopy, sanctionNotice } from "@/lib/i18n/copy/admin-users";
 import { formatDate, t } from "@/lib/i18n/format";
 
 // Login message for a suspended or banned account (AC-M2-29 "the user sees the reason"):

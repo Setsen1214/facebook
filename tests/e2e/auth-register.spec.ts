@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { authCopy, authErrors, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authErrors, authFields } from "@/lib/i18n/copy/auth";
 import { field, fillRegister, loginAs } from "./helpers/forms";
 import { latestAuthLink } from "./helpers/inbucket";
 import { teenUser } from "./helpers/teen";

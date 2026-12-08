@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database.types";
+import { CLOCK_SKEW_SEC } from "@/lib/clock";
 import { parseSessionState, type SessionState } from "@/lib/middleware/session-state";
 import type { AccountStatus, Role, SessionProfile, Space } from "@/types/auth";
 
@@ -32,8 +33,9 @@ export type OwnSanction = { reason_code: string; reason: string | null; ends_at:
 /** The caller's newest sanction in force (own rows are readable), for the login message. */
 export async function fetchOwnSanction(db: Db, userId: string): Promise<OwnSanction | null> {
   const now = new Date().toISOString();
+  const started = new Date(Date.now() + CLOCK_SKEW_SEC * 1000).toISOString(); // DB-stamped start
   const { data } = await db.from("user_sanctions").select("reason_code, reason, ends_at")
-    .eq("user_id", userId).is("lifted_at", null).lte("starts_at", now)
+    .eq("user_id", userId).is("lifted_at", null).lte("starts_at", started)
     .or(`ends_at.is.null,ends_at.gt.${now}`)
     .order("starts_at", { ascending: false }).limit(1).maybeSingle();
   return data ?? null;

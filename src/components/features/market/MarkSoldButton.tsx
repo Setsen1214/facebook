@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
 import { markSold } from "@/server/actions/market.actions";
 import type { ListingStatus } from "@/types/market";
 
@@ -27,7 +27,7 @@ export function MarkSoldButton({ id, status }: { id: string; status: ListingStat
   return (
     <div className="flex flex-col gap-1">
       <Button variant="secondary" size="sm" loading={busy} onClick={() => void toggle()}>{sold ? m.markSold : m.markActive}</Button>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   );
 }

@@ -5,9 +5,12 @@ import type { CSSProperties } from "react";
 export const SLIDE_SLUGS = [
   "title",
   "problem",
+  "dramas",
+  "champion",
   "solution",
   "audience",
   "business",
+  "leaders",
   "laws-support",
   "laws-risk",
   "sources",

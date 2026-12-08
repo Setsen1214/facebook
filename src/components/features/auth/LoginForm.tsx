@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authCopy, authErrors, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authErrors, authFields } from "@/lib/i18n/copy/auth";
 import { login } from "@/server/actions/auth.actions";
 import { FormAlert } from "./FormAlert";
 import { PENDING_EMAIL_KEY } from "./VerifyEmailPanel";
@@ -30,7 +30,7 @@ export function LoginForm() {
         <Link
           href="/verify-email"
           onClick={() => sessionStorage.setItem(PENDING_EMAIL_KEY, f.lastValue("email") ?? "")}
-          className="text-blue-800 underline"
+          className="text-link underline"
         >
           {authCopy.resend}
         </Link>
@@ -38,14 +38,14 @@ export function LoginForm() {
       <PasswordInput label={authFields.password} name="password" autoComplete="current-password" required
         error={f.fieldError("password")} />
       <div className="flex min-h-11 items-center gap-3">
-        <input id="remember" name="remember" type="checkbox" className="size-5 accent-blue-700" />
-        <label htmlFor="remember" className="text-sm text-gray-900">{authFields.remember}</label>
+        <input id="remember" name="remember" type="checkbox" className="size-5 accent-primary" />
+        <label htmlFor="remember" className="text-sm text-fg">{authFields.remember}</label>
       </div>
       <Button type="submit" loading={f.pending} fullWidth>
         {f.pending ? authCopy.pending : authCopy.loginSubmit}
       </Button>
-      <Link href="/forgot-password" className="text-center text-blue-800 underline">{authCopy.forgotLink}</Link>
-      <Link href="/register" className="text-center text-blue-800 underline">{authCopy.noAccount}</Link>
+      <Link href="/forgot-password" className="text-center text-link underline">{authCopy.forgotLink}</Link>
+      <Link href="/register" className="text-center text-link underline">{authCopy.noAccount}</Link>
     </form>
   );
 }

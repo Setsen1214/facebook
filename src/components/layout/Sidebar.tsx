@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ui } from "@/lib/i18n/mn/ui";
+import { Icon } from "@/components/ui/Icon";
+import { ui } from "@/lib/i18n/copy/ui";
 import { cn } from "@/lib/utils";
 import { isActive } from "@/lib/nav";
 import type { NavItem } from "@/types/nav";
@@ -22,11 +23,11 @@ export function Sidebar({ items }: { items: NavItem[] }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-11 items-center gap-3 rounded-lg px-3",
-                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500",
-                  active ? "bg-blue-50 font-semibold text-blue-800" : "text-gray-900 hover:bg-gray-100",
+                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring",
+                  active ? "bg-primary-soft font-semibold text-link" : "text-fg hover:bg-surface-2",
                 )}
               >
-                {item.icon && <span aria-hidden="true">{item.icon}</span>}
+                {item.icon && <Icon name={item.icon} />}
                 {item.label}
               </Link>
             </li>

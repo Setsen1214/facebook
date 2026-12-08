@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { InfiniteList as ListState } from "@/hooks/useInfiniteList";
-import { listsCopy } from "@/lib/i18n/mn/lists";
+import { listsCopy } from "@/lib/i18n/copy/lists";
 import { Button } from "./Button";
 import { CaughtUp } from "./CaughtUp";
 import { EmptyState } from "./EmptyState";
@@ -41,7 +41,7 @@ export function InfiniteList<T>({ list, label, renderItem, getKey = keyOf, skele
       )}
       {list.loaded && list.status === "loading" && <SkeletonList rows={1} className="mt-3" />}
       {list.status === "error" && (
-        <div role="alert" className="flex flex-col items-center gap-2 py-4 text-center text-gray-900">
+        <div role="alert" className="flex flex-col items-center gap-2 py-4 text-center text-fg">
           <p>{list.error ?? listsCopy.loadError}</p>
           <Button variant="secondary" size="sm" onClick={() => void list.retry()}>{listsCopy.retry}</Button>
         </div>

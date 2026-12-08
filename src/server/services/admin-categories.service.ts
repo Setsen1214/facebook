@@ -1,5 +1,5 @@
 import "server-only";
-import { categoriesCopy as m } from "@/lib/i18n/mn/admin-content";
+import { categoriesCopy as m } from "@/lib/i18n/copy/admin-content";
 import { selectAll, upsert } from "@/server/db/queries/admin-categories";
 import { getServerClient } from "@/server/db/server-client";
 import { getServiceClient } from "@/server/db/service-client";

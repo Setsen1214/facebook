@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { t } from "@/lib/i18n/format";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
-import { trustCopy } from "@/lib/i18n/mn/trust";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
+import { trustCopy } from "@/lib/i18n/copy/trust";
 import { seedListing } from "./helpers/market";
 import { axeViolations, mainUser, secondBrowser, signIn } from "./helpers/social";
 

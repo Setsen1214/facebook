@@ -3,7 +3,7 @@
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { useApiList } from "@/hooks/useApiList";
-import { businessCopy as m } from "@/lib/i18n/mn/profile";
+import { businessCopy as m } from "@/lib/i18n/copy/profile";
 import type { Business } from "@/types/business";
 import { BusinessCard } from "./BusinessCard";
 

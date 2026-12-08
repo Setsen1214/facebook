@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ActionMenu, type MenuItem } from "@/components/ui/ActionMenu";
 import { useViewer } from "@/hooks/useViewer";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import { deletePost } from "@/server/actions/posts.actions";
 import { block, mute } from "@/server/actions/social.actions";
 import type { Post } from "@/types/post";

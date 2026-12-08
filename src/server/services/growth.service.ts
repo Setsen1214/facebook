@@ -1,7 +1,7 @@
 import "server-only";
 import { CONSENT_VERSIONS } from "@/config/consent-versions";
 import { todayInUb } from "@/lib/age";
-import { sourcesCopy } from "@/lib/i18n/mn/growth";
+import { sourcesCopy } from "@/lib/i18n/copy/growth";
 import { markVisit, parseRefSlug } from "@/lib/ref";
 import { createSourceAudited, selectSources, type SourceRow } from "@/server/db/queries/growth";
 import { getServerClient } from "@/server/db/server-client";

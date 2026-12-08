@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
-import { pitchCopy } from "@/lib/i18n/mn/pitch";
+import { pitchCopy } from "@/lib/i18n/copy/pitch";
 import s from "./pitch.module.css";
 
-type Props = { index: number; total: number; label: string; dark?: boolean; children: ReactNode };
+type Props = { index: number; total: number; label: string; children: ReactNode };
 
-/** One full-viewport slide with its document border and serial line. */
-export function SlideFrame({ index, total, label, dark = false, children }: Props) {
+/** One full-viewport slide with its serial line, over the shared battlefield. */
+export function SlideFrame({ index, total, label, children }: Props) {
   return (
     <section
-      className={`${s.slide} ${dark ? s.dark : ""}`}
+      className={s.slide}
       aria-roledescription="slide"
       aria-label={`${index + 1} / ${total}: ${label}`}
     >

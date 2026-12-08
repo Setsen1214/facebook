@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/Badge";
 import { BusinessActions } from "@/components/features/directory/BusinessActions";
 import { BusinessForm } from "@/components/features/directory/BusinessForm";
 import { ProductList } from "@/components/features/directory/ProductList";
-import { feedCopy } from "@/lib/i18n/mn/feed";
-import { businessCopy as m } from "@/lib/i18n/mn/profile";
+import { feedCopy } from "@/lib/i18n/copy/feed";
+import { businessCopy as m } from "@/lib/i18n/copy/profile";
 import { getBusiness, listCategories } from "@/server/services/businesses.service";
 import { getMe } from "@/server/services/me.service";
 
@@ -14,7 +14,9 @@ import { getMe } from "@/server/services/me.service";
 // contact button and products. The owner edits the profile and products here.
 type Props = { params: Promise<{ id: string }> };
 
-export const metadata: Metadata = { robots: { index: false } };
+export function generateMetadata(): Metadata {
+  return { robots: { index: false } };
+}
 
 export default async function BusinessPage({ params }: Props) {
   const { id } = await params;
@@ -25,25 +27,25 @@ export default async function BusinessPage({ params }: Props) {
   const isOwner = me.ok && me.data.id === business.ownerId;
   const categories = isOwner ? await listCategories() : null;
   return (
-    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-xl px-3 focus:outline-none sm:px-0">
-      <section aria-labelledby="business-name" className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+    <main id="main" tabIndex={-1} className="px-4 py-4 focus:outline-none">
+      <section aria-labelledby="business-name" className="rounded-2xl border border-line bg-surface p-4">
         <div className="flex items-start gap-4">
           <Avatar name={business.name} src={business.avatarUrl} size="lg" />
           <div className="min-w-0">
-            <h1 id="business-name" className="text-xl font-bold text-gray-900">{business.name}</h1>
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-700">
+            <h1 id="business-name" className="text-xl font-bold tracking-tight text-fg">{business.name}</h1>
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
               {business.categoryName && <Badge>{business.categoryName}</Badge>}
               {business.city && <span>{business.city}</span>}
             </p>
           </div>
         </div>
-        {business.status !== "visible" && <p role="note" className="mt-3 rounded bg-amber-100 p-2 text-sm text-amber-950">{feedCopy.moderated} {business.moderationReason ?? ""}</p>}
-        {business.bio && <p className="mt-3 whitespace-pre-wrap break-words text-gray-900">{business.bio}</p>}
+        {business.status !== "visible" && <p role="note" className="mt-3 rounded bg-warning-soft p-2 text-sm text-warning-fg">{feedCopy.moderated} {business.moderationReason ?? ""}</p>}
+        {business.bio && <p className="mt-3 whitespace-pre-wrap break-words text-fg">{business.bio}</p>}
         <BusinessActions business={business} isOwner={isOwner} />
       </section>
       {isOwner && categories?.ok && (
-        <details className="mt-4 rounded-xl border border-gray-200 bg-white p-4">
-          <summary className="min-h-11 cursor-pointer font-medium text-gray-900">{m.editBusiness}</summary>
+        <details className="mt-4 rounded-2xl border border-line bg-surface p-4">
+          <summary className="min-h-11 cursor-pointer font-medium text-fg">{m.editBusiness}</summary>
           <div className="mt-3"><BusinessForm categories={categories.data} business={business} /></div>
         </details>
       )}

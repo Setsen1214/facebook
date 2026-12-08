@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trustCopy } from "@/lib/i18n/mn/trust";
+import { trustCopy } from "@/lib/i18n/copy/trust";
 import { computeTrust, explainTrust } from "@/lib/trust-explain";
 import { TRUST_FIXTURES } from "../../fixtures/trust";
 

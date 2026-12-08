@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { StrengthMeter } from "@/components/ui/StrengthMeter";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 
 // AC-M1-05. No DOM library in the project: render to markup and check the contract.
 // The click toggle itself is covered by the register E2E (T-M1-18).

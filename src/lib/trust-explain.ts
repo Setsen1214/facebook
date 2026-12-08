@@ -1,5 +1,5 @@
 import { t } from "@/lib/i18n/format";
-import { trustCopy as m } from "@/lib/i18n/mn/trust";
+import { trustCopy as m } from "@/lib/i18n/copy/trust";
 
 // Trust score formula and its Mongolian explanation (spec data 10.3, AC-M3-07). Pure; the
 // same formula as SQL trust_breakdown(), checked on shared fixtures by

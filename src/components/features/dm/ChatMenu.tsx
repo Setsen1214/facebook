@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { ReportDialog } from "@/components/features/feed/ReportDialog";
-import { dmCopy as m } from "@/lib/i18n/mn/dm";
+import { dmCopy as m } from "@/lib/i18n/copy/dm";
 import { block, unblock } from "@/server/actions/social.actions";
 
 // Chat header menu (AC-M2-25): block or unblock the peer, report. A report names the

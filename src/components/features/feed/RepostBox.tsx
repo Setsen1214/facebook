@@ -6,7 +6,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Textarea } from "@/components/ui/Textarea";
 import { LockedAction } from "@/components/features/verification/LockedAction";
 import { useViewer } from "@/hooks/useViewer";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import { createPost } from "@/server/actions/posts.actions";
 import type { Post } from "@/types/post";
 import { RepostedPost } from "./RepostedPost";

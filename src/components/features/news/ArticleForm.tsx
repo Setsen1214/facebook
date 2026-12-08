@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { SelectField } from "@/components/features/market/SelectField";
 import { useActionForm } from "@/hooks/useActionForm";
-import { newsFormsCopy as m } from "@/lib/i18n/mn/news-forms";
+import { newsFormsCopy as m } from "@/lib/i18n/copy/news-forms";
 import { editArticle, publishArticle } from "@/server/actions/news.actions";
 import type { ArticleDetail, Outlet } from "@/types/news";
 import { newSource, SourcesFields, type SourceDraft } from "./SourcesFields";
@@ -46,12 +46,12 @@ export function ArticleForm(props: Props) {
         </>
       ) : (
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-gray-700">{m.correctionHint}</p>
+          <p className="text-sm text-fg-muted">{m.correctionHint}</p>
           <Textarea label={m.correctionSummary} name="correctionSummary" rows={3} maxLength={500}
             defaultValue={value("correctionSummary")} error={form.fieldError("correctionSummary")} required />
         </div>
       )}
-      {form.formError && <p role="alert" className="text-sm text-red-700">{form.formError}</p>}
+      {form.formError && <p role="alert" className="text-sm text-danger">{form.formError}</p>}
       <Button type="submit" loading={form.pending}>{editing ? m.saveEdit : m.publish}</Button>
     </form>
   );

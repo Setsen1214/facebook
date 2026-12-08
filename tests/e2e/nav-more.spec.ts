@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ui } from "@/lib/i18n/mn/ui";
+import { ui } from "@/lib/i18n/copy/ui";
 import { axeViolations, mainUser, signIn } from "./helpers/social";
 
 // M4 follow-up: the mobile bar keeps 5 tabs; "More" is a disclosure with the other links.

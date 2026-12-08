@@ -3,8 +3,8 @@
 import { Button } from "@/components/ui/Button";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authFields } from "@/lib/i18n/mn/auth";
-import { settingsCopy } from "@/lib/i18n/mn/settings";
+import { authFields } from "@/lib/i18n/copy/auth";
+import { settingsCopy } from "@/lib/i18n/copy/settings";
 import { reauthenticate } from "@/server/actions/auth-account.actions";
 import { FormAlert } from "./FormAlert";
 
@@ -24,7 +24,7 @@ export function ExportPanel() {
   const f = useActionForm(reauthenticate, { onSuccess: download });
   return (
     <form action={f.formAction} noValidate className="flex flex-col gap-3">
-      <p className="text-sm text-gray-900">{settingsCopy.exportBody}</p>
+      <p className="text-sm text-fg">{settingsCopy.exportBody}</p>
       <FormAlert message={f.formError} />
       <FormAlert tone="success" message={f.result?.ok ? settingsCopy.exportStarted : null} />
       <PasswordInput label={authFields.currentPassword} name="password" autoComplete="current-password" required

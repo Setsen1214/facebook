@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { ui } from "@/lib/i18n/mn/ui";
+import { ui } from "@/lib/i18n/copy/ui";
 import { cn } from "@/lib/utils";
 import { Button } from "./Button";
 
@@ -16,9 +16,9 @@ export type ToastProps = {
 };
 
 const TONES: Record<ToastTone, string> = {
-  info: "border-blue-700",
-  success: "border-green-700",
-  error: "border-red-700",
+  info: "border-primary",
+  success: "border-success",
+  error: "border-danger",
 };
 
 // Errors use role="alert" (assertive); others role="status" (polite).
@@ -36,7 +36,7 @@ export function Toast({ message, tone = "info", onClose, durationMs = 5000 }: To
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "fixed inset-x-4 bottom-20 z-50 mx-auto flex max-w-md items-center justify-between gap-3",
-        "rounded-lg border-l-4 bg-white p-3 text-gray-900 shadow-lg md:bottom-6",
+        "rounded-2xl border-l-4 bg-surface p-3.5 text-fg shadow-lg md:bottom-6",
         TONES[tone],
       )}
     >

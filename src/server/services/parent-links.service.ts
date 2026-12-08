@@ -1,7 +1,7 @@
 import "server-only";
 import { getEnv } from "@/config/env";
 import { CONSENT_VERSIONS } from "@/config/consent-versions";
-import { teenMail } from "@/lib/i18n/mn/teen-mail";
+import { teenMail } from "@/lib/i18n/copy/teen-mail";
 import { hashParentEmail, hashParentToken, newParentToken } from "@/lib/parent-token";
 import * as q from "@/server/db/queries/teen-links";
 import { ok } from "@/server/http";

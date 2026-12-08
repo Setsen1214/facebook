@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { t } from "@/lib/i18n/format";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
 import { listingCategory, seedListing } from "./helpers/market";
 import { axeViolations, mainUser, signIn } from "./helpers/social";
 import { photo } from "./helpers/verification";

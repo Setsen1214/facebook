@@ -1,5 +1,5 @@
 import "server-only";
-import { profileCopy } from "@/lib/i18n/mn/profile";
+import { profileCopy } from "@/lib/i18n/copy/profile";
 import { selectVerified, toAuthor } from "@/server/db/queries/authors";
 import { fail, ok } from "@/server/http";
 import { viewer, type Db } from "@/server/services/viewer.service";

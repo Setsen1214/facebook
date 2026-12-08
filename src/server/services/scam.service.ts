@@ -1,7 +1,7 @@
 import "server-only";
 import { CONSENT_VERSIONS } from "@/config/consent-versions";
 import { getEnv } from "@/config/env";
-import { scamCopy as m } from "@/lib/i18n/mn/scam";
+import { scamCopy as m } from "@/lib/i18n/copy/scam";
 import { phoneHmac, toBytea } from "@/lib/phone";
 import { parseScamQuery } from "@/lib/scam-query";
 import { scamError, toScamMatch, type ScamPublicRow } from "@/server/db/queries/scam";

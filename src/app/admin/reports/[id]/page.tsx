@@ -4,8 +4,8 @@ import { ReportDecisionForm } from "@/components/features/admin/ReportDecisionFo
 import { ReportSnapshot } from "@/components/features/admin/ReportSnapshot";
 import { AdminShell } from "@/components/layout/AdminShell";
 import { t } from "@/lib/i18n/format";
-import { adminReportsCopy as m } from "@/lib/i18n/mn/admin-content";
-import { reportsCopy as r } from "@/lib/i18n/mn/reports";
+import { adminReportsCopy as m } from "@/lib/i18n/copy/admin-content";
+import { reportsCopy as r } from "@/lib/i18n/copy/reports";
 import { getReport } from "@/server/services/admin-reports.service";
 
 // /admin/reports/[id] (AC-M2-19..21): details through report_details() with the staff
@@ -18,14 +18,14 @@ export default async function AdminReportPage({ params }: Props) {
   if (!res.ok && res.error.code === "NOT_FOUND") notFound();
   return (
     <AdminShell>
-      <Link href="/admin/reports" className="inline-flex min-h-11 items-center text-blue-800 underline">{m.back}</Link>
-      <h1 className="mb-4 text-2xl font-bold text-gray-900">{m.detailTitle}</h1>
+      <Link href="/admin/reports" className="inline-flex min-h-11 items-center rounded-full bg-primary-soft px-4 text-sm font-semibold text-primary-soft-fg transition-[background-color] duration-150 ease-out hover:bg-primary-soft/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40">{m.back}</Link>
+      <h1 className="mb-4 text-2xl font-bold text-fg">{m.detailTitle}</h1>
       {!res.ok ? (
-        <p role="alert" className="text-gray-900">{res.error.message}</p>
+        <p role="alert" className="text-fg">{res.error.message}</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl border border-line bg-surface p-3 text-sm text-fg">
               <dt className="font-medium">{m.columns.target}</dt><dd>{m.targets[res.data.targetType]}</dd>
               <dt className="font-medium">{m.columns.reason}</dt><dd>{r.reasons[res.data.reason]}</dd>
               <dt className="font-medium">{m.columns.priority}</dt>
@@ -38,9 +38,9 @@ export default async function AdminReportPage({ params }: Props) {
           </div>
           <div>
             {res.data.status !== "open" ? (
-              <p className="rounded bg-gray-100 p-3 text-gray-900">{m.decided}: {r.statuses[res.data.status]}. {res.data.decisionReason}</p>
+              <p className="rounded bg-surface-2 p-3 text-fg">{m.decided}: {r.statuses[res.data.status]}. {res.data.decisionReason}</p>
             ) : res.data.isOwn ? (
-              <p className="rounded bg-amber-100 p-3 text-amber-950">{m.ownReport}</p>
+              <p className="rounded bg-warning-soft p-3 text-warning-fg">{m.ownReport}</p>
             ) : (
               <ReportDecisionForm reportId={res.data.id} canModerate={res.data.canModerate} />
             )}

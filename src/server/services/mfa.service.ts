@@ -1,6 +1,6 @@
 import "server-only";
 import { staffAllows } from "@/lib/admin-session";
-import { mfaCopy } from "@/lib/i18n/mn/mfa";
+import { mfaCopy } from "@/lib/i18n/copy/mfa";
 import { logger } from "@/lib/logger";
 import { fetchSessionState } from "@/server/db/queries/profiles";
 import { getServerClient } from "@/server/db/server-client";

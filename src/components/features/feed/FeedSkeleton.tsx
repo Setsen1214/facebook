@@ -1,13 +1,13 @@
 import { Skeleton } from "@/components/ui/Skeleton";
-import { common } from "@/lib/i18n/mn/common";
+import { common } from "@/lib/i18n/copy/common";
 
 // Three placeholder post cards while the first feed page loads (spec: skeletons, 3 cards).
 export function FeedSkeleton() {
   return (
-    <div role="status" aria-busy="true" data-testid="feed-skeleton" className="flex flex-col gap-3">
+    <div role="status" aria-busy="true" data-testid="feed-skeleton" className="flex flex-col">
       <span className="sr-only">{common.loading}</span>
       {[0, 1, 2].map((i) => (
-        <div key={i} className="rounded-xl border border-gray-200 bg-white p-4">
+        <div key={i} className="border-b border-line px-4 py-4">
           <div className="flex items-center gap-3">
             <Skeleton className="size-11 rounded-full" />
             <Skeleton className="h-4 w-1/3" />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { invitesCopy as m } from "@/lib/i18n/mn/invites";
+import { invitesCopy as m } from "@/lib/i18n/copy/invites";
 
 // Copies one invite URL (AC-M6-02). The result is announced through a polite live region.
 export function CopyButton({ value }: { value: string }) {
@@ -20,7 +20,7 @@ export function CopyButton({ value }: { value: string }) {
       <Button type="button" size="sm" variant="secondary" onClick={copy}>
         {state === "copied" ? m.copied : m.copy}
       </Button>
-      <span role="status" aria-live="polite" className="text-sm text-red-800">
+      <span role="status" aria-live="polite" className="text-sm text-danger">
         {state === "failed" ? m.copyFailed : ""}
       </span>
     </span>

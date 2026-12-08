@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import { adminCopy } from "@/lib/i18n/mn/admin";
+import { adminCopy } from "@/lib/i18n/copy/admin";
 import { adminLogout } from "@/server/actions/admin.actions";
 
 // Ends the admin window and the session, then reloads the admin login page.

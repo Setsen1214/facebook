@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { newsNotesCopy as m } from "@/lib/i18n/mn/news-notes";
+import { newsNotesCopy as m } from "@/lib/i18n/copy/news-notes";
 import { admin } from "../rls/harness/admin";
 import { clusterRaters, rateHelpful, seedArticle, seedOutlet } from "./helpers/news";
 import { axeViolations, mainUser, secondBrowser, signIn } from "./helpers/social";

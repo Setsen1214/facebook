@@ -5,7 +5,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { profileCopy as m } from "@/lib/i18n/mn/profile";
+import { profileCopy as m } from "@/lib/i18n/copy/profile";
 import { unblock, unmute } from "@/server/actions/social.actions";
 import type { AuthorSummary } from "@/types/post";
 
@@ -26,20 +26,20 @@ function RelationList({ title, empty, action, initial, run }: ListProps) {
   return (
     <Card title={title}>
       {users.length === 0 ? <EmptyState title={empty} className="py-4" /> : (
-        <ul aria-label={title} className="flex flex-col divide-y divide-gray-200">
+        <ul aria-label={title} className="flex flex-col divide-y divide-line">
           {users.map((u) => (
             <li key={u.id} className="flex items-center gap-3 py-2">
               <Avatar name={u.displayName} src={u.avatarUrl} size="sm" />
               <span className="min-w-0 flex-1">
-                <span className="block font-medium text-gray-900">{u.displayName}</span>
-                <span className="block text-sm text-gray-700">@{u.handle}</span>
+                <span className="block font-medium text-fg">{u.displayName}</span>
+                <span className="block text-sm text-fg-muted">@{u.handle}</span>
               </span>
               <Button size="sm" variant="secondary" onClick={() => void remove(u.id)} aria-label={`${action}: ${u.displayName}`}>{action}</Button>
             </li>
           ))}
         </ul>
       )}
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
     </Card>
   );
 }

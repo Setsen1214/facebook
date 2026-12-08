@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { common } from "@/lib/i18n/mn/common";
-import { ui } from "@/lib/i18n/mn/ui";
+import { common } from "@/lib/i18n/copy/common";
+import { ui } from "@/lib/i18n/copy/ui";
 
 const k = ui.kit;
 

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useActionForm } from "@/hooks/useActionForm";
 import { useCooldown } from "@/hooks/useCooldown";
-import { authCopy } from "@/lib/i18n/mn/auth";
+import { authCopy } from "@/lib/i18n/copy/auth";
 import { resendVerification } from "@/server/actions/auth-password.actions";
 import { FormAlert } from "./FormAlert";
 
@@ -33,8 +33,8 @@ export function VerifyEmailPanel() {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-gray-900">{authCopy.verifyBody}</p>
-      <p className="text-sm text-gray-700">{authCopy.verifyAutoRedirect}</p>
+      <p className="text-fg">{authCopy.verifyBody}</p>
+      <p className="text-sm text-fg-muted">{authCopy.verifyAutoRedirect}</p>
       <form action={f.formAction} className="flex flex-col gap-2">
         <input type="hidden" name="email" value={email} />
         <FormAlert message={f.formError} />
@@ -43,7 +43,7 @@ export function VerifyEmailPanel() {
           {authCopy.resend}
         </Button>
         {cooldown.remaining > 0 && (
-          <p className="text-sm text-gray-700">{authCopy.resendIn.replace("{seconds}", String(cooldown.remaining))}</p>
+          <p className="text-sm text-fg-muted">{authCopy.resendIn.replace("{seconds}", String(cooldown.remaining))}</p>
         )}
       </form>
     </div>

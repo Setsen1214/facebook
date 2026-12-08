@@ -1,4 +1,4 @@
-import { errorMessage } from "@/lib/i18n/mn/errors";
+import { errorMessage } from "@/lib/i18n/copy/errors";
 import type { ApiResult } from "@/types/api";
 import type { Page } from "@/types/post";
 

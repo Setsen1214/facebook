@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { useActionForm } from "@/hooks/useActionForm";
 import { useImageUploads } from "@/hooks/useImageUploads";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
 import { createListing, updateListing } from "@/server/actions/market.actions";
 import type { Category } from "@/types/business";
 import type { Listing, ListingCondition } from "@/types/market";
@@ -50,11 +50,11 @@ export function ListingForm({ categories, listing }: Props) {
         options={CONDITIONS.map((c) => ({ value: c, label: m.conditions[c] }))} error={form.fieldError("condition")} />
       <Textarea label={m.fields.description} name="description" defaultValue={value("description")} maxLength={2000} error={form.fieldError("description")} />
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-sm font-medium text-gray-900">{m.fields.photos}</legend>
+        <legend className="text-sm font-medium text-fg">{m.fields.photos}</legend>
         <PhotoPicker images={photos.images} max={MAX_LISTING_PHOTOS} onAdd={photos.add} onRemove={photos.remove} onMove={photos.move} />
-        {form.fieldError("imagePaths") && <span role="alert" className="text-sm text-red-700">{form.fieldError("imagePaths")}</span>}
+        {form.fieldError("imagePaths") && <span role="alert" className="text-sm text-danger">{form.fieldError("imagePaths")}</span>}
       </fieldset>
-      {form.formError && <p role="alert" className="text-sm text-red-700">{form.formError}</p>}
+      {form.formError && <p role="alert" className="text-sm text-danger">{form.formError}</p>}
       <Button type="submit" loading={form.pending} disabled={photos.busy}>{listing ? m.save : m.newListing}</Button>
     </form>
   );

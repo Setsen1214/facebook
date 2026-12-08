@@ -1,0 +1,21 @@
+// English copy; mirrors locales/mn/mfa.ts (same keys).
+export const mfaCopy = {
+  enrollTitle: "Set up two-step verification",
+  enrollBody: "Scan the QR code with your authenticator app, then enter the 6-digit code it shows.",
+  qrAlt: "QR code to scan with an authenticator app",
+  secretLabel: "Or enter this key manually:",
+  challengeTitle: "Verification code",
+  challengeBody: "Enter the 6-digit code from your authenticator app.",
+  codeLabel: "6-digit code",
+  submit: "Verify",
+  codeInvalid: "Enter a 6-digit number.",
+  codeWrong: "The code is wrong or has expired.",
+  loading: "Loading…",
+  panelTitle: "Two-step verification",
+  panelOn: "On.",
+  panelOff: "Off. Turn it on to better protect your account.",
+  enable: "Turn on",
+  disable: "Turn off",
+  disabled: "Two-step verification turned off.",
+  enabled: "Two-step verification turned on.",
+} as const;

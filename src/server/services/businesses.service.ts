@@ -1,5 +1,5 @@
 import "server-only";
-import { businessCopy as m } from "@/lib/i18n/mn/profile";
+import { businessCopy as m } from "@/lib/i18n/copy/profile";
 import * as q from "@/server/db/queries/businesses";
 import { fail, ok } from "@/server/http";
 import { verifiedViewer, viewer } from "@/server/services/viewer.service";

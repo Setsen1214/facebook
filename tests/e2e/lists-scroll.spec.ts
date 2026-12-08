@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { listsCopy } from "@/lib/i18n/mn/lists";
+import { listsCopy } from "@/lib/i18n/copy/lists";
 import { admin } from "../rls/harness/admin";
 import { seedListing } from "./helpers/market";
 import { seedArticle, seedOutlet } from "./helpers/news";

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { teenCopy } from "@/lib/i18n/mn/teen";
-import { parentCopy } from "@/lib/i18n/mn/teen-parent";
+import { teenCopy } from "@/lib/i18n/copy/teen";
+import { parentCopy } from "@/lib/i18n/copy/teen-parent";
 import { admin } from "../rls/harness/admin";
 import { axeViolations, signIn } from "./helpers/social";
 import { approvedTeen, befriend, signInTeen, teenFlagOn } from "./helpers/teen";

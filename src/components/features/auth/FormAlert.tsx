@@ -7,8 +7,8 @@ export function FormAlert({ message, tone = "error" }: { message: string | null 
     <p
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-lg border-l-4 bg-white p-3 text-sm text-gray-900",
-        tone === "error" ? "border-red-700" : "border-green-700",
+        "rounded-lg border-l-4 bg-surface p-3 text-sm text-fg",
+        tone === "error" ? "border-danger" : "border-success",
       )}
     >
       {message}

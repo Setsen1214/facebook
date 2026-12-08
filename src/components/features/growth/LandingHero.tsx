@@ -1,23 +1,39 @@
 import Link from "next/link";
-import { site } from "@/config/site";
-import { growthCopy } from "@/lib/i18n/mn/growth";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { growthCopy } from "@/lib/i18n/copy/growth";
+import { cn } from "@/lib/utils";
 
-// Landing hero (AC-M1-23): name, promise, three value points, register and login.
-const action = "inline-flex min-h-11 items-center justify-center rounded-lg px-4 font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500";
+// Landing hero (AC-M1-23): promise, three value points, register and login.
+const action = cn(
+  "inline-flex min-h-12 items-center justify-center rounded-full px-6 text-base font-semibold",
+  "transition-[background-color,scale] duration-150 ease-out active:scale-[0.96] motion-reduce:active:scale-100",
+  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40",
+);
+const POINT_ICONS: IconName[] = ["shield", "search", "user"];
 
 export function LandingHero() {
   return (
-    <section aria-labelledby="hero-title" className="flex flex-col gap-4">
-      <p className="text-lg font-bold text-blue-800">{site.name}</p>
-      <h1 id="hero-title" className="text-3xl font-bold text-gray-900">{growthCopy.heroTitle}</h1>
-      <p className="text-gray-800">{growthCopy.heroBody}</p>
-      <ul className="flex list-disc flex-col gap-1 pl-5 text-gray-900">
-        {growthCopy.points.map((p) => <li key={p}>{p}</li>)}
-      </ul>
-      <div className="flex flex-wrap gap-3">
-        <Link href="/register" className={`${action} bg-blue-700 text-white hover:bg-blue-800`}>{growthCopy.register}</Link>
-        <Link href="/login" className={`${action} border border-gray-400 bg-white text-gray-900 hover:bg-gray-50`}>{growthCopy.login}</Link>
+    <section aria-labelledby="hero-title" className="flex flex-col gap-10">
+      <div className="flex flex-col items-start gap-5">
+        <h1 id="hero-title" className="max-w-[16ch] text-balance text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-6xl">
+          {growthCopy.heroTitle}
+        </h1>
+        <p className="max-w-[52ch] text-pretty text-lg leading-relaxed text-fg-muted">{growthCopy.heroBody}</p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/register" className={cn(action, "bg-primary text-primary-fg shadow-md hover:bg-primary-hover")}>{growthCopy.register}</Link>
+          <Link href="/login" className={cn(action, "border border-line-strong/60 bg-surface text-fg hover:bg-surface-2")}>{growthCopy.login}</Link>
+        </div>
       </div>
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {growthCopy.points.map((p, i) => (
+          <li key={p} className="flex flex-col gap-3 rounded-2xl border border-transparent bg-surface p-5 shadow-sm">
+            <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary-soft text-primary-soft-fg">
+              <Icon name={POINT_ICONS[i] ?? "check"} size={20} />
+            </span>
+            <p className="text-[15px] font-medium leading-snug text-fg">{p}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

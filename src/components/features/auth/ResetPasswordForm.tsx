@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 import { resetPassword } from "@/server/actions/auth-password.actions";
 import { FormAlert } from "./FormAlert";
 
@@ -15,7 +15,7 @@ export function ResetPasswordForm() {
     return (
       <div className="flex flex-col gap-3">
         <FormAlert tone="success" message={authCopy.resetDone} />
-        <Link href="/login" className="text-blue-800 underline">{authCopy.backToLogin}</Link>
+        <Link href="/login" className="text-link underline">{authCopy.backToLogin}</Link>
       </div>
     );
   }

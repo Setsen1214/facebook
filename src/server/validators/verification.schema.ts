@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { reviewCopy } from "@/lib/i18n/mn/verification-admin";
-import { verificationCopy as t } from "@/lib/i18n/mn/verification";
+import { reviewCopy } from "@/lib/i18n/copy/verification-admin";
+import { verificationCopy as t } from "@/lib/i18n/copy/verification";
 import { detectImageKind, type ImageKind } from "@/lib/magic-bytes";
 import { parseRegisterNumber } from "@/lib/register-number";
 
@@ -10,7 +10,7 @@ import { parseRegisterNumber } from "@/lib/register-number";
 export const MAX_ID_IMAGE_BYTES = 4 * 1024 * 1024;
 export const ID_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp"] as const;
 const UUID = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
-const consent = z.union([z.literal(true), z.literal("on"), z.literal("true")], { message: t.consentRequired });
+const consent = z.union([z.literal(true), z.literal("on"), z.literal("true")], { error: () => t.consentRequired });
 
 export const consentSchema = z.object({ consent });
 
@@ -20,9 +20,9 @@ export const idImageSchema = z
   .object({
     kind: z.enum(["front", "selfie"]),
     file: z
-      .instanceof(Blob, { message: t.fileNotImage })
-      .refine((f) => f.size > 0 && f.size <= MAX_ID_IMAGE_BYTES, { message: t.fileTooBig })
-      .refine((f) => (ID_IMAGE_MIME as readonly string[]).includes(f.type), { message: t.fileNotImage }),
+      .instanceof(Blob, { error: () => t.fileNotImage })
+      .refine((f) => f.size > 0 && f.size <= MAX_ID_IMAGE_BYTES, { error: () => t.fileTooBig })
+      .refine((f) => (ID_IMAGE_MIME as readonly string[]).includes(f.type), { error: () => t.fileNotImage }),
   })
   .transform(async (v, ctx): Promise<IdImage> => {
     const bytes = new Uint8Array(await v.file.arrayBuffer());
@@ -34,7 +34,7 @@ export const idImageSchema = z
     return { kind: v.kind, bytes, imageKind };
   });
 
-const path = z.string().min(1, { message: t.bothRequired }).max(200);
+const path = z.string().min(1, { error: () => t.bothRequired }).max(200);
 export const submitSchema = z.object({ consent, frontPath: path, selfiePath: path });
 
 const REJECT = ["blurry", "mismatch", "expired", "other"] as const;
@@ -51,8 +51,8 @@ export const decideSchema = z
   .object({
     requestId: UUID,
     decision: z.enum(["approve", "reject"]),
-    reasonCode: z.enum(REJECT, { message: reviewCopy.reasonRequired }).optional(),
-    reasonNote: z.string().trim().max(500, { message: reviewCopy.noteTooLong }).optional(),
+    reasonCode: z.enum(REJECT, { error: () => reviewCopy.reasonRequired }).optional(),
+    reasonNote: z.string().trim().max(500, { error: () => reviewCopy.noteTooLong }).optional(),
     registerNumber: z.string().max(40).optional(),
   })
   .transform((v, ctx): DecideInput => {
@@ -71,7 +71,7 @@ export const decideSchema = z
 
 export const unlockSchema = z.object({
   userId: UUID,
-  reason: z.string().trim().min(3, { message: reviewCopy.unlockReasonInvalid }).max(300, { message: reviewCopy.unlockReasonInvalid }),
+  reason: z.string().trim().min(3, { error: () => reviewCopy.unlockReasonInvalid }).max(300, { error: () => reviewCopy.unlockReasonInvalid }),
 });
 
 export type UnlockInput = z.output<typeof unlockSchema>;

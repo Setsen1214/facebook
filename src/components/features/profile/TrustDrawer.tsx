@@ -1,7 +1,7 @@
 "use client";
 
 import { Modal } from "@/components/ui/Modal";
-import { trustCopy as m } from "@/lib/i18n/mn/trust";
+import { trustCopy as m } from "@/lib/i18n/copy/trust";
 import type { TrustLine } from "@/types/market";
 
 // Explanation of a trust score (AC-M3-07): one Mongolian line per part with its points,
@@ -12,15 +12,15 @@ export function TrustDrawer({ open, onClose, lines }: Props) {
   return (
     <Modal open={open} onClose={onClose} title={m.explain}>
       <ul className="flex flex-col gap-2">
-        <li className="flex justify-between gap-3 text-gray-900"><span>{m.base}</span></li>
+        <li className="flex justify-between gap-3 text-fg"><span>{m.base}</span></li>
         {lines.map((line) => (
-          <li key={line.key} className="flex justify-between gap-3 text-gray-900">
+          <li key={line.key} className="flex justify-between gap-3 text-fg">
             <span>{line.text}</span>
             <span className="font-semibold tabular-nums">{line.points}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-gray-700">{m.formula}</p>
+      <p className="mt-4 text-sm text-fg-muted">{m.formula}</p>
     </Modal>
   );
 }

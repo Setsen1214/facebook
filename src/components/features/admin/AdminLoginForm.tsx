@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useActionForm } from "@/hooks/useActionForm";
-import { adminCopy } from "@/lib/i18n/mn/admin";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { adminCopy } from "@/lib/i18n/copy/admin";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 import { adminLogin } from "@/server/actions/admin.actions";
 
 // Admin login (AC-M1-14, AC-M1-15): password, then TOTP enrol (first time) or challenge.

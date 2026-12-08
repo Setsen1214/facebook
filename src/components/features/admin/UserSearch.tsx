@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { Input } from "@/components/ui/Input";
 import { useApiList } from "@/hooks/useApiList";
-import { adminUsersCopy as m } from "@/lib/i18n/mn/admin-users";
+import { adminUsersCopy as m } from "@/lib/i18n/copy/admin-users";
 import type { AdminUserRow } from "@/types/admin";
 
 // Admin user search (AC-M2-29): handle, name or the full email; results through the shared
@@ -32,7 +32,7 @@ export function UserSearch() {
         <Button type="submit">{m.searchSubmit}</Button>
       </form>
       {q.length < 2 ? (
-        <p className="text-gray-700">{m.startHint}</p>
+        <p className="text-fg-muted">{m.startHint}</p>
       ) : (
         <InfiniteList list={list} label={m.title} pullToRefresh={false} empty={<EmptyState title={m.noResults} />} renderItem={(u) => <UserRow user={u} />} />
       )}
@@ -43,9 +43,9 @@ export function UserSearch() {
 function UserRow({ user: u }: { user: AdminUserRow }) {
   return (
     <Link href={`/admin/users/${u.id}`} data-testid="user-row"
-      className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500">
+      className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-surface p-3 text-sm text-fg hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring">
       <span className="font-semibold">{u.displayName}</span>
-      <span className="text-gray-700">@{u.handle}</span>
+      <span className="text-fg-muted">@{u.handle}</span>
       <span>{m.statuses[u.status]}</span>
       <span>{m.roles[u.role]}</span>
       <span>{m.columns.verified}: {u.verified ? m.yes : m.no}</span>

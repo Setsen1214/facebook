@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { teenCopy } from "@/lib/i18n/mn/teen";
-import { teenSocialCopy as s } from "@/lib/i18n/mn/teen-social";
+import { teenCopy } from "@/lib/i18n/copy/teen";
+import { teenSocialCopy as s } from "@/lib/i18n/copy/teen-social";
 import { admin } from "../rls/harness/admin";
 import { field } from "./helpers/forms";
 import { axeViolations } from "./helpers/social";

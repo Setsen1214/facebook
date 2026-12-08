@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import { mfaCopy } from "@/lib/i18n/mn/mfa";
+import { mfaCopy } from "@/lib/i18n/copy/mfa";
 import { disableMfa } from "@/server/actions/mfa.actions";
 import type { MfaStep } from "@/server/services/mfa.service";
 import { FormAlert } from "./FormAlert";
@@ -28,7 +28,7 @@ export function MfaPanel({ step, staff }: { step: MfaStep; staff: boolean }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-gray-900" role="status">{on ? mfaCopy.panelOn : mfaCopy.panelOff}</p>
+      <p className="text-sm text-fg" role="status">{on ? mfaCopy.panelOn : mfaCopy.panelOff}</p>
       <FormAlert message={message?.text} tone={message?.tone} />
       {!on && !enrolling && <Button onClick={() => setEnrolling(true)}>{mfaCopy.enable}</Button>}
       {!on && enrolling && <MfaEnroll next={HERE} />}

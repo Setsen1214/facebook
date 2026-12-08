@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { teenCopy as m } from "@/lib/i18n/mn/teen";
+import { teenCopy as m } from "@/lib/i18n/copy/teen";
 import { createTeenComment, listTeenComments } from "@/server/actions/teen-content.actions";
 import type { TeenComment } from "@/types/teen";
 
@@ -37,7 +37,7 @@ export function TeenComments({ postId }: { postId: string }) {
         <div className="mt-2 flex flex-col gap-2">
           <ul className="flex flex-col gap-1">
             {items.map((c) => (
-              <li key={c.id} className="rounded-lg bg-teal-50 p-2 text-sm text-gray-900">
+              <li key={c.id} className="rounded-lg bg-teen-soft p-2 text-sm text-fg">
                 <span className="font-semibold">{c.authorName}</span> {c.body}
               </li>
             ))}
@@ -45,10 +45,10 @@ export function TeenComments({ postId }: { postId: string }) {
           <form onSubmit={submit} className="flex gap-2">
             <label className="sr-only" htmlFor={`c-${postId}`}>{m.commentLabel}</label>
             <input id={`c-${postId}`} value={body} onChange={(e) => setBody(e.target.value)} maxLength={1000} required
-              className="min-h-11 flex-1 rounded-lg border border-gray-400 px-3" placeholder={m.commentLabel} />
+              className="min-h-11 flex-1 rounded-xl border border-line-strong px-3" placeholder={m.commentLabel} />
             <Button type="submit" size="sm">{m.commentSubmit}</Button>
           </form>
-          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+          {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { dmCopy } from "@/lib/i18n/mn/dm";
+import { dmCopy } from "@/lib/i18n/copy/dm";
 import { admin } from "../rls/harness/admin";
 import { mainUser, signIn } from "./helpers/social";
 

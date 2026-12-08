@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { teenSocialCopy as m } from "@/lib/i18n/mn/teen-social";
+import { teenSocialCopy as m } from "@/lib/i18n/copy/teen-social";
 import { openTeenConversation, removeFriend, respondFriend } from "@/server/actions/teen-social.actions";
 import type { ApiResult } from "@/types/api";
 import type { TeenFriend, TeenFriendRequest } from "@/types/teen";
@@ -22,15 +22,15 @@ export function FriendList({ friends, requests }: { friends: TeenFriend[]; reque
 
   return (
     <div className="flex flex-col gap-4">
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       {requests.length > 0 && (
         <section aria-label={m.requestsTitle}>
-          <h2 className="mb-2 font-semibold text-gray-900">{m.requestsTitle}</h2>
+          <h2 className="mb-2 font-semibold text-fg">{m.requestsTitle}</h2>
           <ul className="flex flex-col gap-2">
             {requests.map((r) => (
-              <li key={r.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-white p-3">
+              <li key={r.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-surface p-3">
                 <span className="font-medium">{r.displayName}</span>
-                <span className="text-sm text-gray-700">{r.incoming ? m.incoming : m.outgoing}</span>
+                <span className="text-sm text-fg-muted">{r.incoming ? m.incoming : m.outgoing}</span>
                 {r.incoming && (
                   <span className="ml-auto flex gap-2">
                     <Button size="sm" onClick={() => void run(respondFriend({ id: r.id, accept: true }))}>{m.accept}</Button>
@@ -42,10 +42,10 @@ export function FriendList({ friends, requests }: { friends: TeenFriend[]; reque
           </ul>
         </section>
       )}
-      {friends.length === 0 ? <p className="text-gray-800">{m.noFriends}</p> : (
+      {friends.length === 0 ? <p className="text-fg">{m.noFriends}</p> : (
         <ul aria-label={m.friendsTitle} className="flex flex-col gap-2">
           {friends.map((f) => (
-            <li key={f.userId} className="flex flex-wrap items-center gap-2 rounded-lg bg-white p-3">
+            <li key={f.userId} className="flex flex-wrap items-center gap-2 rounded-lg bg-surface p-3">
               <span className="font-medium">{f.displayName}</span>
               <span className="ml-auto flex gap-2">
                 <Button size="sm" onClick={() => void run(openTeenConversation({ userId: f.userId }), (d) => router.push(`/teen/messages?c=${d.conversationId}`))}>{m.message}</Button>

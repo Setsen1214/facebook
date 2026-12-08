@@ -17,11 +17,14 @@
     "env:local": "node scripts/local-env.mjs",
     "seed:admin": "node --env-file-if-exists=.env.local supabase/seed/create-admin.ts",
     "seed:demo": "node --env-file-if-exists=.env.local supabase/seed/demo.ts",
-    "seed:demo:clear": "node --env-file-if-exists=.env.local supabase/seed/demo-clear.ts"
+    "seed:demo:clear": "node --env-file-if-exists=.env.local supabase/seed/demo-clear.ts",
+    "check:copy": "node scripts/check-copy-scope.mjs",
+    "gen:copy": "node scripts/gen-copy.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.88.0",
     "next": "^16.5.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

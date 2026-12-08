@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { invitesCopy } from "@/lib/i18n/mn/invites";
-import { statsCopy } from "@/lib/i18n/mn/stats";
+import { invitesCopy } from "@/lib/i18n/copy/invites";
+import { statsCopy } from "@/lib/i18n/copy/stats";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/server/db/server-client", () => ({ getServerClient: async () => ({}) }));

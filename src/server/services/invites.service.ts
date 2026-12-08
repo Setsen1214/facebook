@@ -1,6 +1,6 @@
 import "server-only";
 import { getEnv } from "@/config/env";
-import { invitesCopy } from "@/lib/i18n/mn/invites";
+import { invitesCopy } from "@/lib/i18n/copy/invites";
 import { fail, ok } from "@/server/http";
 import { viewer } from "@/server/services/viewer.service";
 import type { ApiResult } from "@/types/api";

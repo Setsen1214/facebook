@@ -5,8 +5,8 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { useApiList } from "@/hooks/useApiList";
 import { t } from "@/lib/i18n/format";
-import { adminReportsCopy as m } from "@/lib/i18n/mn/admin-content";
-import { reportsCopy as r } from "@/lib/i18n/mn/reports";
+import { adminReportsCopy as m } from "@/lib/i18n/copy/admin-content";
+import { reportsCopy as r } from "@/lib/i18n/copy/reports";
 import { cn } from "@/lib/utils";
 import type { QueueReport } from "@/types/report";
 
@@ -25,15 +25,15 @@ function ReportRow({ report: x }: { report: QueueReport }) {
   const age = t(m.age, { days: Math.floor(x.ageHours / 24), hours: x.ageHours % 24 });
   return (
     <article data-testid="report-row" data-sla-breached={x.slaBreached || undefined}
-      className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900", x.slaBreached && "border-amber-500 bg-amber-50")}>
-      <span className={cn("rounded px-2 py-0.5 text-xs font-semibold", x.priority === "urgent" ? "bg-red-100 text-red-900" : "bg-gray-100 text-gray-900")}>
+      className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-line bg-surface p-3 text-sm text-fg", x.slaBreached && "border-warning bg-warning-soft")}>
+      <span className={cn("rounded px-2 py-0.5 text-xs font-semibold", x.priority === "urgent" ? "bg-danger-soft text-danger" : "bg-surface-2 text-fg")}>
         {r.priorities[x.priority]}
       </span>
       <span className="font-medium">{m.targets[x.targetType]}</span>
       <span>{r.reasons[x.reason]}</span>
-      <span className="text-gray-700">{m.columns.age}: {age}</span>
-      {x.slaBreached && <span className="rounded bg-amber-200 px-1.5 py-0.5 text-xs font-semibold text-amber-950">{r.slaBreached}</span>}
-      <Link href={`/admin/reports/${x.id}`} className="ml-auto inline-flex min-h-11 items-center font-medium text-blue-800 underline">
+      <span className="text-fg-muted">{m.columns.age}: {age}</span>
+      {x.slaBreached && <span className="rounded bg-warning-soft px-1.5 py-0.5 text-xs font-semibold text-warning-fg">{r.slaBreached}</span>}
+      <Link href={`/admin/reports/${x.id}`} className="ml-auto inline-flex min-h-11 items-center rounded-full bg-primary-soft px-4 text-sm font-semibold text-primary-soft-fg transition-[background-color] duration-150 ease-out hover:bg-primary-soft/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40">
         {m.open}
       </Link>
     </article>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 import { requestPasswordReset } from "@/server/actions/auth-password.actions";
 import { FormAlert } from "./FormAlert";
 
@@ -22,7 +22,7 @@ export function ForgotPasswordForm() {
       <Button type="submit" loading={f.pending} fullWidth>
         {f.pending ? authCopy.pending : authCopy.forgotSubmit}
       </Button>
-      <Link href="/login" className="text-center text-blue-800 underline">{authCopy.backToLogin}</Link>
+      <Link href="/login" className="text-center text-link underline">{authCopy.backToLogin}</Link>
     </form>
   );
 }

@@ -1,5 +1,5 @@
 import "server-only";
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 import { logger } from "@/lib/logger";
 import { DELETION_PAGE, isBlockedStatus, redirectFor } from "@/lib/login-redirect";
 import { sanctionMessage } from "@/lib/sanction-message";

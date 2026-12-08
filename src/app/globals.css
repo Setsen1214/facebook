@@ -1,12 +1,188 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-:root {
-  --background: #ffffff;
-  --foreground: #111827;
+/* Theme: "Steppe Indigo". Light by default, dark via <html data-theme="dark">, and the OS
+   preference when no theme cookie is set (no data-theme attribute). Components use only the
+   semantic tokens below (bg-surface, text-fg, border-line, bg-primary, ...). */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+:root {
+  color-scheme: light;
+  --bg: #f5f5fa;
+  --surface: #ffffff;
+  --surface-2: #f0f0f7;
+  --surface-3: #e6e6f0;
+  --fg: #11132a;
+  --fg-muted: #4b4f69;
+  --fg-subtle: #62667f;
+  --line: #e4e4ee;
+  --line-strong: #8a8ea7;
+  --primary: #3f3cbb;
+  --primary-hover: #332fa0;
+  --primary-fg: #ffffff;
+  --primary-soft: #ecebfb;
+  --primary-soft-fg: #2c2a8f;
+  --link: #3532a8;
+  --ring: #5b58e0;
+  --accent: #e8a33d;
+  --danger: #b4232a;
+  --danger-hover: #951b21;
+  --danger-fg: #ffffff;
+  --danger-soft: #fdeced;
+  --success: #17703f;
+  --success-soft: #e5f4eb;
+  --warning: #9a5800;
+  --warning-soft: #fff3dd;
+  --warning-fg: #5c3500;
+  --teen: #0f6b62;
+  --teen-hover: #0b544d;
+  --teen-soft: #e3f4f1;
+  --teen-soft-line: #b4ddd6;
+  --shadow-sm: 0 1px 2px rgb(17 19 42 / 0.06);
+  --shadow-md: 0 1px 2px rgb(17 19 42 / 0.06), 0 4px 12px rgb(17 19 42 / 0.06);
+  --shadow-lg: 0 2px 6px rgb(17 19 42 / 0.08), 0 12px 32px rgb(17 19 42 / 0.12);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0c1a;
+  --surface: #121428;
+  --surface-2: #1a1d37;
+  --surface-3: #242845;
+  --fg: #e8e9f6;
+  --fg-muted: #a8abc6;
+  --fg-subtle: #9093b0;
+  --line: #252946;
+  --line-strong: #5b5f84;
+  --primary: #5d5ae0;
+  --primary-hover: #6f6ce8;
+  --primary-fg: #ffffff;
+  --primary-soft: #23244d;
+  --primary-soft-fg: #c8c7ff;
+  --link: #aeacff;
+  --ring: #8b88f5;
+  --danger: #f0676c;
+  --danger-hover: #f37f83;
+  --danger-fg: #1c0709;
+  --danger-soft: #3a151a;
+  --success: #4cc283;
+  --success-soft: #10301f;
+  --warning: #e3a33f;
+  --warning-soft: #33240b;
+  --warning-fg: #f4c879;
+  --teen: #1f9488;
+  --teen-hover: #25a597;
+  --teen-soft: #0f2b28;
+  --teen-soft-line: #1d4d47;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0a0c1a;
+    --surface: #121428;
+    --surface-2: #1a1d37;
+    --surface-3: #242845;
+    --fg: #e8e9f6;
+    --fg-muted: #a8abc6;
+    --fg-subtle: #9093b0;
+    --line: #252946;
+    --line-strong: #5b5f84;
+    --primary: #5d5ae0;
+    --primary-hover: #6f6ce8;
+    --primary-fg: #ffffff;
+    --primary-soft: #23244d;
+    --primary-soft-fg: #c8c7ff;
+    --link: #aeacff;
+    --ring: #8b88f5;
+    --danger: #d6363e;
+    --danger-hover: #e04a51;
+    --danger-soft: #3a151a;
+    --success: #4cc283;
+    --success-soft: #10301f;
+    --warning: #e3a33f;
+    --warning-soft: #33240b;
+    --warning-fg: #f4c879;
+    --teen: #1f9488;
+    --teen-hover: #25a597;
+    --teen-soft: #0f2b28;
+    --teen-soft-line: #1d4d47;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-fg: var(--primary-soft-fg);
+  --color-link: var(--link);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-fg: var(--warning-fg);
+  --color-teen: var(--teen);
+  --color-teen-hover: var(--teen-hover);
+  --color-teen-soft: var(--teen-soft);
+  --color-teen-soft-line: var(--teen-soft-line);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    --tw-ring-offset-color: var(--surface);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-soft-fg);
+  }
+}
+
+/* Theme switch: no transition smear (see src/lib/theme-client.ts). */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
 }

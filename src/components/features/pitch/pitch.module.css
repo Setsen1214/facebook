@@ -1,85 +1,74 @@
-/* Pitch deck (/pitch). Security-document look: cool paper, pine ink, jade seal, cinnabar stamp. */
+/* Pitch deck (/pitch). Heaven vs hell over the Mongolian steppe: tenger blue and gold above,
+   ember red below. Slides sit on the shared Battlefield backdrop. */
 .deck {
-  --paper: #edf1eb;
-  --ink: #15241f;
-  --muted: #3d4f48;
-  --jade: #1d6a57;
-  --cinnabar: #a12f29;
-  --gold: #b8964a;
-  --rule: #c3cfc6;
+  --night: #0a0d18;
+  --sky: #16305e;
+  --gold: #f2cf73;
+  --halo: #fff3c4;
+  --hell: #c92a1e;
+  --ember: #ff7b2e;
+  --ink: #f4efe2;
+  --muted: #c9c3b4;
+  --rule: rgba(242, 207, 115, 0.28);
+  --panel: rgba(10, 13, 24, 0.72);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: var(--paper);
+  background: var(--night);
   color: var(--ink);
   font-family: var(--sans);
   overflow: hidden;
   touch-action: pan-y;
 }
-.deck :focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+.deck :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-.progress { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--rule); z-index: 3; }
-.progressFill { height: 100%; background: var(--jade); transition: width 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.progress { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(201, 42, 30, 0.45); z-index: 3; }
+.progressFill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--halo)); box-shadow: 0 0 12px var(--gold); transition: width 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 .slide {
   position: absolute;
   inset: 0;
+  z-index: 1;
   overflow-y: auto;
   padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 6vw, 6rem) 6rem;
   display: flex;
   flex-direction: column;
-  animation: slideIn 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: slideIn 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.slide::before {
-  content: "";
-  position: fixed;
-  inset: 12px;
-  border: 1px solid var(--rule);
-  outline: 1px solid var(--rule);
-  outline-offset: -6px;
-  pointer-events: none;
-}
-.dark { background: var(--ink); color: var(--paper); }
-.dark::before { border-color: #33473f; outline-color: #33473f; }
 .inner { position: relative; width: 100%; max-width: 72rem; margin: auto; }
 
-.serial { font-family: var(--serif); font-size: 0.9rem; color: var(--muted); margin: 0 0 1.25rem; letter-spacing: 0.02em; }
-.dark .serial { color: #b9c7bf; }
-.h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.08; margin: 0 0 1rem; max-width: 22ch; text-wrap: balance; }
+.serial { font-family: var(--serif); font-size: 0.9rem; color: var(--gold); margin: 0 0 1.25rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.08; margin: 0 0 1rem; max-width: 24ch; text-wrap: balance; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
 .lead { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.55; max-width: 60ch; color: var(--muted); margin: 0 0 2rem; }
-.dark .lead { color: #cbd7d0; }
 .small { font-size: 0.85rem; line-height: 1.5; color: var(--muted); max-width: 70ch; margin: 0 0 1.25rem; }
-.dark .small { color: #b9c7bf; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 0.75rem; padding: 1rem 1.15rem; backdrop-filter: blur(6px); }
 
-.reveal { animation: rise 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 80ms + 120ms); }
+.reveal { animation: rise 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 140ms); }
 
 .controls {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 3vh, 1.75rem);
+  padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 3vh, 1.75rem);
   pointer-events: none;
-  padding-top: 1.5rem;
-  background: linear-gradient(to bottom, transparent, var(--paper) 45%);
+  background: linear-gradient(to bottom, transparent, rgba(10, 13, 24, 0.92) 50%);
 }
 .controls > * { pointer-events: auto; }
-.counter { font-family: var(--serif); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.counter { font-family: var(--serif); font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--gold); }
 .hint { font-size: 0.8rem; color: var(--muted); }
-.onDark { color: var(--paper); background: linear-gradient(to bottom, transparent, var(--ink) 45%); }
-.onDark .hint { color: #b9c7bf; }
 .buttons { display: flex; gap: 0.5rem; }
 .navBtn {
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
-  border: 1.5px solid currentColor; background: transparent; color: inherit;
+  border: 1.5px solid var(--gold); background: transparent; color: var(--gold);
   font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
-  transition: background-color 160ms, color 160ms;
+  transition: background-color 160ms, color 160ms, box-shadow 160ms;
 }
-.navBtn:hover:not(:disabled) { background: var(--jade); border-color: var(--jade); color: #fff; }
-.navBtn:disabled { opacity: 0.35; cursor: default; }
+.navBtn:hover:not(:disabled) { background: var(--gold); color: var(--night); box-shadow: 0 0 18px var(--gold); }
+.navBtn:disabled { opacity: 0.3; cursor: default; }
 
-@keyframes slideIn { from { opacity: 0; transform: translateX(2.5%); } to { opacity: 1; transform: none; } }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(1.5%) scale(0.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 640px) {
   .slide { padding-top: 2.75rem; }

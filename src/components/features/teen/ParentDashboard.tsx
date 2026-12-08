@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { parentCopy as m } from "@/lib/i18n/mn/teen-parent";
+import { parentCopy as m } from "@/lib/i18n/copy/teen-parent";
 import { parentRemoveFriend, revokeParentLink } from "@/server/actions/teen.actions";
 import type { ParentOverview } from "@/types/teen";
 import { PrivacyToggles } from "./PrivacyToggles";
@@ -22,16 +22,16 @@ export function ParentDashboard({ teens }: { teens: Teen[] }) {
     setError(null);
     router.refresh();
   };
-  if (teens.length === 0) return <p className="text-gray-800">{m.none}</p>;
+  if (teens.length === 0) return <p className="text-fg">{m.none}</p>;
 
   return (
     <div className="flex flex-col gap-4">
-      <p role="note" className="rounded-lg border-l-4 border-teal-800 bg-white p-3 font-semibold text-gray-900">{m.messagesPrivate}</p>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      <p role="note" className="rounded-lg border-l-4 border-teen bg-surface p-3 font-semibold text-fg">{m.messagesPrivate}</p>
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       {teens.map((teen) => (
         <Card key={teen.teenId} title={teen.displayName}>
           <h3 className="mt-2 font-semibold">{m.friends}</h3>
-          {teen.friends.length === 0 ? <p className="text-gray-700">{m.noFriends}</p> : (
+          {teen.friends.length === 0 ? <p className="text-fg-muted">{m.noFriends}</p> : (
             <ul className="flex flex-col gap-1">
               {teen.friends.map((f) => (
                 <li key={f.userId} className="flex items-center justify-between gap-2">
@@ -42,7 +42,7 @@ export function ParentDashboard({ teens }: { teens: Teen[] }) {
             </ul>
           )}
           <h3 className="mt-3 font-semibold">{m.groups}</h3>
-          {teen.groups.length === 0 ? <p className="text-gray-700">{m.noGroups}</p> : (
+          {teen.groups.length === 0 ? <p className="text-fg-muted">{m.noGroups}</p> : (
             <ul className="list-inside list-disc">{teen.groups.map((g) => <li key={g.id}>{g.name}</li>)}</ul>
           )}
           <h3 className="mt-3 font-semibold">{m.privacy}</h3>

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { admin } from "../rls/harness/admin";
-import { authErrors } from "@/lib/i18n/mn/auth";
-import { teenCopy } from "@/lib/i18n/mn/teen";
+import { authErrors } from "@/lib/i18n/copy/auth";
+import { teenCopy } from "@/lib/i18n/copy/teen";
 import { fillRegister, loginAs } from "./helpers/forms";
 import { axeViolations, mainUser, signIn } from "./helpers/social";
 import { setTeenFlag, teenUser } from "./helpers/teen";

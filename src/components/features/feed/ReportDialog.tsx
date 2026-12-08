@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Textarea } from "@/components/ui/Textarea";
-import { reportsCopy as m } from "@/lib/i18n/mn/reports";
+import { reportsCopy as m } from "@/lib/i18n/copy/reports";
 import { createReport } from "@/server/actions/reports.actions";
 import { REPORT_REASONS } from "@/server/validators/reports.schema";
 import type { ReportReason, ReportTarget } from "@/types/report";
@@ -33,20 +33,20 @@ export function ReportDialog({ targetType, targetId, onClose }: ReportDialogProp
   return (
     <Modal open onClose={onClose} title={m.title}>
       {sent ? (
-        <p role="status" className="text-gray-900">{m.sent}</p>
+        <p role="status" className="text-fg">{m.sent}</p>
       ) : (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
           <fieldset className="flex flex-col gap-1" aria-describedby={error ? "report-error" : undefined}>
-            <legend className="mb-1 text-sm font-medium text-gray-900">{m.reason}</legend>
+            <legend className="mb-1 text-sm font-medium text-fg">{m.reason}</legend>
             {REPORT_REASONS.map((r) => (
-              <label key={r} className="flex min-h-11 items-center gap-3 text-gray-900">
+              <label key={r} className="flex min-h-11 items-center gap-3 text-fg">
                 <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="size-5" />
                 {m.reasons[r]}
               </label>
             ))}
           </fieldset>
           <Textarea label={m.note} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
-          {error && <p id="report-error" role="alert" className="text-sm text-red-700">{error}</p>}
+          {error && <p id="report-error" role="alert" className="text-sm text-danger">{error}</p>}
           <Button type="submit" loading={pending}>{m.submit}</Button>
         </form>
       )}

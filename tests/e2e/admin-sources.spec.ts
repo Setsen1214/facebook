@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { sourcesCopy } from "@/lib/i18n/mn/growth";
+import { sourcesCopy } from "@/lib/i18n/copy/growth";
 import { admin } from "../rls/harness/admin";
 import { adminEnroll } from "./helpers/admin";
 import { field, loginAs } from "./helpers/forms";

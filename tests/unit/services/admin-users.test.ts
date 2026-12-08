@@ -89,4 +89,11 @@ describe("admin users", () => {
     expect(q.liftSanctions).not.toHaveBeenCalled();
     expect(q.upsertRole).not.toHaveBeenCalled();
   });
+
+  it("counts a just-created sanction as active despite a small DB clock lead", () => {
+    const now = Date.parse("2026-01-01T00:00:00Z");
+    const s = { id: "s9", kind: "ban", reasonCode: "other", reason: null, startsAt: "2026-01-01T00:00:01Z", endsAt: null, liftedAt: null };
+    expect(users.activeSanction([s] as never, now)?.id).toBe("s9");
+    expect(users.activeSanction([{ ...s, startsAt: "2026-01-01T00:01:00Z" }] as never, now)).toBeNull();
+  });
 });

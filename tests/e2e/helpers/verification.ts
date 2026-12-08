@@ -1,8 +1,8 @@
 // ID verification E2E steps (AC-M1-30..38): user consent + uploads + submit, staff review.
 import { expect, type Browser, type Page } from "@playwright/test";
 import { qrPng } from "@/lib/qr-png";
-import { verificationCopy as t } from "@/lib/i18n/mn/verification";
-import { reviewCopy as r } from "@/lib/i18n/mn/verification-admin";
+import { verificationCopy as t } from "@/lib/i18n/copy/verification";
+import { reviewCopy as r } from "@/lib/i18n/copy/verification-admin";
 import { admin } from "../../rls/harness/admin";
 import { adminEnroll } from "./admin";
 import { field, loginAs } from "./forms";

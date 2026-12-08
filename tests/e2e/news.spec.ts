@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { t } from "@/lib/i18n/format";
-import { adminOutletsCopy as a } from "@/lib/i18n/mn/admin-outlets";
-import { newsCopy as m } from "@/lib/i18n/mn/news";
-import { newsFormsCopy as f } from "@/lib/i18n/mn/news-forms";
+import { adminOutletsCopy as a } from "@/lib/i18n/copy/admin-outlets";
+import { newsCopy as m } from "@/lib/i18n/copy/news";
+import { newsFormsCopy as f } from "@/lib/i18n/copy/news-forms";
 import { admin } from "../rls/harness/admin";
 import { audited } from "./helpers/admin";
 import { axeViolations, mainUser, signIn } from "./helpers/social";

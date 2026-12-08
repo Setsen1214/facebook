@@ -1,5 +1,5 @@
 import "server-only";
-import { newsFormsCopy } from "@/lib/i18n/mn/news-forms";
+import { newsFormsCopy } from "@/lib/i18n/copy/news-forms";
 import { fail, ok } from "@/server/http";
 import { verifiedViewer, viewer } from "@/server/services/viewer.service";
 import type { EditArticleInput, PublishArticleInput } from "@/server/validators/news.schema";

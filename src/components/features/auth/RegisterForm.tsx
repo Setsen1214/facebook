@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useActionForm } from "@/hooks/useActionForm";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 import { register } from "@/server/actions/auth.actions";
 import { BirthdateSelect } from "./BirthdateSelect";
 import { ConsentCheckboxes } from "./ConsentCheckboxes";
@@ -64,7 +64,7 @@ export function RegisterForm() {
       <Button type="submit" loading={f.pending} fullWidth>
         {f.pending ? authCopy.pending : authCopy.registerSubmit}
       </Button>
-      <Link href="/login" className="text-center text-blue-800 underline">{authCopy.haveAccount}</Link>
+      <Link href="/login" className="text-center text-link underline">{authCopy.haveAccount}</Link>
     </form>
   );
 }

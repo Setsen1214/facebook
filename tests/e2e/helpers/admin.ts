@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
-import { adminCopy } from "@/lib/i18n/mn/admin";
-import { authFields } from "@/lib/i18n/mn/auth";
-import { mfaCopy } from "@/lib/i18n/mn/mfa";
+import { adminCopy } from "@/lib/i18n/copy/admin";
+import { authFields } from "@/lib/i18n/copy/auth";
+import { mfaCopy } from "@/lib/i18n/copy/mfa";
 import { admin } from "../../rls/harness/admin";
 import { field } from "./forms";
 import { totp } from "./totp";

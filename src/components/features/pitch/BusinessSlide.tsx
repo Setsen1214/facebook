@@ -1,4 +1,4 @@
-import { pitchCopy } from "@/lib/i18n/mn/pitch";
+import { pitchCopy } from "@/lib/i18n/copy/pitch";
 import { stagger } from "./nav";
 import s from "./pitch.module.css";
 import t from "./slides.module.css";

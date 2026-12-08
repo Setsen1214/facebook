@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { adminCopy, auditCopy } from "@/lib/i18n/mn/admin";
-import { errorMessages } from "@/lib/i18n/mn/errors";
+import { adminCopy, auditCopy } from "@/lib/i18n/copy/admin";
+import { errorMessages } from "@/lib/i18n/copy/errors";
 import { admin } from "../rls/harness/admin";
 import { adminChallenge, adminEnroll, adminPassword, finishEnroll } from "./helpers/admin";
 import { loginAs } from "./helpers/forms";

@@ -1,7 +1,7 @@
 import "server-only";
 import { getEnv } from "@/config/env";
 import { hmacBytes } from "@/lib/hmac";
-import { reviewCopy } from "@/lib/i18n/mn/verification-admin";
+import { reviewCopy } from "@/lib/i18n/copy/verification-admin";
 import { selectReviewRow } from "@/server/db/queries/admin-verification";
 import { getServerClient } from "@/server/db/server-client";
 import { getServiceClient } from "@/server/db/service-client";

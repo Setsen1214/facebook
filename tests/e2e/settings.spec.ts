@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
-import { deletionCopy, settingsCopy } from "@/lib/i18n/mn/settings";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
+import { deletionCopy, settingsCopy } from "@/lib/i18n/copy/settings";
 import { loginAs } from "./helpers/forms";
 import { mailCount } from "./helpers/inbucket";
 import { refreshWorks } from "./helpers/session";

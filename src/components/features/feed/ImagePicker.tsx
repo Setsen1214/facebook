@@ -1,9 +1,10 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { useId } from "react";
 import type { PickedImage } from "@/hooks/useImageUploads";
 import { t } from "@/lib/i18n/format";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 
 // Up to 4 images with previews and remove buttons (AC-M2-04). The file input is a real,
 // labeled control; upload errors are shown next to each preview.
@@ -19,14 +20,14 @@ export function ImagePicker({ images, max, onAdd, onRemove }: ImagePickerProps) 
           {images.map((img, i) => (
             <li key={img.id} className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-              <img src={img.preview} alt={t(feedCopy.imagePreview, { n: i + 1 })} className="aspect-square w-full rounded-lg object-cover" />
-              {img.status === "uploading" && <span role="status" className="absolute inset-x-0 bottom-0 bg-white/90 text-center text-xs">{feedCopy.uploading}</span>}
-              {img.error && <span role="alert" className="block text-xs text-red-700">{img.error}</span>}
+              <img src={img.preview} alt={t(feedCopy.imagePreview, { n: i + 1 })} className="aspect-square w-full rounded-lg object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10" />
+              {img.status === "uploading" && <span role="status" className="absolute inset-x-0 bottom-0 bg-surface/90 text-center text-xs">{feedCopy.uploading}</span>}
+              {img.error && <span role="alert" className="block text-xs text-danger">{img.error}</span>}
               <button
                 type="button"
                 onClick={() => onRemove(img.id)}
                 aria-label={`${feedCopy.removeImage} ${i + 1}`}
-                className="absolute right-0 top-0 inline-flex size-11 items-center justify-center rounded-full bg-black/60 text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
+                className="absolute right-0 top-0 inline-flex size-11 items-center justify-center rounded-full bg-black/60 text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
               >
                 <span aria-hidden="true">×</span>
               </button>
@@ -35,10 +36,10 @@ export function ImagePicker({ images, max, onAdd, onRemove }: ImagePickerProps) 
         </ul>
       )}
       {left > 0 && (
-        <label htmlFor={id} className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium text-blue-800 hover:bg-blue-50 focus-within:ring-4 focus-within:ring-blue-500">
-          <span aria-hidden="true">🖼</span>
+        <label htmlFor={id} className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-medium text-link transition-[background-color] duration-150 ease-out hover:bg-primary-soft focus-within:ring-4 focus-within:ring-ring/40">
+          <Icon name="image" size={20} />
           {feedCopy.addImage}
-          <span className="text-gray-700">({t(feedCopy.imagesLeft, { n: left })})</span>
+          <span className="text-fg-subtle max-sm:sr-only">({t(feedCopy.imagesLeft, { n: left })})</span>
           <input id={id} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => { onAdd(e.target.files); e.target.value = ""; }} />
         </label>
       )}

@@ -3,7 +3,7 @@ import { QueueAges } from "@/components/features/admin/QueueAges";
 import { SourceTable } from "@/components/features/admin/SourceTable";
 import { AdminShell } from "@/components/layout/AdminShell";
 import { formatNumber } from "@/lib/i18n/format";
-import { dashboardCopy as m } from "@/lib/i18n/mn/admin-content";
+import { dashboardCopy as m } from "@/lib/i18n/copy/admin-content";
 import { getMetrics } from "@/server/services/admin-metrics.service";
 import type { ReturnRate } from "@/types/admin";
 
@@ -15,9 +15,9 @@ export default async function AdminHomePage() {
   const res = await getMetrics().catch(() => null);
   return (
     <AdminShell>
-      <h1 className="mb-4 text-2xl font-bold text-gray-900">{m.title}</h1>
+      <h1 className="mb-4 text-2xl font-bold text-fg">{m.title}</h1>
       {!res?.ok ? (
-        res && <p role="alert" className="text-gray-900">{res.error.message}</p>
+        res && <p role="alert" className="text-fg">{res.error.message}</p>
       ) : (
         <div className="flex flex-col gap-6">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -31,11 +31,11 @@ export default async function AdminHomePage() {
             <MetricCard testId="metric-reports" {...m.openReports} value={formatNumber(res.data.openReports)} />
           </div>
           <section aria-labelledby="sources-title" className="flex flex-col gap-2">
-            <h2 id="sources-title" className="text-lg font-semibold text-gray-900">{m.sources}</h2>
+            <h2 id="sources-title" className="text-lg font-semibold text-fg">{m.sources}</h2>
             <SourceTable rows={res.data.perSource} noSource={res.data.noSource} />
           </section>
           <section aria-labelledby="queues-title" className="flex flex-col gap-2">
-            <h2 id="queues-title" className="text-lg font-semibold text-gray-900">{m.queues}</h2>
+            <h2 id="queues-title" className="text-lg font-semibold text-fg">{m.queues}</h2>
             <QueueAges queues={res.data.queues} />
           </section>
         </div>

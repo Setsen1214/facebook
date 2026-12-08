@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { useApiList } from "@/hooks/useApiList";
-import { newsCopy as m } from "@/lib/i18n/mn/news";
+import { newsCopy as m } from "@/lib/i18n/copy/news";
 import type { ArticleCard as Card } from "@/types/news";
 import { ArticleCard } from "./ArticleCard";
 
@@ -18,7 +18,7 @@ export function NewsList({ scope = "followed", outlet }: Props) {
     <EmptyState title={m.outletEmpty} />
   ) : scope === "followed" ? (
     <EmptyState title={m.feedEmpty} description={m.feedEmptyHint}
-      action={<Link href="/news/outlets" className="inline-flex min-h-11 items-center font-medium text-blue-800 underline">{m.browseOutlets}</Link>} />
+      action={<Link href="/news/outlets" className="inline-flex min-h-11 items-center rounded-full bg-primary-soft px-4 text-sm font-semibold text-primary-soft-fg transition-[background-color] duration-150 ease-out hover:bg-primary-soft/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40">{m.browseOutlets}</Link>} />
   ) : (
     <EmptyState title={m.allEmpty} />
   );

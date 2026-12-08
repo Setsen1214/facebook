@@ -19,7 +19,7 @@ export function Textarea({ label, hideLabel, error, counter, className, ...rest 
   const near = counter ? counter.value > counter.max * 0.9 : false;
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className={cn("text-sm font-medium text-gray-900", hideLabel && "sr-only")}>
+      <label htmlFor={id} className={cn("text-sm font-medium text-fg", hideLabel && "sr-only")}>
         {label}
       </label>
       <textarea
@@ -27,20 +27,21 @@ export function Textarea({ label, hideLabel, error, counter, className, ...rest 
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          "min-h-20 w-full rounded-lg border bg-white p-3 text-base text-gray-900",
-          "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500",
-          error ? "border-red-700" : "border-gray-500",
+          "min-h-20 w-full rounded-xl border bg-surface p-3.5 text-base text-fg placeholder:text-fg-subtle",
+          "transition-[border-color,box-shadow] duration-150 ease-out",
+          "focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30",
+          error ? "border-danger" : "border-line-strong",
           className,
         )}
         {...rest}
       />
       {counter && (
-        <p id={`${id}-count`} aria-live={near ? "polite" : "off"} className={cn("self-end text-sm", counter.value > counter.max ? "text-red-700" : "text-gray-700")}>
+        <p id={`${id}-count`} aria-live={near ? "polite" : "off"} className={cn("self-end text-sm", counter.value > counter.max ? "text-danger" : "text-fg-muted")}>
           {counter.value}/{counter.max}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm text-red-700">
+        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

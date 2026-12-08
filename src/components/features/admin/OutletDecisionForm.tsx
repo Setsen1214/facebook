@@ -5,7 +5,7 @@ import { FormAlert } from "@/components/features/auth/FormAlert";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { useActionForm } from "@/hooks/useActionForm";
-import { adminOutletsCopy as m } from "@/lib/i18n/mn/admin-outlets";
+import { adminOutletsCopy as m } from "@/lib/i18n/copy/admin-outlets";
 import { decideOutlet } from "@/server/actions/news-outlets.actions";
 
 // Staff decision on an outlet (AC-M4-02, AC-M4-11): approve or reject a pending
@@ -22,10 +22,10 @@ export function OutletDecisionForm({ id, options, onDone }: Props) {
       <input type="hidden" name="id" value={id} />
       <FormAlert message={f.formError} />
       <fieldset className="flex flex-wrap gap-4">
-        <legend className="mb-1 text-sm font-medium text-gray-900">{m.decision}</legend>
+        <legend className="mb-1 text-sm font-medium text-fg">{m.decision}</legend>
         {options.map((d, i) => (
-          <label key={d} className="flex min-h-11 items-center gap-2 text-gray-900">
-            <input type="radio" name="decision" value={d} defaultChecked={i === 0} className="size-5 accent-blue-700" />
+          <label key={d} className="flex min-h-11 items-center gap-2 text-fg">
+            <input type="radio" name="decision" value={d} defaultChecked={i === 0} className="size-5 accent-primary" />
             {m[d]}
           </label>
         ))}

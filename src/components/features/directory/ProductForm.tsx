@@ -7,7 +7,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Textarea } from "@/components/ui/Textarea";
 import { ImagePicker } from "@/components/features/feed/ImagePicker";
 import { useImageUploads } from "@/hooks/useImageUploads";
-import { businessCopy as m } from "@/lib/i18n/mn/profile";
+import { businessCopy as m } from "@/lib/i18n/copy/profile";
 import { upsertProduct } from "@/server/actions/business.actions";
 import type { Product } from "@/types/business";
 
@@ -38,10 +38,10 @@ export function ProductForm({ businessId, product, onClose, onSaved }: Props) {
         <Input label={m.price} value={form.priceMnt} onChange={set("priceMnt")} inputMode="numeric" error={errors.priceMnt} required />
         <Textarea label={m.description} value={form.description} onChange={set("description")} error={errors.description} />
         <fieldset>
-          <legend className="text-sm font-medium text-gray-900">{m.productImage}</legend>
+          <legend className="text-sm font-medium text-fg">{m.productImage}</legend>
           <ImagePicker images={image.images} max={1} onAdd={image.add} onRemove={image.remove} />
         </fieldset>
-        {errors._form && <p role="alert" className="text-sm text-red-700">{errors._form}</p>}
+        {errors._form && <p role="alert" className="text-sm text-danger">{errors._form}</p>}
         <Button type="submit" loading={pending} disabled={image.busy}>{product ? m.editProduct : m.addProduct}</Button>
       </form>
     </Modal>

@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { adminReportsCopy as rc } from "@/lib/i18n/mn/admin-content";
-import { adminUsersCopy as uc } from "@/lib/i18n/mn/admin-users";
-import { errorMessages } from "@/lib/i18n/mn/errors";
-import { reportsCopy } from "@/lib/i18n/mn/reports";
+import { adminReportsCopy as rc } from "@/lib/i18n/copy/admin-content";
+import { adminUsersCopy as uc } from "@/lib/i18n/copy/admin-users";
+import { errorMessages } from "@/lib/i18n/copy/errors";
+import { reportsCopy } from "@/lib/i18n/copy/reports";
 import { admin } from "../rls/harness/admin";
 import { audited } from "./helpers/admin";
 import { loginAs } from "./helpers/forms";

@@ -1,0 +1,25 @@
+// English copy; mirrors locales/mn/reports.ts (same keys).
+export const reportsCopy = {
+  title: "Report",
+  reason: "Reason",
+  reasonRequired: "Choose a reason.",
+  reasons: {
+    spam: "Spam",
+    harassment: "Harassment or abuse",
+    scam: "Scam",
+    impersonation: "Impersonation",
+    minor_safety: "Child safety",
+    hate: "Hate",
+    other: "Other",
+  },
+  note: "Additional details",
+  noteTooLong: "Details must be 1000 characters or fewer.",
+  targetInvalid: "Invalid request.",
+  submit: "Submit",
+  sent: "Thank you. Staff will review your report.",
+  statuses: { open: "Under review", upheld: "Action taken", dismissed: "No violation found" },
+  decisionReasonRequired: "Enter a reason for the decision.",
+  decisionInvalid: "Invalid decision.",
+  priorities: { normal: "Normal", high: "High", urgent: "Urgent" },
+  slaBreached: "Overdue",
+} as const;

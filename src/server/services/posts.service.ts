@@ -1,5 +1,5 @@
 import "server-only";
-import { feedCopy as m } from "@/lib/i18n/mn/feed";
+import { feedCopy as m } from "@/lib/i18n/copy/feed";
 import * as q from "@/server/db/queries/posts";
 import { fail, ok, writeFail } from "@/server/http";
 import { toPosts } from "@/server/services/post-view.service";

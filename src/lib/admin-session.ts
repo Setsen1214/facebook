@@ -4,6 +4,9 @@
 // A missing row is started only for a session whose TOTP step is itself recent, so a
 // stolen old AAL2 cookie cannot open a new admin session after an expiry.
 
+import { CLOCK_SKEW_SEC } from "./clock";
+
+export { CLOCK_SKEW_SEC };
 export const ADMIN_IDLE_SEC = 8 * 60 * 60;
 export const ADMIN_TOUCH_SEC = 60;
 
@@ -16,7 +19,7 @@ export function judgeAdminSession(row: AdminSessionRow, aal2AtSec: number | null
   if (!row) {
     if (aal2AtSec === null) return "expire";
     const age = nowSec - aal2AtSec;
-    return age >= 0 && age < ADMIN_IDLE_SEC ? "start" : "expire";
+    return age >= -CLOCK_SKEW_SEC && age < ADMIN_IDLE_SEC ? "start" : "expire";
   }
   const lastSeen = toSec(row.lastSeenAt);
   if (!Number.isFinite(lastSeen)) return "expire";

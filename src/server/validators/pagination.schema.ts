@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { errorMessages } from "@/lib/i18n/mn/errors";
+import { errorMessages } from "@/lib/i18n/copy/errors";
 import { clampLimit, decodeCursor, type Cursor } from "@/lib/cursor";
 
 // Query of every cursor list route (spec features cursor contract, AC-M2-11, AC-M2-32).

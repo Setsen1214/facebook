@@ -3,7 +3,7 @@ import { APP_NAME } from "@/config/site";
 // Public pitch deck copy (/pitch). English with Mongolian product terms; the law slides
 // live in pitch-laws.ts. Figures cite DataReportal "Digital 2026: Mongolia".
 export const pitchCopy = {
-  meta: { title: `${APP_NAME}: pitch`, description: "Pitch deck: a social network for ID-verified people in Mongolia." },
+  meta: { title: `${APP_NAME}: pitch`, description: "Pitch deck: heaven against the bots, a social network for ID-verified people in Mongolia." },
   nav: {
     label: "Pitch deck",
     prev: "Previous slide",
@@ -12,33 +12,36 @@ export const pitchCopy = {
     hint: "Use the arrow keys, space or swipe",
     serial: (n: number, total: number) => `No. ${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
     slides: {
-      title: "Title", problem: "Problem", solution: "Solution", audience: "Target audience", business: "Business model",
+      title: "Title", problem: "Problem: the bots", dramas: "Problem: two dramas", champion: "Our champion",
+      solution: "Solution", audience: "Target audience", business: "Business model", leaders: "The state's position",
       "laws-support": "Laws that support us", "laws-risk": "Laws that constrain us", sources: "Sources", closing: "Closing",
     },
   },
   title: {
     wordmark: APP_NAME,
+    eyebrow: "The battle for Mongolia's feed",
     tagline: "One real person. One account.",
-    mn: "Нэг хүн, нэг бүртгэл",
-    lead: "A Mongolian social network where every account belongs to an ID-verified person. Pseudonyms are fine; fakes are not.",
-    stamp: "Баталгаажсан",
-    stampSub: "verified",
-    seal: "ID",
+    mn: "Үнэний төлөөх тулаан · Нэг хүн, нэг бүртгэл",
+    lead: "Hell sent the bots. We are the answer from heaven: a Mongolian social network where every account belongs to an ID-verified person. Pseudonyms are fine; fakes are not.",
   },
   problem: {
-    heading: "Nobody can tell who is real",
+    heading: "Hell has opened accounts. Nobody can tell who is real.",
     stat: "2.70M",
     statLabel: "social media identities in Mongolia, 76.5% of the population (Oct 2025). DataReportal warns these may not be unique people.",
+    facts: [
+      { n: "350K", label: "fake accounts in Mongolia: a 2023 estimate by the then Speaker, not audited." },
+      { n: "34%", label: "of Mongolians meet false information daily or almost daily (IRI poll, 2022)." },
+    ],
     items: [
-      { title: "Fake and duplicate accounts", body: "Impersonators, sock puppets and bought followers look the same as real people." },
-      { title: "Marketplace scams", body: "Group sellers take a transfer and vanish. A buyer has no way to check a phone number or a handle first." },
-      { title: "Unsourced news", body: "Rumours travel faster than corrections, and nothing shows when a story was fixed." },
-      { title: "Children next to strangers", body: "13 to 15 year olds share the same open space with adults they do not know." },
+      { title: "Legions of fakes", body: "Impersonators, sock puppets and bought followers look the same as real people." },
+      { title: "Scam demons", body: "Group sellers take a transfer and vanish. A buyer has no way to check a phone number or a handle first." },
+      { title: "Rumour fire", body: "Rumours travel faster than corrections, and nothing shows when a story was fixed." },
+      { title: "Strangers at the gate", body: "13 to 15 year olds share the same open space with adults they do not know." },
     ],
   },
   solution: {
-    heading: "Verify once. Trust everything built on it.",
-    core: "ID-verified person",
+    heading: "Heaven's armour: verify once, trust everything built on it.",
+    core: "Shield: one ID-verified person",
     coreNote: "Human review. ID images deleted at decision. Register number kept only as an HMAC.",
     modules: [
       { name: "Feed and DMs", mn: "Нүүр", body: "Chronological. Followed people first. No engagement ranking." },
@@ -49,7 +52,7 @@ export const pitchCopy = {
     ],
   },
   audience: {
-    heading: "Who it is for",
+    heading: "The people we defend",
     lead: "Mongolian speakers who already live online and pay the cost of not knowing who is real.",
     segments: [
       { who: "Everyday adults, 16+", why: "Want a feed of real people and DMs without fake accounts." },
@@ -73,7 +76,7 @@ export const pitchCopy = {
     guardrails: "No ad targeting on personal data. No engagement ranking. Teen space is never monetised.",
   },
   closing: {
-    heading: "Real people, in one place, under Mongolian law.",
+    heading: "Join the host of heaven. Take Mongolia's feed back from the bots.",
     asks: [
       "A data protection lawyer to review ID handling, consents and the Scam check.",
       "A Mongolian hosting partner for sensitive data.",

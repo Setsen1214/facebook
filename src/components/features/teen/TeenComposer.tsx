@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Textarea } from "@/components/ui/Textarea";
 import { useTeenImages } from "@/hooks/useTeenImages";
-import { teenCopy as m } from "@/lib/i18n/mn/teen";
+import { teenCopy as m } from "@/lib/i18n/copy/teen";
 import { createTeenPost } from "@/server/actions/teen-content.actions";
 
 // Teen composer (AC-M5-12): text with a kind, up to 4 WebP images. Image posts go to staff
@@ -36,29 +36,29 @@ export function TeenComposer({ groupId, onPosted }: { groupId?: string; onPosted
     <Card>
       <form onSubmit={submit} className="flex flex-col gap-3" aria-label={m.composerTitle}>
         <Textarea label={m.composerBody} value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} required rows={3} />
-        <label className="flex flex-col gap-1 text-sm font-medium text-gray-900">
+        <label className="flex flex-col gap-1 text-sm font-medium text-fg">
           {m.composerKind}
-          <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="min-h-11 rounded-lg border border-gray-400 bg-white px-3">
+          <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="min-h-11 rounded-xl border border-line-strong bg-surface px-3">
             {KINDS.map((k) => <option key={k} value={k}>{m.kinds[k]}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-sm font-medium text-gray-900">
+        <label className="flex flex-col gap-1 text-sm font-medium text-fg">
           {m.composerImages}
           <input type="file" accept="image/*" multiple disabled={img.images.length >= 4} onChange={(e) => { img.add(e.target.files, m.uploading); e.target.value = ""; }} className="min-h-11" />
-          <span className="font-normal text-gray-700">{m.composerImageNote}</span>
+          <span className="font-normal text-fg-muted">{m.composerImageNote}</span>
         </label>
         {img.images.length > 0 && (
           <ul className="flex flex-col gap-1 text-sm">
             {img.images.map((i) => (
               <li key={i.id} className="flex items-center justify-between gap-2">
-                <span className={i.status === "error" ? "text-red-700" : "text-gray-800"}>{i.status === "uploading" ? m.uploading : i.error ?? i.name}</span>
+                <span className={i.status === "error" ? "text-danger" : "text-fg"}>{i.status === "uploading" ? m.uploading : i.error ?? i.name}</span>
                 <Button type="button" size="sm" variant="ghost" onClick={() => img.remove(i.id)}>{m.removeImage}</Button>
               </li>
             ))}
           </ul>
         )}
         <FormAlert message={msg?.text} tone={msg?.tone} />
-        <Button type="submit" loading={pending} disabled={img.busy || body.trim() === ""} className="self-end bg-teal-800 hover:bg-teal-900">{m.composerSubmit}</Button>
+        <Button type="submit" loading={pending} disabled={img.busy || body.trim() === ""} className="self-end bg-teen hover:bg-teen-hover">{m.composerSubmit}</Button>
       </form>
     </Card>
   );

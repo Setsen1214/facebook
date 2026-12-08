@@ -48,12 +48,12 @@ export function ActionMenu({ label, items, className }: { label: string; items: 
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex size-11 items-center justify-center rounded-full text-gray-800 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
+        className="inline-flex size-11 items-center justify-center rounded-full text-fg hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
       >
         <span aria-hidden="true">⋯</span>
       </button>
       {open && (
-        <ul id={menuId} role="menu" aria-label={label} className="absolute right-0 z-30 mt-1 min-w-48 rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+        <ul id={menuId} role="menu" aria-label={label} className="absolute right-0 z-30 mt-1 min-w-48 overscroll-contain rounded-xl border border-transparent bg-surface p-1 shadow-lg">
           {items.map((item) => (
             <li key={item.label} role="none">
               <button
@@ -64,8 +64,8 @@ export function ActionMenu({ label, items, className }: { label: string; items: 
                   item.onSelect();
                 }}
                 className={cn(
-                  "flex min-h-11 w-full items-center px-4 text-left hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none",
-                  item.danger ? "text-red-800" : "text-gray-900",
+                  "flex min-h-11 w-full items-center px-4 text-left hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none",
+                  item.danger ? "text-danger" : "text-fg",
                 )}
               >
                 {item.label}

@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { newsFormsCopy } from "@/lib/i18n/mn/news-forms";
+import { newsFormsCopy } from "@/lib/i18n/copy/news-forms";
 import { outletSlug } from "@/lib/slug";
 import { OUTLET_COLUMNS, toOutlet, type OutletRow } from "@/server/db/queries/news";
 import { fail, ok } from "@/server/http";
@@ -14,11 +14,11 @@ import { CONSENT_VERSIONS } from "@/config/consent-versions";
 // Outlets (spec features M4 applyOutlet, followOutlet, unfollowOutlet; AC-M4-01, AC-M4-05).
 // Apply: verified user, rate limited, through apply_outlet() (consent row, own certificate
 // in outlet-docs, one pending application). Follows: own rows, approved outlets only.
-const APPLY_ERRORS: Record<string, ApiResult<never>> = {
+const applyErrors = (): Record<string, ApiResult<never>> => ({
   "23505": fail("CONFLICT", { fields: { name: newsFormsCopy.errors.pendingExists } }),
   "22023": fail("VALIDATION", { fields: { certPath: newsFormsCopy.errors.certRequired } }),
   "42501": fail("FORBIDDEN"),
-};
+});
 
 export async function applyOutlet(input: ApplyOutletInput): Promise<ApiResult<{ id: string }>> {
   const who = await verifiedViewer("outlet_apply");
@@ -29,7 +29,7 @@ export async function applyOutlet(input: ApplyOutletInput): Promise<ApiResult<{ 
     p_cert_path: input.certPath, p_consent_version: CONSENT_VERSIONS.outlet_application,
   });
   if (!error) return ok({ id: input.id });
-  const mapped = APPLY_ERRORS[error.code ?? ""];
+  const mapped = applyErrors()[error.code ?? ""];
   if (!mapped) throw new Error("outlets: apply failed");
   return mapped;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ui } from "@/lib/i18n/mn/ui";
+import { ui } from "@/lib/i18n/copy/ui";
 import { MOBILE_BAR_MAX, navFor } from "@/lib/nav";
 
 // Orchestrator fix: a teen-space account on /settings never sees the Main navigation.

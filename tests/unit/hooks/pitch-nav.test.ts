@@ -12,7 +12,9 @@ const total = SLIDE_SLUGS.length;
 
 describe("pitch deck navigation", () => {
   it("has the required slide order", () => {
-    expect(SLIDE_SLUGS.slice(0, 7)).toEqual(["title", "problem", "solution", "audience", "business", "laws-support", "laws-risk"]);
+    expect(SLIDE_SLUGS.slice(0, 10)).toEqual([
+      "title", "problem", "dramas", "champion", "solution", "audience", "business", "leaders", "laws-support", "laws-risk",
+    ]);
     expect(SLIDE_SLUGS.at(-1)).toBe("closing");
   });
 

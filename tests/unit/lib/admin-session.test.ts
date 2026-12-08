@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aal2TimeFromAmr, ADMIN_IDLE_SEC, judgeAdminSession } from "@/lib/admin-session";
+import { aal2TimeFromAmr, ADMIN_IDLE_SEC, CLOCK_SKEW_SEC, judgeAdminSession } from "@/lib/admin-session";
 
 // AC-M1-16: 8 hours of inactivity force a new admin login (controllable clock).
 const NOW = 1_800_000_000;
@@ -22,6 +22,13 @@ describe("admin-session", () => {
     expect(judgeAdminSession(null, NOW - ADMIN_IDLE_SEC, NOW)).toBe("expire");
     expect(judgeAdminSession(null, null, NOW)).toBe("expire");
     expect(judgeAdminSession(null, NOW + 600, NOW)).toBe("expire");
+    // The auth server clock may run slightly ahead (whole-second timestamps).
+    expect(judgeAdminSession(null, NOW + 1, NOW)).toBe("start");
+    expect(judgeAdminSession(null, NOW + 6, NOW)).toBe("expire");
+  });
+
+  it("keeps the skew allowance small", () => {
+    expect(CLOCK_SKEW_SEC).toBeLessThanOrEqual(5);
   });
 
   it("reads the latest TOTP time from the amr claim", () => {

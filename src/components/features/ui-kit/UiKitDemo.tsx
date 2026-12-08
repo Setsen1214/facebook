@@ -10,8 +10,8 @@ import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { SkeletonList } from "@/components/ui/Skeleton";
 import { Toast } from "@/components/ui/Toast";
-import { common } from "@/lib/i18n/mn/common";
-import { ui } from "@/lib/i18n/mn/ui";
+import { common } from "@/lib/i18n/copy/common";
+import { ui } from "@/lib/i18n/copy/ui";
 
 const k = ui.kit;
 
@@ -22,7 +22,7 @@ export function UiKitDemo() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold text-gray-900">{k.title}</h1>
+      <h1 className="text-2xl font-bold text-fg">{k.title}</h1>
       <Card title={k.buttons}>
         <div className="flex flex-wrap gap-2">
           <Button>{k.primary}</Button>

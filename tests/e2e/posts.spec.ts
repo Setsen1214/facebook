@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { LINK_REL } from "@/lib/linkify";
 import { t } from "@/lib/i18n/format";
-import { feedCopy } from "@/lib/i18n/mn/feed";
-import { verificationCopy } from "@/lib/i18n/mn/verification";
+import { feedCopy } from "@/lib/i18n/copy/feed";
+import { verificationCopy } from "@/lib/i18n/copy/verification";
 import { admin } from "../rls/harness/admin";
 import { photo } from "./helpers/verification";
 import { mainUser, seedPosts, signIn } from "./helpers/social";

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ui } from "@/lib/i18n/mn/ui";
+import { Icon } from "@/components/ui/Icon";
+import { ui } from "@/lib/i18n/copy/ui";
 import { cn } from "@/lib/utils";
 import { isActive } from "@/lib/nav";
 import type { NavItem } from "@/types/nav";
@@ -13,7 +14,7 @@ import { MoreMenu } from "./MoreMenu";
 export function BottomNav({ items, more = [] }: { items: NavItem[]; more?: NavItem[] }) {
   const pathname = usePathname() ?? "/";
   return (
-    <nav aria-label={ui.mainNav} className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white md:hidden">
+    <nav aria-label={ui.mainNav} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
       <ul className="relative mx-auto flex max-w-lg justify-around">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
@@ -23,12 +24,12 @@ export function BottomNav({ items, more = [] }: { items: NavItem[]; more?: NavIt
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs",
-                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-500",
-                  active ? "font-semibold text-blue-800" : "text-gray-700",
+                  "flex min-h-14 flex-col items-center justify-center gap-1 text-[11px]",
+                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring/40",
+                  active ? "font-semibold text-fg" : "font-medium text-fg-subtle",
                 )}
               >
-                {item.icon && <span aria-hidden="true">{item.icon}</span>}
+                {item.icon && <Icon name={item.icon} size={24} strong={active} />}
                 {item.label}
               </Link>
             </li>

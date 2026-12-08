@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { businessCopy as m } from "@/lib/i18n/mn/profile";
+import { businessCopy as m } from "@/lib/i18n/copy/profile";
 import { createBusinessSchema, directoryQuerySchema, upsertProductSchema } from "@/server/validators/business.schema";
 import { sendMessageSchema } from "@/server/validators/messages.schema";
 import { updateProfileSchema } from "@/server/validators/profile.schema";

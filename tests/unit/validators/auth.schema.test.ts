@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authErrors as m } from "@/lib/i18n/mn/auth";
+import { authErrors as m } from "@/lib/i18n/copy/auth";
 import { changeEmailSchema, changePasswordSchema, resetPasswordSchema } from "@/server/validators/auth-password.schema";
 import { emailOnlySchema, fieldsFrom, loginSchema, registerSchema } from "@/server/validators/auth.schema";
 

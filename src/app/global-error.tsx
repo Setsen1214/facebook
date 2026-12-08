@@ -1,7 +1,7 @@
 "use client";
 
 import { ErrorView } from "@/components/layout/ErrorView";
-import { systemCopy as m } from "@/lib/i18n/mn/system";
+import { systemCopy as m } from "@/lib/i18n/copy/system";
 import "./globals.css";
 
 // Errors in the root layout (AC-M6-04): own <html> and <body>, Mongolian, no stack.

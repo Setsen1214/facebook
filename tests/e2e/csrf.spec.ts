@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { growthCopy } from "@/lib/i18n/mn/growth";
+import { growthCopy } from "@/lib/i18n/copy/growth";
 import { admin } from "../rls/harness/admin";
 import { field } from "./helpers/forms";
 import { fakeIp, uniqueEmail } from "./helpers/users";

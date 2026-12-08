@@ -1,5 +1,5 @@
 import "server-only";
-import { newsNotesCopy } from "@/lib/i18n/mn/news-notes";
+import { newsNotesCopy } from "@/lib/i18n/copy/news-notes";
 import { fail, ok } from "@/server/http";
 import { isVerified, verifiedViewer, viewer, type Db } from "@/server/services/viewer.service";
 import type { AddNoteInput, RateNoteInput } from "@/server/validators/news.schema";

@@ -1,4 +1,4 @@
-import { adminReportsCopy as m } from "@/lib/i18n/mn/admin-content";
+import { adminReportsCopy as m } from "@/lib/i18n/copy/admin-content";
 
 // The content as it was when reported (post/comment body, or the last 20 messages).
 // Rendered as plain text only (AC-M2-28); image paths are not shown.
@@ -9,13 +9,13 @@ export function ReportSnapshot({ snapshot }: { snapshot: unknown }) {
   const items: Item[] = Array.isArray(snapshot) ? snapshot : snapshot && typeof snapshot === "object" ? [snapshot as Item] : [];
   const bodies = items.map(text).filter(Boolean);
   return (
-    <section aria-labelledby="snapshot-title" className="rounded-lg border border-gray-200 bg-white p-3">
-      <h2 id="snapshot-title" className="mb-2 font-semibold text-gray-900">{m.snapshot}</h2>
+    <section aria-labelledby="snapshot-title" className="rounded-xl border border-line bg-surface p-3">
+      <h2 id="snapshot-title" className="mb-2 font-semibold text-fg">{m.snapshot}</h2>
       {bodies.length === 0 ? (
-        <p className="text-sm text-gray-700">{m.noSnapshot}</p>
+        <p className="text-sm text-fg-muted">{m.noSnapshot}</p>
       ) : (
-        <ol className="flex flex-col gap-1 text-sm text-gray-900">
-          {bodies.map((b, i) => <li key={i} className="whitespace-pre-wrap break-words rounded bg-gray-50 p-2">{b}</li>)}
+        <ol className="flex flex-col gap-1 text-sm text-fg">
+          {bodies.map((b, i) => <li key={i} className="whitespace-pre-wrap break-words rounded bg-canvas p-2">{b}</li>)}
         </ol>
       )}
     </section>

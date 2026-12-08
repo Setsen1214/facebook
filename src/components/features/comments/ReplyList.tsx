@@ -2,7 +2,7 @@
 
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { useApiList } from "@/hooks/useApiList";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import type { Comment } from "@/types/comment";
 import { CommentItem } from "./CommentItem";
 

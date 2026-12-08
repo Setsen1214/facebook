@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 
 // Day / month / year selects composing a hidden `birthdate` (YYYY-MM-DD) field.
 // Grouped in a fieldset so screen readers read "Төрсөн огноо" with each select.
@@ -9,7 +9,7 @@ import { authCopy, authFields } from "@/lib/i18n/mn/auth";
 const pad = (n: number) => String(n).padStart(2, "0");
 const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 const selectClass =
-  "min-h-11 flex-1 rounded-lg border bg-white px-2 text-base text-gray-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500";
+  "min-h-11 flex-1 rounded-lg border bg-surface px-2 text-base text-fg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring";
 
 export type BirthdateSelectProps = { name?: string; error?: string; defaultValue?: string };
 
@@ -23,12 +23,12 @@ export function BirthdateSelect({ name = "birthdate", error, defaultValue }: Bir
   const years = Array.from({ length: thisYear - 1900 + 1 }, (_, i) => thisYear - i);
   const value = day && month && year ? `${year}-${month}-${day}` : "";
   const errorId = `${id}-error`;
-  const border = error ? "border-red-700" : "border-gray-500";
+  const border = error ? "border-danger" : "border-line-strong";
   const common = { required: true, "aria-invalid": error ? true : undefined, "aria-describedby": errorId };
 
   return (
     <fieldset className="flex flex-col gap-1">
-      <legend className="mb-1 text-sm font-medium text-gray-900">{authFields.birthdate}</legend>
+      <legend className="mb-1 text-sm font-medium text-fg">{authFields.birthdate}</legend>
       <input type="hidden" name={name} value={value} />
       <div className="flex gap-2">
         <label className="sr-only" htmlFor={`${id}-y`}>{authFields.year}</label>
@@ -47,7 +47,7 @@ export function BirthdateSelect({ name = "birthdate", error, defaultValue }: Bir
           {DAYS.map((d) => <option key={d} value={pad(d)}>{d}</option>)}
         </select>
       </div>
-      <p id={errorId} aria-live="polite" className="text-sm text-red-700">{error ?? ""}</p>
+      <p id={errorId} aria-live="polite" className="text-sm text-danger">{error ?? ""}</p>
     </fieldset>
   );
 }

@@ -1,4 +1,4 @@
-import { teenErrors, type TeenErrorKey } from "@/lib/i18n/mn/teen-errors";
+import { teenErrors, type TeenErrorKey } from "@/lib/i18n/copy/teen-errors";
 import { fail } from "@/server/http";
 import type { ApiResult, ErrorCode } from "@/types/api";
 

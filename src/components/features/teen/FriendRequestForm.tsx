@@ -5,7 +5,7 @@ import { FormAlert } from "@/components/features/auth/FormAlert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useActionForm } from "@/hooks/useActionForm";
-import { teenSocialCopy as m } from "@/lib/i18n/mn/teen-social";
+import { teenSocialCopy as m } from "@/lib/i18n/copy/teen-social";
 import { requestFriend } from "@/server/actions/teen-social.actions";
 
 // Friend request by exact handle code only (AC-M5-09): there is no teen search.
@@ -18,7 +18,7 @@ export function FriendRequestForm() {
         defaultValue={f.lastValue("handleCode")} error={f.fieldError("handleCode")} />
       <FormAlert message={f.fieldError("form") ?? f.formError} />
       <FormAlert message={f.result?.ok ? m.requestSent : null} tone="success" />
-      <Button type="submit" loading={f.pending} className="self-start bg-teal-800 hover:bg-teal-900">{m.addSubmit}</Button>
+      <Button type="submit" loading={f.pending} className="self-start bg-teen hover:bg-teen-hover">{m.addSubmit}</Button>
     </form>
   );
 }

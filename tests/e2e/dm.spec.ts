@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { dmCopy } from "@/lib/i18n/mn/dm";
-import { profileCopy } from "@/lib/i18n/mn/profile";
-import { reportsCopy } from "@/lib/i18n/mn/reports";
+import { dmCopy } from "@/lib/i18n/copy/dm";
+import { profileCopy } from "@/lib/i18n/copy/profile";
+import { reportsCopy } from "@/lib/i18n/copy/reports";
 import { admin } from "../rls/harness/admin";
 import { photo } from "./helpers/verification";
 import { axeViolations, mainUser, secondBrowser, signIn } from "./helpers/social";

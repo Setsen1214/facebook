@@ -1,5 +1,5 @@
 import "server-only";
-import { invitesCopy } from "@/lib/i18n/mn/invites";
+import { invitesCopy } from "@/lib/i18n/copy/invites";
 import { getServerClient } from "@/server/db/server-client";
 import { ok } from "@/server/http";
 import { requireStaff } from "@/server/services/admin-guard.service";

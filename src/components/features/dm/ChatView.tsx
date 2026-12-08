@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -11,7 +12,7 @@ import { usePrependAnchor } from "@/hooks/usePrependAnchor";
 import { useSendMessage } from "@/hooks/useSendMessage";
 import { useViewer } from "@/hooks/useViewer";
 import { t } from "@/lib/i18n/format";
-import { dmCopy as m } from "@/lib/i18n/mn/dm";
+import { dmCopy as m } from "@/lib/i18n/copy/dm";
 import type { ConversationSummary } from "@/types/message";
 import { ChatEmpty, ChatLoading, ChatNotice } from "./ChatStates";
 import { ChatMenu } from "./ChatMenu";
@@ -48,26 +49,26 @@ export function ChatView({ conversation }: Props) {
   const peer = conversation.peer;
 
   return (
-    <section aria-label={t(m.chatWith, { name: peer.displayName })} className="flex min-h-[70vh] flex-col rounded-xl border border-gray-200 bg-gray-50">
-      <header className="flex items-center gap-3 border-b border-gray-200 bg-white p-3">
-        <Link href="/messages" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-gray-100" aria-label={m.back}>
-          <span aria-hidden="true">←</span>
+    <section aria-label={t(m.chatWith, { name: peer.displayName })} className="flex min-h-[70vh] flex-col rounded-2xl border border-line bg-canvas">
+      <header className="flex items-center gap-3 border-b border-line bg-surface p-3">
+        <Link href="/messages" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-surface-2" aria-label={m.back}>
+          <Icon name="arrow-left" size={20} />
         </Link>
         <Avatar name={peer.displayName || "?"} src={peer.avatarUrl} size="sm" />
-        <h1 className="flex min-w-0 flex-1 items-center gap-1.5 font-semibold text-gray-900">
+        <h1 className="flex min-w-0 flex-1 items-center gap-1.5 font-semibold text-fg">
           <Link href={`/u/${peer.handle}`} className="truncate hover:underline">{peer.displayName}</Link>
           {peer.verified && <VerifiedBadge compact />}
         </h1>
         <ChatMenu peerId={peer.id} blocked={blocked} reportMessageId={peerMessage} onError={setError}
           onBlockedChange={(b) => { setBlockedNow(b); router.refresh(); }} />
       </header>
-      {error && <p role="alert" className="p-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="p-3 text-sm text-danger">{error}</p>}
       {blocked && <ChatNotice text={m.blockedState} />}
       <div role="log" aria-label={m.log} aria-live="polite" className="flex flex-1 flex-col gap-2 p-3">
         {list.loaded && list.hasMore && <InfiniteSentinel onVisible={list.loadMore} disabled={list.status !== "idle"} margin={CHAT_MARGIN} />}
         {!blocked && !list.loaded && list.status !== "error" && <ChatLoading />}
         {list.status === "error" && (
-          <p role="alert" className="text-center text-sm text-red-700">
+          <p role="alert" className="text-center text-sm text-danger">
             {list.error} <button type="button" onClick={() => void list.retry()} className="min-h-11 px-2 font-semibold underline">{m.retry}</button>
           </p>
         )}

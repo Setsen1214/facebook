@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { authFields } from "@/lib/i18n/mn/auth";
-import { notificationsCopy } from "@/lib/i18n/mn/dm";
-import { settingsCopy } from "@/lib/i18n/mn/settings";
-import { teenSocialCopy as s } from "@/lib/i18n/mn/teen-social";
+import { authFields } from "@/lib/i18n/copy/auth";
+import { notificationsCopy } from "@/lib/i18n/copy/dm";
+import { settingsCopy } from "@/lib/i18n/copy/settings";
+import { teenSocialCopy as s } from "@/lib/i18n/copy/teen-social";
 import { admin } from "../rls/harness/admin";
 import { setBirthdate, ubDate } from "../rls/harness/teen";
 import { loginAs } from "./helpers/forms";

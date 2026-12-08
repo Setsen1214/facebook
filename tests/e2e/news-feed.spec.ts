@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { t } from "@/lib/i18n/format";
-import { listsCopy } from "@/lib/i18n/mn/lists";
-import { newsCopy as m } from "@/lib/i18n/mn/news";
+import { listsCopy } from "@/lib/i18n/copy/lists";
+import { newsCopy as m } from "@/lib/i18n/copy/news";
 import { seedArticle, seedOutlet } from "./helpers/news";
 import { axeViolations, mainUser, signIn } from "./helpers/social";
 

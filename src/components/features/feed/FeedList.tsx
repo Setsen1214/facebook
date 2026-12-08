@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { Toast } from "@/components/ui/Toast";
 import { useFeed } from "@/hooks/useFeed";
-import { feedCopy } from "@/lib/i18n/mn/feed";
+import { feedCopy } from "@/lib/i18n/copy/feed";
 import type { Post } from "@/types/post";
 import { FeedSkeleton } from "./FeedSkeleton";
 import { PostCard } from "./PostCard";
@@ -22,13 +22,14 @@ export function FeedList() {
     setNotice(post.repostOf ? feedCopy.reposted : feedCopy.published);
   };
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col">
       <PostComposer onCreated={created} />
       <InfiniteList
         list={list}
         label={feedCopy.title}
+        className="flex flex-col"
         skeleton={<FeedSkeleton />}
-        empty={<EmptyState title={feedCopy.empty} description={feedCopy.emptyHint} action={<Link href="/search?type=people" className="font-medium text-blue-800 underline">{feedCopy.findPeople}</Link>} />}
+        empty={<EmptyState title={feedCopy.empty} description={feedCopy.emptyHint} action={<Link href="/search?type=people" className="font-medium text-link underline">{feedCopy.findPeople}</Link>} />}
         renderItem={(post) => (
           <PostCard post={post} onFilter={list.filter} onChange={(p) => list.patch(p.id, () => p)} onCreated={created} onNotice={setNotice} />
         )}

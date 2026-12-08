@@ -10,7 +10,7 @@ import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
 import { useApiList } from "@/hooks/useApiList";
 import { NOTIFICATIONS_READ, useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import { formatRelative, t } from "@/lib/i18n/format";
-import { notificationsCopy as m } from "@/lib/i18n/mn/dm";
+import { notificationsCopy as m } from "@/lib/i18n/copy/dm";
 import { markNotificationsRead } from "@/server/actions/notifications.actions";
 import type { Notification } from "@/types/notification";
 
@@ -30,14 +30,14 @@ function Item({ n }: { n: Notification }) {
   const href = hrefOf(n);
   const text = <>{n.actor && <strong className="inline-flex items-center gap-1">{n.actor.displayName}{n.actor.verified && <VerifiedBadge compact />}</strong>} {n.targetType === "promotion" ? m.promotion : n.targetType === "verification_expired" ? m.verificationExpired : m.types[n.type]}</>;
   return (
-    <div data-testid="notification" className={`flex items-center gap-3 rounded-xl border border-gray-200 p-3 ${n.readAt ? "bg-white" : "bg-blue-50"}`}>
+    <div data-testid="notification" className={`flex items-center gap-3 rounded-2xl border border-line p-3 ${n.readAt ? "bg-surface" : "bg-primary-soft"}`}>
       <Avatar name={n.actor?.displayName || m.system} src={n.actor?.avatarUrl} size="sm" />
-      <p className="min-w-0 flex-1 text-gray-900">
+      <p className="min-w-0 flex-1 text-fg">
         {href ? <Link href={href} className="hover:underline">{text}</Link> : text}
-        {n.detail && <span className="block whitespace-pre-wrap break-words text-sm text-gray-900">{t(m.moderationReason, { reason: n.detail })}</span>}
-        <span className="block text-sm text-gray-700"><time dateTime={n.createdAt}>{formatRelative(n.createdAt)}</time></span>
+        {n.detail && <span className="block whitespace-pre-wrap break-words text-sm text-fg">{t(m.moderationReason, { reason: n.detail })}</span>}
+        <span className="block text-sm text-fg-muted"><time dateTime={n.createdAt}>{formatRelative(n.createdAt)}</time></span>
       </p>
-      {!n.readAt && <span className="size-2.5 rounded-full bg-blue-700"><span className="sr-only">{m.unread}</span></span>}
+      {!n.readAt && <span className="size-2.5 rounded-full bg-primary"><span className="sr-only">{m.unread}</span></span>}
     </div>
   );
 }

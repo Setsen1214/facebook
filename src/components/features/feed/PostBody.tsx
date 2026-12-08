@@ -8,16 +8,16 @@ import { cn } from "@/lib/utils";
 export function PostBody({ text, className }: { text: string; className?: string }) {
   if (!text) return null;
   return (
-    <p className={cn("whitespace-pre-wrap break-words text-gray-900", className)}>
+    <p className={cn("whitespace-pre-wrap break-words text-fg", className)}>
       {linkify(text).map((seg, i) =>
         seg.kind === "text" ? (
           <Fragment key={i}>{seg.text}</Fragment>
         ) : seg.kind === "tag" ? (
-          <Link key={i} href={seg.href} className="font-medium text-blue-800 underline-offset-2 hover:underline">
+          <Link key={i} href={seg.href} className="font-medium text-link underline-offset-2 hover:underline">
             {seg.text}
           </Link>
         ) : (
-          <a key={i} href={seg.href} rel={seg.rel} target="_blank" className="break-all text-blue-800 underline underline-offset-2">
+          <a key={i} href={seg.href} rel={seg.rel} target="_blank" className="break-all text-link underline underline-offset-2">
             {seg.text}
           </a>
         ),

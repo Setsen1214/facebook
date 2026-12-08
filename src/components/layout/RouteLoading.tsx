@@ -1,5 +1,5 @@
 import { SkeletonList } from "@/components/ui/Skeleton";
-import { common } from "@/lib/i18n/mn/common";
+import { common } from "@/lib/i18n/copy/common";
 
 // Route-level loading UI for list screens (AC-M6-04): skeleton rows, announced as busy.
 export function RouteLoading({ rows = 4 }: { rows?: number }) {

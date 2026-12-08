@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { newsNotesCopy as m } from "@/lib/i18n/mn/news-notes";
+import { newsNotesCopy as m } from "@/lib/i18n/copy/news-notes";
 import { rateNote } from "@/server/actions/news-notes.actions";
 
 // Helpful / not helpful for one note (AC-M4-06): verified raters only, never the author
@@ -22,13 +22,13 @@ export function NoteRating({ noteId, initial }: { noteId: string; initial: boole
   }
 
   const btn = (on: boolean) =>
-    `inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500 disabled:opacity-60 ${on ? "bg-blue-700 text-white" : "bg-white text-gray-900 ring-1 ring-gray-300"}`;
+    `inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring disabled:opacity-60 ${on ? "bg-primary text-white" : "bg-surface text-fg ring-1 ring-line-strong"}`;
   return (
     <div role="group" aria-label={m.helpfulQuestion} className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-gray-700">{m.helpfulQuestion}</span>
+      <span className="text-sm text-fg-muted">{m.helpfulQuestion}</span>
       <button type="button" className={btn(value === true)} aria-pressed={value === true} disabled={pending} onClick={() => choose(true)}>{m.helpful}</button>
       <button type="button" className={btn(value === false)} aria-pressed={value === false} disabled={pending} onClick={() => choose(false)}>{m.notHelpful}</button>
-      {message && <span role={message.error ? "alert" : "status"} className={`text-sm ${message.error ? "text-red-700" : "text-green-800"}`}>{message.text}</span>}
+      {message && <span role={message.error ? "alert" : "status"} className={`text-sm ${message.error ? "text-danger" : "text-success"}`}>{message.text}</span>}
     </div>
   );
 }

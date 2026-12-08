@@ -5,7 +5,7 @@ import { FormAlert } from "@/components/features/auth/FormAlert";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { useActionForm, type ActionFn } from "@/hooks/useActionForm";
-import { adminScamCopy as m } from "@/lib/i18n/mn/admin-scam";
+import { adminScamCopy as m } from "@/lib/i18n/copy/admin-scam";
 
 // Staff decision on a scam report (uphold/dismiss) or on a response (accept/reject),
 // always with a reason (AC-M3-14). The DB writes the audit row and the notifications.
@@ -20,10 +20,10 @@ export function ScamDecisionForm<T>({ id, action, options, onDone }: Props<T>) {
       <input type="hidden" name="id" value={id} />
       <FormAlert message={f.formError} />
       <fieldset className="flex flex-wrap gap-4">
-        <legend className="mb-1 text-sm font-medium text-gray-900">{m.decision}</legend>
+        <legend className="mb-1 text-sm font-medium text-fg">{m.decision}</legend>
         {options.map((d, i) => (
-          <label key={d} className="flex min-h-11 items-center gap-2 text-gray-900">
-            <input type="radio" name="decision" value={d} defaultChecked={i === 0} className="size-5 accent-blue-700" />
+          <label key={d} className="flex min-h-11 items-center gap-2 text-fg">
+            <input type="radio" name="decision" value={d} defaultChecked={i === 0} className="size-5 accent-primary" />
             {m[d]}
           </label>
         ))}

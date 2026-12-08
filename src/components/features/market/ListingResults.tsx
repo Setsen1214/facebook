@@ -3,7 +3,7 @@
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { useApiList } from "@/hooks/useApiList";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
 import type { Listing } from "@/types/market";
 import type { ListingFilterValues } from "./ListingFilters";
 import { ListingCard } from "./ListingCard";

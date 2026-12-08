@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { AnalyticsGate } from "@/components/layout/AnalyticsGate";
@@ -7,6 +7,8 @@ import { OfflineBanner } from "@/components/layout/OfflineBanner";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { getEnv, isProduction } from "@/config/env";
 import { site } from "@/config/site";
+import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE } from "@/lib/i18n/localize";
+import { parseTheme, THEME_COOKIE, themeAttr } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,8 +20,11 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   await connection();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const jar = await cookies();
+  const locale = jar.get(LOCALE_COOKIE)?.value;
+  const theme = themeAttr(parseTheme(jar.get(THEME_COOKIE)?.value));
   return (
-    <html lang="mn">
+    <html lang={isLocale(locale) ? locale : DEFAULT_LOCALE} data-theme={theme} suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         <OfflineBanner />
         <ServiceWorker />

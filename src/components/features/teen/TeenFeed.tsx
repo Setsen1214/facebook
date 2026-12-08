@@ -3,7 +3,7 @@
 import { InfiniteList } from "@/components/ui/InfiniteList";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useApiList } from "@/hooks/useApiList";
-import { teenCopy as m } from "@/lib/i18n/mn/teen";
+import { teenCopy as m } from "@/lib/i18n/copy/teen";
 import type { TeenPost } from "@/types/teen";
 import { TeenComposer } from "./TeenComposer";
 import { TeenPostCard } from "./TeenPostCard";

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { dropScamData } from "../rls/harness/scam-cleanup";
-import { scamCopy as m } from "@/lib/i18n/mn/scam";
+import { scamCopy as m } from "@/lib/i18n/copy/scam";
 import { anonChecker, decideInQueue, submitReport } from "./helpers/scam";
 import { mainUser, signIn } from "./helpers/social";
 import { reviewer } from "./helpers/verification";

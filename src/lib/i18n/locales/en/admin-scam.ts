@@ -1,0 +1,22 @@
+// English copy; mirrors locales/mn/admin-scam.ts (same keys).
+export const adminScamCopy = {
+  title: "Scam reports",
+  caption: "Open reports, oldest first. Every decision needs a written reason.",
+  reports: "Open reports",
+  responses: "Responses and appeals",
+  empty: "No open reports.",
+  responsesEmpty: "No pending responses.",
+  subject: "About: {subject}",
+  phoneSubject: "Phone number (hidden)",
+  evidence: "Evidence image {n}",
+  own: "This is your own report, so you can't decide it.",
+  decision: "Decision",
+  uphold: "Uphold",
+  dismiss: "Dismiss",
+  accept: "Accept (report is withdrawn)",
+  reject: "Reject",
+  reason: "Reason",
+  submit: "Save decision",
+  done: "Decision saved.",
+  report: "Report: {id}",
+} as const;

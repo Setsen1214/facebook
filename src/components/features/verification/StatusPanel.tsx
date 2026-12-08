@@ -1,6 +1,6 @@
 import { ConsentStep } from "@/components/features/verification/ConsentStep";
 import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
-import { verificationCopy as t, type RejectReason } from "@/lib/i18n/mn/verification";
+import { verificationCopy as t, type RejectReason } from "@/lib/i18n/copy/verification";
 import type { VerificationStatus } from "@/types/verification";
 
 // Status after submit: pending, approved, rejected (reason + resubmit), locked, not Main.
@@ -33,11 +33,11 @@ export function StatusPanel({ status }: { status: VerificationStatus }) {
 
 function Panel({ title, body, badge = false }: { title: string; body: string; badge?: boolean }) {
   return (
-    <section role="status" className="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4">
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+    <section role="status" className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">
         {title} {badge && <VerifiedBadge />}
       </h2>
-      <p className="text-gray-800">{body}</p>
+      <p className="text-fg">{body}</p>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { authErrors } from "@/lib/i18n/mn/auth";
+import { authErrors } from "@/lib/i18n/copy/auth";
 
 // Review fix N1: GoTrue's `weak_password` error carries `reasons` ("length", "characters", "pwned").
 // GoTrue checks only the minimum length (8, no character classes); the app checks letter + digit.

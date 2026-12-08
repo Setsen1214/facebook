@@ -21,9 +21,9 @@ export function Input({ label, hint, error, id, className, required, ...rest }: 
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={inputId} className="text-sm font-medium text-gray-900">
+      <label htmlFor={inputId} className="text-sm font-medium text-fg">
         {label}
-        {required && <span aria-hidden="true" className="text-red-700"> *</span>}
+        {required && <span aria-hidden="true" className="text-danger"> *</span>}
       </label>
       <input
         id={inputId}
@@ -31,19 +31,20 @@ export function Input({ label, hint, error, id, className, required, ...rest }: 
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          "min-h-11 rounded-lg border bg-white px-3 text-base text-gray-900",
-          "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500",
-          error ? "border-red-700" : "border-gray-500",
+          "min-h-11 rounded-xl border bg-surface px-3.5 text-base text-fg placeholder:text-fg-subtle",
+          "transition-[border-color,box-shadow] duration-150 ease-out",
+          "focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30",
+          error ? "border-danger" : "border-line-strong",
           className,
         )}
         {...rest}
       />
       {hint && (
-        <p id={hintId} className="text-sm text-gray-700">
+        <p id={hintId} className="text-sm text-fg-muted">
           {hint}
         </p>
       )}
-      <p id={errorId} aria-live="polite" className="text-sm text-red-700">
+      <p id={errorId} aria-live="polite" className="text-sm text-danger">
         {error ?? ""}
       </p>
     </div>

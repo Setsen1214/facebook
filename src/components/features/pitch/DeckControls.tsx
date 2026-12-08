@@ -1,12 +1,12 @@
-import { pitchCopy } from "@/lib/i18n/mn/pitch";
+import { pitchCopy } from "@/lib/i18n/copy/pitch";
 import s from "./pitch.module.css";
 
-type Props = { index: number; total: number; dark: boolean; onGo: (i: number) => void };
+type Props = { index: number; total: number; onGo: (i: number) => void };
 
 const c = pitchCopy.nav;
 
 /** Progress bar, slide counter and previous/next buttons. */
-export function DeckControls({ index, total, dark, onGo }: Props) {
+export function DeckControls({ index, total, onGo }: Props) {
   const pct = total > 1 ? (index / (total - 1)) * 100 : 100;
   return (
     <>
@@ -20,7 +20,7 @@ export function DeckControls({ index, total, dark, onGo }: Props) {
       >
         <div className={s.progressFill} style={{ width: `${pct}%` }} />
       </div>
-      <div className={`${s.controls} ${dark ? s.onDark : ""}`}>
+      <div className={s.controls}>
         <p className={s.counter} aria-live="polite">{c.counter(index + 1, total)}</p>
         <p className={s.hint}>{c.hint}</p>
         <div className={s.buttons}>

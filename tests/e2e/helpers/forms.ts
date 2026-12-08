@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { authCopy, authFields } from "@/lib/i18n/mn/auth";
+import { authCopy, authFields } from "@/lib/i18n/copy/auth";
 import { E2E_PASSWORD } from "./users";
 
 /** Text field by accessible name (labels carry a visual " *" for required fields). */

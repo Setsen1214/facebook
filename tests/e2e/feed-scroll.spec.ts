@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { feedCopy } from "@/lib/i18n/mn/feed";
-import { listsCopy } from "@/lib/i18n/mn/lists";
+import { feedCopy } from "@/lib/i18n/copy/feed";
+import { listsCopy } from "@/lib/i18n/copy/lists";
 import { axeViolations, mainUser, seedPosts, signIn } from "./helpers/social";
 
 // AC-M2-11, AC-M2-12: 15 per page, skeleton first, next page on scroll without

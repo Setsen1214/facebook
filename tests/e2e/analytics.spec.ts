@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { consentLabels } from "@/lib/i18n/mn/consents";
+import { consentLabels } from "@/lib/i18n/copy/consents";
 
 // T-M6-14 (AC-M6-12): Vercel Analytics loads on public and app pages, never on /admin,
 // and the cross-border consent names it.

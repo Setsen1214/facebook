@@ -1,6 +1,6 @@
 // M5 E2E staff steps: a moderator (TOTP enrolled) approves pending teen content on /admin/teen.
 import { expect, type Page } from "@playwright/test";
-import { teenAdminCopy } from "@/lib/i18n/mn/teen-admin";
+import { teenAdminCopy } from "@/lib/i18n/copy/teen-admin";
 import { adminEnroll } from "./admin";
 import { createUser } from "./users";
 

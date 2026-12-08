@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { feedCopy } from "@/lib/i18n/mn/feed";
-import { searchCopy as m } from "@/lib/i18n/mn/search";
+import { feedCopy } from "@/lib/i18n/copy/feed";
+import { searchCopy as m } from "@/lib/i18n/copy/search";
 import { cn } from "@/lib/utils";
 import { POST_KINDS } from "@/server/validators/posts.schema";
 import { SEARCH_TYPES, type SearchType } from "@/server/validators/search.schema";
@@ -19,15 +19,15 @@ export function SearchTabs({ q, type, kind }: Props) {
         <input type="hidden" name="type" value={type} />
         <label htmlFor="search-q" className="sr-only">{m.label}</label>
         <input id="search-q" name="q" type="search" defaultValue={q} minLength={2} maxLength={80} placeholder={m.placeholder}
-          className="min-h-11 min-w-0 flex-1 rounded-lg border border-gray-500 bg-white px-3 text-base" />
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 text-base" />
         <Button type="submit">{m.submit}</Button>
       </form>
       <nav aria-label={m.tabsLabel}>
-        <ul className="flex border-b border-gray-200">
+        <ul className="flex border-b border-line">
           {SEARCH_TYPES.map((t) => (
             <li key={t} className="flex-1">
               <Link href={href(q, t)} aria-current={t === type ? "page" : undefined}
-                className={cn("flex min-h-11 items-center justify-center border-b-2 font-medium", t === type ? "border-blue-700 text-blue-800" : "border-transparent text-gray-700")}>
+                className={cn("flex min-h-11 items-center justify-center border-b-2 font-medium", t === type ? "border-primary text-link" : "border-transparent text-fg-muted")}>
                 {m.tabs[t]}
               </Link>
             </li>
@@ -38,9 +38,9 @@ export function SearchTabs({ q, type, kind }: Props) {
         <form method="get" action="/search" className="flex items-end gap-2">
           <input type="hidden" name="q" value={q} />
           <input type="hidden" name="type" value="posts" />
-          <label className="flex flex-1 flex-col gap-1 text-sm font-medium text-gray-900">
+          <label className="flex flex-1 flex-col gap-1 text-sm font-medium text-fg">
             {m.kindFilter}
-            <select name="kind" defaultValue={kind ?? ""} className="min-h-11 rounded-lg border border-gray-500 bg-white px-2 text-base">
+            <select name="kind" defaultValue={kind ?? ""} className="min-h-11 rounded-xl border border-line-strong bg-surface px-2 text-base">
               <option value="">{m.kindAll}</option>
               {POST_KINDS.map((k) => <option key={k} value={k}>{feedCopy.kinds[k]}</option>)}
             </select>

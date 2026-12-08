@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { authErrors } from "@/lib/i18n/mn/auth";
-import { errorMessages } from "@/lib/i18n/mn/errors";
+import { authErrors } from "@/lib/i18n/copy/auth";
+import { errorMessages } from "@/lib/i18n/copy/errors";
 import { fillRegister, loginAs } from "./helpers/forms";
 import { birthdateForAge, createUser, fakeIp, uniqueEmail } from "./helpers/users";
 

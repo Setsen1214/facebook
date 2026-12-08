@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { LockedAction } from "@/components/features/verification/LockedAction";
-import { marketCopy as m } from "@/lib/i18n/mn/market";
+import { marketCopy as m } from "@/lib/i18n/copy/market";
 import { contactSeller, startDeal } from "@/server/actions/market-deals.actions";
 
 // "Contact seller" and "Start deal" (AC-M3-04, AC-M3-05). Contact opens the DM with the
@@ -17,7 +17,7 @@ export function ContactSeller({ listingId, isMine, viewerVerified }: Props) {
   const [busy, setBusy] = useState<"contact" | "deal" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  if (isMine) return <p className="text-sm text-gray-700">{m.contactSelf}</p>;
+  if (isMine) return <p className="text-sm text-fg-muted">{m.contactSelf}</p>;
   if (!viewerVerified) return <LockedAction hint={m.contactUnverified}>{m.contactSeller}</LockedAction>;
 
   async function contact() {
@@ -44,7 +44,7 @@ export function ContactSeller({ listingId, isMine, viewerVerified }: Props) {
         <Button onClick={() => void contact()} loading={busy === "contact"} disabled={busy !== null}>{m.contactSeller}</Button>
         <Button variant="secondary" onClick={() => void deal()} loading={busy === "deal"} disabled={busy !== null}>{m.startDeal}</Button>
       </div>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type InputHTMLAttributes } from "react";
-import { authFields } from "@/lib/i18n/mn/auth";
+import { authFields } from "@/lib/i18n/copy/auth";
 import { cn } from "@/lib/utils";
 import { StrengthMeter } from "./StrengthMeter";
 
@@ -32,9 +32,9 @@ export function PasswordInput(props: PasswordInputProps) {
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={inputId} className="text-sm font-medium text-gray-900">
+      <label htmlFor={inputId} className="text-sm font-medium text-fg">
         {label}
-        {required && <span aria-hidden="true" className="text-red-700"> *</span>}
+        {required && <span aria-hidden="true" className="text-danger"> *</span>}
       </label>
       <div className="relative">
         <input
@@ -48,9 +48,10 @@ export function PasswordInput(props: PasswordInputProps) {
             onChange?.(e);
           }}
           className={cn(
-            "min-h-11 w-full rounded-lg border bg-white py-2 pl-3 pr-14 text-base text-gray-900",
-            "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500",
-            error ? "border-red-700" : "border-gray-500",
+            "min-h-11 w-full rounded-xl border bg-surface py-2 pl-3.5 pr-14 text-base text-fg",
+            "transition-[border-color,box-shadow] duration-150 ease-out",
+            "focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30",
+            error ? "border-danger" : "border-line-strong",
             className,
           )}
           {...rest}
@@ -62,8 +63,8 @@ export function PasswordInput(props: PasswordInputProps) {
           aria-label={visible ? authFields.hidePassword : authFields.showPassword}
           onClick={() => setVisible((v) => !v)}
           className={cn(
-            "absolute inset-y-0 right-0 flex min-h-11 min-w-11 items-center justify-center rounded-r-lg",
-            "text-sm font-medium text-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500",
+            "absolute inset-y-0 right-0 flex min-h-11 min-w-11 items-center justify-center rounded-r-xl",
+            "text-sm font-medium text-fg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring",
           )}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -73,9 +74,9 @@ export function PasswordInput(props: PasswordInputProps) {
           </svg>
         </button>
       </div>
-      {hint && <p id={hintId} className="text-sm text-gray-700">{hint}</p>}
+      {hint && <p id={hintId} className="text-sm text-fg-muted">{hint}</p>}
       {showStrength && <StrengthMeter id={meterId} password={value} />}
-      <p id={errorId} aria-live="polite" className="text-sm text-red-700">
+      <p id={errorId} aria-live="polite" className="text-sm text-danger">
         {error ?? ""}
       </p>
     </div>
